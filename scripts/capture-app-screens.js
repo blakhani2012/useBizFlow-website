@@ -7,7 +7,9 @@
  * login: sign in once in the automation window and the session is reused.
  *
  * Saves viewport screenshots (1505x860 @2x = 3010x1720, matching
- * public/screenshots/) into public/screenshots/capture-v3/ by default.
+ * public/screenshots/) into screenshots-src/capture-v3/ by default. Run
+ * `python3 scripts/optimize-assets.py` afterwards to regenerate the WebP files
+ * in public/screenshots/capture-v3/ that the site actually serves.
  *
  * Usage:
  *   node scripts/capture-app-screens.js                # all routes
@@ -32,7 +34,7 @@ const path = require("path");
 
 const OUT_DIR =
   process.env.CAPTURE_OUT ||
-  path.join(__dirname, "..", "public", "screenshots", "capture-v3");
+  path.join(__dirname, "..", "screenshots-src", "capture-v3");
 const PROFILE_DIR = "/tmp/bizflow-capture-profile";
 const APP_URL = "https://app.usebizflow.com";
 const SETTLE_MS = 5500; // Flutter screens need a moment to paint + load data

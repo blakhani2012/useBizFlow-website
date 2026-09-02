@@ -141,11 +141,7 @@ export default function PricingPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 py-20 sm:py-28">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-32 -right-32 h-72 w-72 rounded-full bg-primary/5 animate-float" />
-          <div className="absolute top-40 -left-24 h-56 w-56 rounded-full bg-accent/5 animate-float-delayed" />
-        </div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -154,13 +150,9 @@ export default function PricingPage() {
                 Modular pricing — pay only for what you use
               </div>
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
-                Pricing that fits{" "}
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  your business
-                </span>
-                , not a plan
+                Pricing that fits your business, not a plan
               </h1>
-              <p className="mt-6 text-lg text-muted leading-relaxed">
+              <p className="mt-5 text-lg text-muted leading-relaxed">
                 Every business is different — so we don&apos;t do one-size-fits-all
                 plans. Pick the modules you need, see BizFlow in a free demo, and
                 get a quote tailored to your team.
@@ -185,7 +177,7 @@ export default function PricingPage() {
           </AnimatedSection>
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
             {steps.map((step, i) => (
-              <AnimatedSection key={step.title} delay={i * 0.1}>
+              <AnimatedSection key={step.title} delay={i * 0.04} className="h-full">
                 <div className="relative bg-white rounded-2xl border border-slate-200 p-8 h-full hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
                   <div className="absolute -top-4 left-8 h-8 w-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-primary/30">
                     {i + 1}
@@ -223,7 +215,7 @@ export default function PricingPage() {
             {modules.map((mod, i) => {
               const isSelected = selected.includes(mod.name);
               return (
-                <AnimatedSection key={mod.name} delay={i * 0.05}>
+                <AnimatedSection key={mod.name} delay={i * 0.04} className="h-full">
                   <button
                     type="button"
                     onClick={() => toggleModule(mod.name)}

@@ -22,6 +22,7 @@
   --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
 }
 
 body {
@@ -32,6 +33,27 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Headings use the display face; body and UI stay on Geist. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-float-delayed,
+  .animate-float-slow,
+  .animate-gradient {
+    animation: none;
+  }
 }
 
 @keyframes gradient-shift {

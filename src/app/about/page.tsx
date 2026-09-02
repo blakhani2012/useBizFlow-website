@@ -9,6 +9,7 @@ import {
   Users,
   Globe,
   Zap,
+  MapPin,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -62,7 +63,7 @@ const milestones = [
     year: "2026",
     title: "Scaling Up",
     description:
-      "Continuing to add AI-powered features, deeper integrations, and expanding to new markets.",
+      "Production Control & Quality module launched. Deeper integrations and more industries next.",
   },
 ];
 
@@ -70,17 +71,14 @@ export default function AboutPage() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-20 sm:py-28">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground">
-                We&apos;re building the{" "}
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  future of business management
-                </span>
+                Enterprise-grade tools for growing Indian businesses
               </h1>
-              <p className="mt-6 text-lg text-muted leading-relaxed">
+              <p className="mt-5 text-lg text-muted leading-relaxed">
                 BizFlow was born from a simple idea: growing businesses in India
                 deserve enterprise-grade tools without the enterprise-grade complexity
                 or cost.
@@ -122,29 +120,23 @@ export default function AboutPage() {
               </div>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.2}>
-              {/* Placeholder illustration */}
-              <div className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-8 border border-slate-100">
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { icon: Globe, label: "3 Platforms", sub: "Web, iOS, Android" },
-                    { icon: Zap, label: "6+ Modules", sub: "All integrated" },
-                    { icon: Users, label: "Growing", sub: "Customer base" },
-                    { icon: Heart, label: "Made in", sub: "India" },
-                  ].map((item, i) => (
-                    <div
-                      key={i}
-                      className="bg-white rounded-xl p-5 shadow-sm border border-slate-100"
-                    >
-                      <item.icon className="h-8 w-8 text-primary mb-2" />
-                      <div className="text-lg font-bold text-foreground">
-                        {item.label}
-                      </div>
-                      <div className="text-xs text-muted">{item.sub}</div>
+            <AnimatedSection delay={0.1}>
+              <dl className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-8 border border-slate-100 divide-y divide-slate-200/70">
+                {[
+                  { icon: MapPin, term: "Based in", detail: "Ahmedabad, Gujarat. Built by Finscape Innovation." },
+                  { icon: Globe, term: "Runs on", detail: "Web, iOS and Android from a single codebase." },
+                  { icon: Zap, term: "Six modules", detail: "CRM, inventory, sales, purchases, production and tasks." },
+                  { icon: Users, term: "Shaped with", detail: "Pilot customers in manufacturing, trading and services." },
+                ].map((item) => (
+                  <div key={item.term} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    <item.icon className="h-6 w-6 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <dt className="text-sm font-semibold text-foreground">{item.term}</dt>
+                      <dd className="text-sm text-muted mt-0.5">{item.detail}</dd>
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                ))}
+              </dl>
             </AnimatedSection>
           </div>
         </div>
@@ -168,11 +160,7 @@ export default function AboutPage() {
               {milestones.map((milestone, i) => (
                 <AnimatedSection key={milestone.year} delay={i * 0.1}>
                   <div className="relative pl-12">
-                    <div className="absolute left-0 top-1 h-8 w-8 rounded-full bg-primary flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">
-                        {milestone.year.slice(2)}
-                      </span>
-                    </div>
+                    <div className="absolute left-2.5 top-5 h-3 w-3 rounded-full bg-primary ring-4 ring-surface" />
                     <div className="bg-white rounded-xl border border-slate-200 p-5">
                       <div className="text-xs font-semibold text-primary mb-1">
                         {milestone.year}

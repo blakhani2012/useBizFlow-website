@@ -5,15 +5,18 @@ const footerLinks = {
     { name: "Features", href: "/features" },
     { name: "Product Tour", href: "/demo" },
     { name: "Pricing", href: "/pricing" },
-    { name: "CRM", href: "/features#crm" },
+  ],
+  Modules: [
+    { name: "CRM & Leads", href: "/features#crm" },
     { name: "Inventory", href: "/features#inventory" },
-    { name: "Sales", href: "/features#sales" },
+    { name: "Sales & Invoicing", href: "/features#sales" },
+    { name: "Purchases", href: "/features#purchases" },
+    { name: "Production & Quality", href: "/features#manufacturing" },
+    { name: "Tasks & Documents", href: "/features#more" },
   ],
   Company: [
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
-  ],
-  Support: [
     { name: "Book a Free Demo", href: "/contact?interest=Product Demo" },
     { name: "Help & Support", href: "/contact?interest=Support" },
     { name: "Sign In", href: "https://app.usebizflow.com" },
@@ -28,17 +31,18 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-300">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
-          <div className="col-span-2 md:col-span-1">
-            <div className="mb-4">
-              <img
-                src="/logo-dark.png"
-                alt="useBizflow"
-                className="h-10 w-auto"
-              />
-            </div>
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
+          <div className="col-span-2">
+            <img
+              src="/logo-dark.png"
+              alt="useBizflow"
+              width={714}
+              height={180}
+              className="h-8 w-auto mb-4"
+            />
             <p className="text-sm text-slate-400 max-w-xs">
-              The all-in-one business management platform for growing companies. CRM, Inventory, Sales, and more.
+              The all-in-one business management platform for growing companies
+              in India. CRM, inventory, sales, purchases, production and tasks.
             </p>
             <a
               href="mailto:support@usebizflow.com"
@@ -46,6 +50,9 @@ export default function Footer() {
             >
               support@usebizflow.com
             </a>
+            <p className="mt-1 text-sm text-slate-500">
+              Finscape Innovation · Ahmedabad, Gujarat
+            </p>
           </div>
 
           {Object.entries(footerLinks).map(([category, links]) => (
@@ -71,12 +78,9 @@ export default function Footer() {
           <p className="text-sm text-slate-500">
             &copy; {new Date().getFullYear()} BizFlow by Finscape Innovation. All rights reserved.
           </p>
-          <a
-            href="mailto:support@usebizflow.com"
-            className="text-slate-400 hover:text-white transition-colors text-sm"
-          >
-            support@usebizflow.com
-          </a>
+          <p className="text-sm text-slate-500">
+            Mon – Sat, 10:00 AM – 7:00 PM IST
+          </p>
         </div>
       </div>
     </footer>

@@ -26,6 +26,7 @@ import {
   FileWarning,
   Waypoints,
   FileCog,
+  PlayCircle,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -35,51 +36,20 @@ const featureSections = [
     icon: Users,
     title: "CRM & Lead Management",
     subtitle: "Turn leads into customers with a powerful, visual sales pipeline",
-    color: "blue",
     gradient: "from-blue-500 to-blue-600",
-    screenshot: "/screenshots/capture-v3/crm.png",
-    screenshotAlt: "BizFlow CRM dashboard — pipeline value, win rate, conversion, today's follow-ups, and a live pipeline snapshot",
+    screenshot: "/screenshots/capture-v3/crm.webp",
+    screenshotAlt:
+      "BizFlow CRM dashboard: pipeline value, win rate, conversion, today's follow-ups, and a live pipeline snapshot",
+    tourStop: "crm",
     features: [
-      {
-        icon: Users,
-        title: "Visual Pipeline",
-        desc: "Drag-and-drop Kanban board with stages: New, Qualified, Proposal, Negotiation, Won/Lost.",
-      },
-      {
-        icon: Star,
-        title: "Lead Scoring",
-        desc: "Dynamic 0-100 scoring based on profile completeness, engagement, deal size, and priority.",
-      },
-      {
-        icon: Workflow,
-        title: "Workflow Automation",
-        desc: "Auto-assign leads, set priority, send notifications, and create tasks based on custom rules.",
-      },
-      {
-        icon: Mail,
-        title: "Email Integration",
-        desc: "Send emails with templates, track opens, and manage follow-ups directly from the CRM.",
-      },
-      {
-        icon: MessageSquare,
-        title: "WhatsApp Integration",
-        desc: "Share quotes, catalogs, and messages via WhatsApp with pre-built templates.",
-      },
-      {
-        icon: Calendar,
-        title: "Activity Calendar",
-        desc: "Visual calendar for all lead activities, follow-ups, tasks, and deadlines.",
-      },
-      {
-        icon: FileText,
-        title: "Quote Management",
-        desc: "Create, compare, and version quotes with PDF/DOCX export and email sharing.",
-      },
-      {
-        icon: BarChart3,
-        title: "CRM Analytics",
-        desc: "Team performance, lead source analysis, conversion rates, and pipeline value reports.",
-      },
+      { icon: Users, title: "Visual Pipeline", desc: "Drag-and-drop Kanban with New, Qualified, Proposal, Negotiation, Won/Lost." },
+      { icon: Star, title: "Lead Scoring", desc: "0-100 score from profile completeness, engagement, deal size and priority." },
+      { icon: Workflow, title: "Workflow Automation", desc: "Auto-assign leads, set priority, notify and create tasks from custom rules." },
+      { icon: Mail, title: "Email Integration", desc: "Templates, open tracking and follow-ups directly from the CRM." },
+      { icon: MessageSquare, title: "WhatsApp Integration", desc: "Share quotes, catalogs and messages with pre-built templates." },
+      { icon: Calendar, title: "Activity Calendar", desc: "Every lead activity, follow-up, task and deadline on one calendar." },
+      { icon: FileText, title: "Quote Management", desc: "Create, compare and version quotes with PDF/DOCX export." },
+      { icon: BarChart3, title: "CRM Analytics", desc: "Team performance, lead sources, conversion and pipeline value." },
     ],
   },
   {
@@ -87,31 +57,16 @@ const featureSections = [
     icon: Package,
     title: "Inventory Management",
     subtitle: "Complete control over your products, stock levels, and catalogs",
-    color: "emerald",
     gradient: "from-emerald-500 to-emerald-600",
-    screenshot: "/screenshots/capture-v3/inventory.png",
-    screenshotAlt: "BizFlow inventory — product catalogue with SKUs, categories, live stock levels and low-stock highlighting",
+    screenshot: "/screenshots/capture-v3/inventory.webp",
+    screenshotAlt:
+      "BizFlow inventory: product catalogue with SKUs, categories, live stock levels and low-stock highlighting",
+    tourStop: "inventory",
     features: [
-      {
-        icon: Package,
-        title: "Product Master",
-        desc: "Comprehensive product data: pricing tiers, HSN codes, dimensions, material grades, and images.",
-      },
-      {
-        icon: BarChart3,
-        title: "Stock Tracking",
-        desc: "Real-time stock levels with low-stock alerts, reorder points, and safety stock management.",
-      },
-      {
-        icon: ScanBarcode,
-        title: "Barcode Scanning",
-        desc: "Scan barcodes to quickly identify products and perform inventory operations on mobile.",
-      },
-      {
-        icon: FileSpreadsheet,
-        title: "Catalog Generation",
-        desc: "Create professional product catalogs as PDFs with images, specs, and pricing for sharing.",
-      },
+      { icon: Package, title: "Product Master", desc: "Pricing tiers, HSN codes, dimensions, material grades and images." },
+      { icon: BarChart3, title: "Stock Tracking", desc: "Live stock with low-stock alerts, reorder points and safety stock." },
+      { icon: ScanBarcode, title: "Barcode Scanning", desc: "Identify products and run stock operations by scan, on mobile." },
+      { icon: FileSpreadsheet, title: "Catalog Generation", desc: "Shareable PDF catalogs with images, specs and pricing." },
     ],
   },
   {
@@ -119,31 +74,16 @@ const featureSections = [
     icon: FileText,
     title: "Sales & Invoicing",
     subtitle: "GST-compliant invoicing with professional document generation",
-    color: "violet",
     gradient: "from-violet-500 to-violet-600",
-    screenshot: "/screenshots/capture-v3/sales-invoices.png",
-    screenshotAlt: "BizFlow invoices — outstanding, overdue, draft and paid KPIs over GST tax invoices with payment tracking",
+    screenshot: "/screenshots/capture-v3/sales-invoices.webp",
+    screenshotAlt:
+      "BizFlow invoices: outstanding, overdue, draft and paid KPIs over GST tax invoices with payment tracking",
+    tourStop: "sales-invoices",
     features: [
-      {
-        icon: FileText,
-        title: "Tax Invoices",
-        desc: "GST-compliant tax invoices with auto-calculation of CGST, SGST, and IGST.",
-      },
-      {
-        icon: FileText,
-        title: "Multiple Invoice Types",
-        desc: "Tax invoice, proforma invoice, and delivery challan — each with proper formatting.",
-      },
-      {
-        icon: FileSpreadsheet,
-        title: "PDF Export",
-        desc: "Professional invoices with your logo, signature, terms, and complete tax breakdown.",
-      },
-      {
-        icon: BarChart3,
-        title: "Sales Reports",
-        desc: "Product-wise, customer-wise, and period-wise sales analytics with CSV export.",
-      },
+      { icon: FileText, title: "Tax Invoices", desc: "GST-compliant invoices with automatic CGST, SGST and IGST." },
+      { icon: FileText, title: "Multiple Invoice Types", desc: "Tax invoice, proforma invoice and delivery challan, each formatted correctly." },
+      { icon: FileSpreadsheet, title: "PDF Export", desc: "Your logo, signature, terms and a complete tax breakdown." },
+      { icon: BarChart3, title: "Sales Reports", desc: "Product-wise, customer-wise and period-wise analytics with CSV export." },
     ],
   },
   {
@@ -151,113 +91,53 @@ const featureSections = [
     icon: ShoppingCart,
     title: "Purchase Management",
     subtitle: "Streamline procurement with approval workflows and supplier tracking",
-    color: "orange",
     gradient: "from-orange-500 to-orange-600",
-    screenshot: "/screenshots/capture-v3/purchases.png",
-    screenshotAlt: "BizFlow purchases — purchase orders with approval workflow, goods-receipt progress and open-value KPIs",
+    screenshot: "/screenshots/capture-v3/purchases.webp",
+    screenshotAlt:
+      "BizFlow purchases: purchase orders with approval workflow, goods-receipt progress and open-value KPIs",
+    tourStop: "purchases",
     features: [
-      {
-        icon: ShoppingCart,
-        title: "Purchase Orders",
-        desc: "Create POs with full lifecycle: Draft, Submitted, Approved, Rejected, Received.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Multi-level Approvals",
-        desc: "Configurable approval chain with comments, history tracking, and rejection handling.",
-      },
-      {
-        icon: Truck,
-        title: "Goods Receipt",
-        desc: "Record partial/full deliveries with quality check flags and auto stock updates.",
-      },
-      {
-        icon: FileSpreadsheet,
-        title: "Supplier Ledger",
-        desc: "Track supplier payments, outstanding balances, and complete transaction history.",
-      },
+      { icon: ShoppingCart, title: "Purchase Orders", desc: "Full lifecycle: Draft, Submitted, Approved, Rejected, Received." },
+      { icon: ShieldCheck, title: "Multi-level Approvals", desc: "Configurable approval chain with comments, history and rejections." },
+      { icon: Truck, title: "Goods Receipt", desc: "Partial or full deliveries with quality flags and automatic stock updates." },
+      { icon: FileSpreadsheet, title: "Supplier Ledger", desc: "Payments, outstanding balances and the complete transaction history." },
     ],
   },
   {
     id: "manufacturing",
     icon: Factory,
     title: "Production Control & Quality",
-    subtitle: "End-to-end production and quality — from BOM and work orders to inspections, NCRs and traceability",
-    color: "rose",
+    subtitle: "From BOM and work orders to inspections, NCRs and traceability",
     gradient: "from-rose-500 to-rose-600",
-    screenshot: "/screenshots/capture-v3/work-orders.png",
-    screenshotAlt: "BizFlow work orders — finished goods and sub-assemblies with live progress, floor status and drafts to release",
+    screenshot: "/screenshots/capture-v3/work-orders.webp",
+    screenshotAlt:
+      "BizFlow work orders: finished goods and sub-assemblies with live progress, floor status and drafts to release",
+    tourStop: "work-orders",
     features: [
-      {
-        icon: Network,
-        title: "Bill of Materials",
-        desc: "Multi-level BOMs with materials, operations and revisions — auto-costed and checked against live stock.",
-      },
-      {
-        icon: Factory,
-        title: "Work Orders",
-        desc: "Release finished goods and sub-assemblies, track live progress and floor status, in a table or board.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Quality Overview",
-        desc: "First-pass yield, rejections, quarantine and open NCRs — with pass rates and a supplier scorecard.",
-      },
-      {
-        icon: ClipboardCheck,
-        title: "Inspection Worklist",
-        desc: "Incoming, in-process and final inspections in one queue, with sample size from the bound template.",
-      },
-      {
-        icon: FileWarning,
-        title: "Non-Conformance (NCR)",
-        desc: "Track every reject — severity, quantity held out of stock, and rework / scrap / use-as-is disposition.",
-      },
-      {
-        icon: Waypoints,
-        title: "Control Points",
-        desc: "Gate quality at receipt, first article, in-process, final and pre-dispatch — block, warn or skip-lot.",
-      },
-      {
-        icon: FileCog,
-        title: "Quality Templates",
-        desc: "Reusable, versioned inspection specs — parameters, sample size and acceptance bound to products.",
-      },
-      {
-        icon: ScanBarcode,
-        title: "Lot Traceability",
-        desc: "Trace any lot or serial to where it was received, inspected, produced and used — both directions.",
-      },
+      { icon: Network, title: "Bill of Materials", desc: "Multi-level BOMs with operations and revisions, costed against live stock." },
+      { icon: Factory, title: "Work Orders", desc: "Release finished goods and sub-assemblies, track floor status in table or board." },
+      { icon: ShieldCheck, title: "Quality Overview", desc: "First-pass yield, rejections, quarantine, open NCRs and a supplier scorecard." },
+      { icon: ClipboardCheck, title: "Inspection Worklist", desc: "Incoming, in-process and final inspections in one queue." },
+      { icon: FileWarning, title: "Non-Conformance (NCR)", desc: "Severity, quantity held, and rework, scrap or use-as-is disposition." },
+      { icon: Waypoints, title: "Control Points", desc: "Gate quality at receipt, first article, in-process, final and dispatch." },
+      { icon: FileCog, title: "Quality Templates", desc: "Versioned inspection specs with sample size and acceptance rules." },
+      { icon: ScanBarcode, title: "Lot Traceability", desc: "Trace any lot or serial forwards and backwards." },
     ],
   },
   {
     id: "more",
     icon: ClipboardCheck,
-    title: "And Much More",
-    subtitle: "Task management, documents, reports, notifications, and team collaboration",
-    color: "cyan",
+    title: "Tasks, Documents & Team",
+    subtitle: "Task management, documents, notifications and team collaboration",
     gradient: "from-cyan-500 to-cyan-600",
+    screenshot: "/screenshots/capture-v3/tasks-board.webp",
+    screenshotAlt: "BizFlow tasks board: team tasks by status with assignees and deadlines",
+    tourStop: "tasks-board",
     features: [
-      {
-        icon: ClipboardCheck,
-        title: "Task Management",
-        desc: "Full lifecycle tasks with assignment, deadlines, attachments, and CRM integration.",
-      },
-      {
-        icon: FolderOpen,
-        title: "Document Management",
-        desc: "Google Drive-like file system with folders, upload, search, and multi-format support.",
-      },
-      {
-        icon: Bell,
-        title: "Smart Notifications",
-        desc: "11 notification types with per-channel control for push and email delivery.",
-      },
-      {
-        icon: UserCog,
-        title: "Team & Permissions",
-        desc: "6 preset roles with granular module-level permissions and invite-based onboarding.",
-      },
+      { icon: ClipboardCheck, title: "Task Management", desc: "Assignment, deadlines, attachments and links to CRM activities." },
+      { icon: FolderOpen, title: "Document Management", desc: "Folders, upload, search and multi-format support." },
+      { icon: Bell, title: "Smart Notifications", desc: "11 notification types with per-channel control for push and email." },
+      { icon: UserCog, title: "Team & Permissions", desc: "6 preset roles with module-level permissions and invite onboarding." },
     ],
   },
 ];
@@ -266,27 +146,22 @@ export default function FeaturesPage() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-20 sm:py-28">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground">
-                Powerful features for{" "}
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  every department
-                </span>
+                Powerful features for every department
               </h1>
-              <p className="mt-6 text-lg text-muted leading-relaxed">
-                BizFlow brings together CRM, inventory, sales, purchases, production
-                control &amp; quality, and task management in one unified platform. Explore
-                what each module can do.
+              <p className="mt-5 text-lg text-muted leading-relaxed">
+                CRM, inventory, sales, purchases, production control and tasks
+                in one platform. Every screen below is the real product.
               </p>
             </div>
           </AnimatedSection>
 
-          {/* Quick nav */}
-          <AnimatedSection delay={0.2}>
-            <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <AnimatedSection delay={0.05}>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               {featureSections.map((section) => (
                 <a
                   key={section.id}
@@ -294,7 +169,7 @@ export default function FeaturesPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-2 text-sm font-medium text-muted hover:text-primary hover:border-primary/30 transition-colors shadow-sm"
                 >
                   <section.icon className="h-4 w-4" />
-                  {section.title.split(" &")[0].split(" And")[0]}
+                  {section.title.split(" &")[0].split(",")[0]}
                 </a>
               ))}
             </div>
@@ -302,94 +177,117 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      {/* Feature Sections */}
-      {featureSections.map((section, sectionIndex) => (
-        <section
-          key={section.id}
-          id={section.id}
-          className={`py-20 sm:py-24 ${sectionIndex % 2 === 0 ? "bg-white" : "bg-surface"}`}
-        >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <AnimatedSection>
-              <div className="flex items-center gap-4 mb-4">
-                <div
-                  className={`inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${section.gradient}`}
-                >
-                  <section.icon className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-                    {section.title}
-                  </h2>
-                  <p className="text-muted">{section.subtitle}</p>
-                </div>
-              </div>
-            </AnimatedSection>
-
-            {section.screenshot && (
-              <AnimatedSection delay={0.1}>
-                <div className="mt-8 rounded-2xl overflow-hidden shadow-2xl shadow-slate-300/40 border border-slate-200/80 bg-white">
-                  <div className="bg-slate-100 px-4 py-2.5 flex items-center gap-2 border-b border-slate-200/60">
-                    <div className="flex gap-1.5">
-                      <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                      <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                      <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
+      {/* Module sections: screenshot on one side, feature list on the other */}
+      {featureSections.map((section, sectionIndex) => {
+        const flip = sectionIndex % 2 === 1;
+        const twoColumns = section.features.length > 4;
+        return (
+          <section
+            key={section.id}
+            id={section.id}
+            className={`scroll-mt-20 py-16 sm:py-20 ${sectionIndex % 2 === 0 ? "bg-white" : "bg-surface"}`}
+          >
+            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+              <div
+                className={`grid gap-10 lg:gap-14 items-center ${
+                  twoColumns ? "lg:grid-cols-[6fr_6fr]" : "lg:grid-cols-[7fr_5fr]"
+                }`}
+              >
+                <AnimatedSection className={flip ? "lg:order-2" : ""}>
+                  <div className="rounded-2xl overflow-hidden shadow-xl shadow-slate-300/40 border border-slate-200/80 bg-white">
+                    <div className="bg-slate-100 px-4 py-2 flex items-center gap-2 border-b border-slate-200/60">
+                      <div className="flex gap-1.5">
+                        <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
+                        <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+                        <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
+                      </div>
                     </div>
-                    <div className="flex-1 mx-12">
-                      <div className="h-4 bg-slate-200/80 rounded-full max-w-sm mx-auto" />
-                    </div>
+                    <img
+                      src={section.screenshot}
+                      alt={section.screenshotAlt}
+                      width={1600}
+                      height={914}
+                      loading={sectionIndex === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="w-full h-auto block"
+                    />
                   </div>
-                  <img
-                    src={section.screenshot}
-                    alt={section.screenshotAlt}
-                    className="w-full"
-                  />
-                </div>
-              </AnimatedSection>
-            )}
-
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {section.features.map((feature, i) => (
-                <AnimatedSection key={feature.title} delay={i * 0.05}>
-                  <div className="bg-white rounded-xl border border-slate-200 p-5 h-full hover:shadow-md transition-shadow">
-                    <feature.icon className="h-5 w-5 text-primary mb-3" />
-                    <h3 className="text-sm font-semibold text-foreground mb-1.5">
-                      {feature.title}
-                    </h3>
-                    <p className="text-xs text-muted leading-relaxed">
-                      {feature.desc}
-                    </p>
-                  </div>
+                  <Link
+                    href={`/demo#${section.tourStop}`}
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  >
+                    <PlayCircle className="h-4 w-4" />
+                    Open this screen in the product tour
+                  </Link>
                 </AnimatedSection>
-              ))}
+
+                <AnimatedSection className={flip ? "lg:order-1" : ""}>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div
+                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${section.gradient}`}
+                    >
+                      <section.icon className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+                        {section.title}
+                      </h2>
+                      <p className="text-muted mt-1">{section.subtitle}</p>
+                    </div>
+                  </div>
+
+                  <ul
+                    className={`grid gap-x-6 gap-y-5 ${twoColumns ? "sm:grid-cols-2" : "grid-cols-1"}`}
+                  >
+                    {section.features.map((feature) => (
+                      <li key={feature.title} className="flex gap-3">
+                        <feature.icon className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                        <div>
+                          <h3 className="text-sm font-semibold text-foreground">
+                            {feature.title}
+                          </h3>
+                          <p className="text-sm text-muted leading-relaxed mt-0.5">
+                            {feature.desc}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </AnimatedSection>
+              </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-blue-700 py-16">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
+      <section className="bg-slate-900 py-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
-            <h2 className="text-3xl font-bold text-white">
-              Ready to see it in action?
-            </h2>
-            <p className="mt-4 text-blue-100">
-              Take the self-guided product tour or book a personalized demo.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-blue-50 transition-colors"
-              >
-                Take the Product Tour <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-8 py-3 text-base font-semibold text-white hover:bg-white/10 transition-colors"
-              >
-                How Pricing Works
-              </Link>
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+              <div className="max-w-xl">
+                <h2 className="text-3xl font-bold text-white">
+                  See it on your own workflows
+                </h2>
+                <p className="mt-3 text-slate-400">
+                  A free 30-minute demo on your use cases, then a quote for exactly
+                  the modules you need.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+                <Link
+                  href="/contact?interest=Product Demo"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-colors"
+                >
+                  Book a Free Demo <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-600 px-8 py-3.5 text-base font-semibold text-white hover:bg-slate-800 transition-colors"
+                >
+                  How pricing works
+                </Link>
+              </div>
             </div>
           </AnimatedSection>
         </div>

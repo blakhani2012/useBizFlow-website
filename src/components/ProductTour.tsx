@@ -131,7 +131,7 @@ const stops: Stop[] = [
       "Low-stock and overdue-task alerts up top",
       "Quick actions + a live CRM pipeline snapshot",
     ],
-    image: `${IMG}/home.png`,
+    image: `${IMG}/home.webp`,
     url: "app.usebizflow.com/#/home",
     hotspots: [
       { left: 16.3, top: 33.5, width: 82, height: 5, target: "inventory", label: "34 products low — open the catalogue" },
@@ -152,7 +152,7 @@ const stops: Stop[] = [
       "Live progress & stage status per order",
       "Table or Board view; release, start, close",
     ],
-    image: `${IMG}/work-orders.png`,
+    image: `${IMG}/work-orders.webp`,
     url: "app.usebizflow.com/#/production",
     hotspots: [
       { left: 16.3, top: 28, width: 82, height: 6, target: "bom", label: "The BOM behind this work order" },
@@ -172,7 +172,7 @@ const stops: Stop[] = [
       "Auto-costed with total material value",
       "Stock-shortage flags before production",
     ],
-    image: `${IMG}/bom.png`,
+    image: `${IMG}/bom.webp`,
     url: "app.usebizflow.com/#/bom",
     hotspots: [
       { left: 16.3, top: 33, width: 82, height: 6, target: "work-orders", label: "Turn this BOM into a work order" },
@@ -192,7 +192,7 @@ const stops: Stop[] = [
       "Pass rate by inspection type",
       "Top defect codes + supplier scorecard",
     ],
-    image: `${IMG}/quality-overview.png`,
+    image: `${IMG}/quality-overview.webp`,
     url: "app.usebizflow.com/#/production/quality",
     hotspots: [
       { left: 82, top: 16, width: 16, height: 13, target: "ncr", label: "Open the NCRs awaiting action" },
@@ -212,7 +212,7 @@ const stops: Stop[] = [
       "Sample size from the bound template",
       "Assign, pass, fail or hold each check",
     ],
-    image: `${IMG}/inspections.png`,
+    image: `${IMG}/inspections.webp`,
     url: "app.usebizflow.com/#/production/inspections",
     hotspots: [
       { left: 16.3, top: 32, width: 82, height: 6, target: "ncr", label: "A failed check raises an NCR" },
@@ -231,7 +231,7 @@ const stops: Stop[] = [
       "Quantity held out of sellable stock",
       "Disposition: rework, scrap or use-as-is",
     ],
-    image: `${IMG}/ncr.png`,
+    image: `${IMG}/ncr.webp`,
     url: "app.usebizflow.com/#/production/ncr",
     hotspots: [
       { left: 16.3, top: 22, width: 82, height: 8, target: "inspections", label: "Back to the inspection that found it" },
@@ -250,7 +250,7 @@ const stops: Stop[] = [
       "Each gate binds a template + frequency",
       "Block, warn or skip-lot on a clean run",
     ],
-    image: `${IMG}/control-points.png`,
+    image: `${IMG}/control-points.webp`,
     url: "app.usebizflow.com/#/production/control-points",
     hotspots: [
       { left: 16.5, top: 33, width: 31, height: 20, target: "inspections", label: "Gates feed the inspection queue" },
@@ -269,7 +269,7 @@ const stops: Stop[] = [
       "Sample size + acceptance built in",
       "Versioned and bound to products/stages",
     ],
-    image: `${IMG}/quality-templates.png`,
+    image: `${IMG}/quality-templates.webp`,
     url: "app.usebizflow.com/#/production/quality-templates",
     hotspots: [
       { left: 16.3, top: 34, width: 82, height: 6, target: "inspections", label: "Templates drive the inspections" },
@@ -289,7 +289,7 @@ const stops: Stop[] = [
       "Today's follow-ups with one-tap call & email",
       "Live pipeline snapshot by stage",
     ],
-    image: `${IMG}/crm.png`,
+    image: `${IMG}/crm.webp`,
     url: "app.usebizflow.com/#/crm",
     crmTabs: true,
     hotspots: [
@@ -310,7 +310,7 @@ const stops: Stop[] = [
       "Lead scores & overdue follow-ups flagged",
       "One-click import, export & assignment",
     ],
-    image: `${IMG}/crm-leads.png`,
+    image: `${IMG}/crm-leads.webp`,
     url: "app.usebizflow.com/#/crm › Leads",
     crmTabs: true,
     hotspots: [],
@@ -328,7 +328,7 @@ const stops: Stop[] = [
       "Overdue follow-ups flagged in red",
       "Complete or reschedule in one tap",
     ],
-    image: `${IMG}/crm-followups.png`,
+    image: `${IMG}/crm-followups.webp`,
     url: "app.usebizflow.com/#/crm › Follow-ups",
     crmTabs: true,
     hotspots: [],
@@ -346,7 +346,7 @@ const stops: Stop[] = [
       "Average days in stage spots bottlenecks",
       "Stage conversion rates for coaching",
     ],
-    image: `${IMG}/crm-reports.png`,
+    image: `${IMG}/crm-reports.webp`,
     url: "app.usebizflow.com/#/crm › Reports",
     crmTabs: true,
     hotspots: [
@@ -366,7 +366,7 @@ const stops: Stop[] = [
       "Pipeline status on every contact",
       "Instant search across all contacts",
     ],
-    image: `${IMG}/crm-contacts.png`,
+    image: `${IMG}/crm-contacts.webp`,
     url: "app.usebizflow.com/#/crm › Contacts",
     crmTabs: true,
     hotspots: [],
@@ -384,7 +384,7 @@ const stops: Stop[] = [
       "Statuses from Draft to Completed",
       "Budget roll-up across campaigns",
     ],
-    image: `${IMG}/crm-campaigns.png`,
+    image: `${IMG}/crm-campaigns.webp`,
     url: "app.usebizflow.com/#/crm › Campaigns",
     crmTabs: true,
     hotspots: [],
@@ -403,7 +403,7 @@ const stops: Stop[] = [
       "Open, overdue, due-this-week & unassigned KPIs",
       "Tasks linked to projects and leads",
     ],
-    image: `${IMG}/tasks.png`,
+    image: `${IMG}/tasks.webp`,
     url: "app.usebizflow.com/#/tasks",
     taskTabs: true,
     hotspots: [
@@ -423,7 +423,7 @@ const stops: Stop[] = [
       "Overdue badges right on the column",
       "Filter the board by team member",
     ],
-    image: `${IMG}/tasks-board.png`,
+    image: `${IMG}/tasks-board.webp`,
     url: "app.usebizflow.com/#/tasks › Board",
     taskTabs: true,
     hotspots: [],
@@ -441,7 +441,7 @@ const stops: Stop[] = [
       "Workload and % done per assignee",
       "Completion trend over time",
     ],
-    image: `${IMG}/tasks-dashboard.png`,
+    image: `${IMG}/tasks-dashboard.webp`,
     url: "app.usebizflow.com/#/tasks › Dashboard",
     taskTabs: true,
     hotspots: [],
@@ -459,7 +459,7 @@ const stops: Stop[] = [
       "Grouped by category",
       "My Timesheet for effort logging",
     ],
-    image: `${IMG}/projects.png`,
+    image: `${IMG}/projects.webp`,
     url: "app.usebizflow.com/#/projects",
     hotspots: [
       { left: 16.3, top: 31, width: 82, height: 6, target: "tasks", label: "The tasks inside this project" },
@@ -479,7 +479,7 @@ const stops: Stop[] = [
       "Unpaid / draft / paid filters with totals",
       "Customers pulled straight from CRM",
     ],
-    image: `${IMG}/sales-invoices.png`,
+    image: `${IMG}/sales-invoices.webp`,
     url: "app.usebizflow.com/#/sales/invoices",
     hotspots: [
       { left: 16.3, top: 39, width: 82, height: 6, target: "sales-orders", label: "Raised from a sales order" },
@@ -498,7 +498,7 @@ const stops: Stop[] = [
       "Open orders & backlog value KPIs",
       "Partial invoicing tracked per order",
     ],
-    image: `${IMG}/sales-orders.png`,
+    image: `${IMG}/sales-orders.webp`,
     url: "app.usebizflow.com/#/sales/orders",
     hotspots: [
       { left: 16.3, top: 40, width: 82, height: 6, target: "sales-invoices", label: "Its invoices live in Invoices" },
@@ -517,7 +517,7 @@ const stops: Stop[] = [
       "GST & HSN on every line item",
       "Convert an accepted quote to an order",
     ],
-    image: `${IMG}/sales-quotes.png`,
+    image: `${IMG}/sales-quotes.webp`,
     url: "app.usebizflow.com/#/sales/quotes",
     hotspots: [
       { left: 16.3, top: 40, width: 82, height: 6, target: "sales-orders", label: "Accepted — becomes a sales order" },
@@ -536,7 +536,7 @@ const stops: Stop[] = [
       "Dispatch status & quantities tracked",
       "Delivery challans generated in a tap",
     ],
-    image: `${IMG}/sales-deliveries.png`,
+    image: `${IMG}/sales-deliveries.webp`,
     url: "app.usebizflow.com/#/sales/deliveries",
     hotspots: [
       { left: 16.3, top: 35, width: 82, height: 6, target: "sales-orders", label: "The order behind this delivery" },
@@ -555,7 +555,7 @@ const stops: Stop[] = [
       "Outstanding balance at a glance",
       "Shared with CRM, quotes & invoices",
     ],
-    image: `${IMG}/sales-customers.png`,
+    image: `${IMG}/sales-customers.webp`,
     url: "app.usebizflow.com/#/sales/customers",
     hotspots: [
       { left: 16.3, top: 24, width: 82, height: 6, target: "crm", label: "Customers begin as CRM leads" },
@@ -575,7 +575,7 @@ const stops: Stop[] = [
       "Partial receipt tracking per order",
       "Open value & overdue-PO KPIs",
     ],
-    image: `${IMG}/purchases.png`,
+    image: `${IMG}/purchases.webp`,
     url: "app.usebizflow.com/#/purchases",
     hotspots: [
       { left: 16.3, top: 39, width: 82, height: 6, target: "vendor-bills", label: "The bill raised against this PO" },
@@ -594,7 +594,7 @@ const stops: Stop[] = [
       "Due dates tracked per bill",
       "Matched to purchase orders",
     ],
-    image: `${IMG}/vendor-bills.png`,
+    image: `${IMG}/vendor-bills.webp`,
     url: "app.usebizflow.com/#/purchases/bills",
     hotspots: [
       { left: 16.3, top: 31, width: 82, height: 6, target: "purchases", label: "Raised from a purchase order" },
@@ -613,7 +613,7 @@ const stops: Stop[] = [
       "Payable balance & MSME flag",
       "Feeds purchase orders and bills",
     ],
-    image: `${IMG}/suppliers.png`,
+    image: `${IMG}/suppliers.webp`,
     url: "app.usebizflow.com/#/purchases/suppliers",
     hotspots: [
       { left: 16.3, top: 30, width: 82, height: 6, target: "vendor-bills", label: "This supplier's bills" },
@@ -633,7 +633,7 @@ const stops: Stop[] = [
       "Categories with product counts",
       "Barcode scan & quick add",
     ],
-    image: `${IMG}/inventory.png`,
+    image: `${IMG}/inventory.webp`,
     url: "app.usebizflow.com/#/catalog",
     hotspots: [
       { left: 16.3, top: 24, width: 82, height: 6, target: "purchases", label: "Low stock? Raise a purchase order" },
@@ -650,6 +650,20 @@ export default function ProductTour() {
     setIndex(((i % stops.length) + stops.length) % stops.length);
     if (manual) setPlaying(false);
   }, []);
+
+  // Deep links: /demo#crm opens the tour on that screen, paused. The URL is
+  // an external system; it is read once on mount and again on hash changes.
+  useEffect(() => {
+    const syncFromHash = () => {
+      const id = window.location.hash.replace("#", "");
+      const i = id ? stops.findIndex((s) => s.id === id) : -1;
+      if (i > 0) goTo(i);
+    };
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL on mount
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [goTo]);
 
   const goToId = useCallback(
     (id: string) => {
@@ -688,7 +702,7 @@ export default function ProductTour() {
   return (
     <div className="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-8 items-start">
       {/* Stop navigation — grouped by module on desktop, chips on mobile */}
-      <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
         <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0">
           {stops.map((s, i) => (
             <Fragment key={s.id}>
@@ -721,7 +735,54 @@ export default function ProductTour() {
       </div>
 
       {/* Stage */}
-      <div>
+      <div className="min-w-0">
+        {/* Caption + controls sit above the frame so title and screen are
+            always on screen together, even on a laptop */}
+        <div className="mb-5 grid md:grid-cols-[1fr_auto] gap-4 items-start">
+          <div key={stop.id} className="tour-fade-up">
+            <div className="text-xs font-semibold uppercase tracking-wider text-primary">
+              {stop.module} · Step {index + 1} of {stops.length}
+            </div>
+            <h3 className="mt-1 text-xl sm:text-2xl font-bold text-foreground">
+              {stop.title}
+            </h3>
+            <p className="mt-1.5 text-muted leading-relaxed max-w-2xl">
+              {stop.description}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 md:mt-1">
+            <button
+              type="button"
+              onClick={() => setPlaying((p) => !p)}
+              aria-label={playing ? "Pause tour" : "Play tour"}
+              className="h-10 w-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-muted hover:text-primary hover:border-primary/40 transition-colors"
+            >
+              {playing ? (
+                <Pause className="h-4 w-4" />
+              ) : (
+                <Play className="h-4 w-4 ml-0.5" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(index - 1)}
+              aria-label="Previous screen"
+              className="h-10 w-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-muted hover:text-primary hover:border-primary/40 transition-colors"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(index + 1)}
+              aria-label="Next screen"
+              className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-colors"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+
         {/* Browser frame */}
         <div className="rounded-2xl overflow-hidden shadow-2xl shadow-slate-300/50 border border-slate-200/80 bg-white">
           <div className="bg-slate-100 px-4 py-2.5 flex items-center gap-3 border-b border-slate-200/60">
@@ -735,24 +796,38 @@ export default function ProductTour() {
                 {stop.url}
               </div>
             </div>
-            <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-primary">
-              <MousePointerClick className="h-3.5 w-3.5" />
-              Click the dots — or the tabs
-            </div>
+            {hotspots.length > 0 && (
+              <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-muted">
+                <MousePointerClick className="h-3.5 w-3.5 text-primary" />
+                Pulsing dots jump to related screens
+              </div>
+            )}
           </div>
           <div className="relative aspect-[3010/1720] bg-slate-50">
-            {/* All screens stay mounted (preloaded CSS crossfade — interrupting
-                a transition mid-flight must never leave a blank stage) */}
-            {stops.map((s, i) => (
-              <img
-                key={s.id}
-                src={s.image}
-                alt={`BizFlow — ${s.title}`}
-                className={`pointer-events-none absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-500 ease-out ${
-                  i === index ? "opacity-100 scale-100" : "opacity-0 scale-[1.02]"
-                }`}
-              />
-            ))}
+            {/* Only the current screen and its neighbours are mounted, so the
+                page never downloads all 27 screens at once. The neighbours are
+                preloaded for the crossfade; each WebP is ~50 KB and stays in
+                the browser cache once seen. */}
+            {stops.map((s, i) => {
+              const near =
+                Math.abs(i - index) <= 1 ||
+                (index === 0 && i === stops.length - 1) ||
+                (index === stops.length - 1 && i === 0);
+              if (!near) return null;
+              return (
+                <img
+                  key={s.id}
+                  src={s.image}
+                  alt={`BizFlow — ${s.title}`}
+                  width={1600}
+                  height={914}
+                  decoding="async"
+                  className={`pointer-events-none absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-500 ease-out ${
+                    i === index ? "opacity-100 scale-100" : "opacity-0 scale-[1.02]"
+                  }`}
+                />
+              );
+            })}
 
             {/* In-screenshot hotspots: glowing dots for content, quiet hover
                 regions for the in-app tab bars */}
@@ -802,62 +877,18 @@ export default function ProductTour() {
           </div>
         </div>
 
-        {/* Caption + controls */}
-        <div className="mt-6 grid md:grid-cols-[1fr_auto] gap-6 items-start">
-          <div key={stop.id} className="tour-fade-up">
-            <div className="text-xs font-semibold uppercase tracking-wider text-primary">
-              {stop.module} · Step {index + 1} of {stops.length}
-            </div>
-            <h3 className="mt-1.5 text-xl sm:text-2xl font-bold text-foreground">
-              {stop.title}
-            </h3>
-            <p className="mt-2 text-muted leading-relaxed max-w-2xl">
-              {stop.description}
-            </p>
-            <ul className="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2">
-              {stop.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="flex items-center gap-2 text-sm text-muted"
-                >
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex items-center gap-2 md:mt-1">
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause tour" : "Play tour"}
-              className="h-10 w-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-muted hover:text-primary hover:border-primary/40 transition-colors"
-            >
-              {playing ? (
-                <Pause className="h-4 w-4" />
-              ) : (
-                <Play className="h-4 w-4 ml-0.5" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(index - 1)}
-              aria-label="Previous screen"
-              className="h-10 w-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-muted hover:text-primary hover:border-primary/40 transition-colors"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(index + 1)}
-              aria-label="Next screen"
-              className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-colors"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
+        {/* What to notice on this screen */}
+        <ul
+          key={`${stop.id}-highlights`}
+          className="tour-fade-up mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2"
+        >
+          {stop.highlights.map((h) => (
+            <li key={h} className="flex items-center gap-2 text-sm text-muted">
+              <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+              {h}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

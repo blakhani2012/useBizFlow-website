@@ -68,17 +68,14 @@ function ContactPageInner() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-20 sm:py-28">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground">
-                Get in{" "}
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  touch
-                </span>
+                Get in touch
               </h1>
-              <p className="mt-6 text-lg text-muted">
+              <p className="mt-5 text-lg text-muted">
                 Have questions? Want a demo? We&apos;d love to hear from you.
                 Our team typically responds within 24 hours.
               </p>
@@ -217,7 +214,7 @@ function ContactPageInner() {
                             name="first_name"
                             required
                             className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
-                            placeholder="John"
+                            placeholder="Priya"
                           />
                         </div>
                         <div>
@@ -229,7 +226,7 @@ function ContactPageInner() {
                             name="last_name"
                             required
                             className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
-                            placeholder="Doe"
+                            placeholder="Mehta"
                           />
                         </div>
                       </div>
@@ -243,7 +240,7 @@ function ContactPageInner() {
                           name="email"
                           required
                           className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
-                          placeholder="john@company.com"
+                          placeholder="priya@yourcompany.in"
                         />
                       </div>
 
@@ -255,7 +252,7 @@ function ContactPageInner() {
                           type="text"
                           name="company"
                           className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
-                          placeholder="Acme Inc."
+                          placeholder="Your company name"
                         />
                       </div>
 
