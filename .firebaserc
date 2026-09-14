@@ -7,8 +7,12 @@
       "hosting": {
         "website": [
           "usebizflow-website"
+        ],
+        "redirect": [
+          "usebizflow-redirect"
         ]
       }
     }
-  }
+  },
+  "etags": {}
 }

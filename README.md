@@ -13,7 +13,7 @@ Marketing website for **Deetzo** — the all-in-one business management platform
 - **Tailwind CSS v4**
 - **Framer Motion** — scroll-triggered animations
 - **Lucide React** — icons
-- Deployed on **Vercel** (planned)
+- Static export (`output: "export"`) deployed on **Firebase Hosting**
 
 ## Pages
 
@@ -29,32 +29,45 @@ Marketing website for **Deetzo** — the all-in-one business management platform
 
 ## Domain Architecture
 
+Everything runs on Firebase Hosting in project `bizflow-9983e`, across three sites:
+
 ```
-deetzo.com              → Marketing website (this repo, Vercel)
-erp.deetzo.com          → Deetzo Flutter app (Firebase Hosting)
+deetzo.com              → Marketing website (this repo)      site: usebizflow-website
+erp.deetzo.com          → Deetzo Flutter app                 site: bizflow-9983e
+usebizflow.com          → 301 to deetzo.com                  site: usebizflow-redirect
 *.deetzo.com (email)    → Google Workspace
 ```
 
-### DNS Records
+### DNS Records (`deetzo.com`)
 
 | Type | Host | Value | Purpose |
 |------|------|-------|---------|
+| A | `@` | `199.36.158.100` | Marketing site on Firebase Hosting |
 | CNAME | `erp` | `bizflow-9983e.web.app` | Flutter app on Firebase Hosting |
-| CNAME | `www` | `cname.vercel-dns.com` | Marketing site (add when deploying to Vercel) |
-| A | `@` | `76.76.21.21` | Marketing site root (add when deploying to Vercel) |
 | MX | `@` | *(Google Workspace)* | Email |
 | CNAME | *(Google-issued host)* | *(Google-issued value)* | Google Workspace domain verification |
 
-> **Note:** Vercel DNS records (A and www CNAME) should only be added after deploying to Vercel.
-> Records above are for `deetzo.com`; the equivalent `usebizflow.com` records stay in place
-> until that domain is retired or redirected.
+`usebizflow.com` keeps its A record pointing at Firebase; what changes is which
+*site* the domain is attached to (see the redirect section below).
 
-### Firebase Hosting Setup
+### Firebase Hosting sites
 
-- **Project:** `bizflow-9983e` *(project IDs cannot be renamed — kept as-is)*
-- **Hosting site:** `usebizflow-website` *(site name — kept as-is; see below)*
-- **Custom domain for the app:** `erp.deetzo.com`
-- **Default URL:** `bizflow-9983e.web.app`
+| Site | Serves | Custom domain |
+|------|--------|---------------|
+| `usebizflow-website` | this repo's `out/`, target `website` | `deetzo.com` |
+| `usebizflow-redirect` | `redirect/`, target `redirect` | `usebizflow.com` |
+| `bizflow-9983e` | the Flutter app (other repo) | `erp.deetzo.com` |
+
+Project ID and the first two site IDs cannot be renamed, so they still read
+`bizflow`/`usebizflow`. Only the domains they answer on matter.
+
+### Retiring `usebizflow.com`
+
+Firebase Hosting matches redirects on the **path only** — there is no way to
+condition on the request host. Since `usebizflow.com` and `deetzo.com` were both
+attached to the same site, a catch-all redirect there would have bounced
+`deetzo.com` to itself. Hence the separate `usebizflow-redirect` site, whose whole
+job is one 301.
 
 ### Google Workspace
 
@@ -135,15 +148,20 @@ These are outside the code and still need doing:
 - [x] **Logo and icons** — built from `screenshots-src/logo.png` by
       `python3 scripts/optimize-assets.py logos`.
 - [x] **Web3Forms** — key in `src/app/contact/page.tsx` re-pointed to the Deetzo inbox.
-- [ ] **Google Workspace** — create `support@deetzo.com` and forward the old addresses.
+- [x] **Old domain** — the `usebizflow-redirect` site is built and deployed, serving a
+      catch-all 301 to `deetzo.com`. **One manual step left:** in the Firebase console,
+      remove `usebizflow.com` as a custom domain from `usebizflow-website` and add it to
+      `usebizflow-redirect`. There is no CLI command for this. Firebase re-provisions the
+      SSL certificate on the new site, so expect `usebizflow.com` to be unreachable for a
+      while (usually minutes, up to 24h) — `deetzo.com` is unaffected throughout.
+- [ ] **Google Workspace** — confirm the `support@deetzo.com` mailbox exists (domain MX
+      already points at Google) and forward the old addresses to it. Send a test through
+      the contact form before it starts collecting real leads.
 - [ ] **App PWA name** — the Flutter app still installs as "Install BizFlow"; that string
       lives in the app repo's web manifest, not here.
 - [ ] **Product tour screenshots** — `public/screenshots/capture-v3/*.webp` are captures of
-      the app, which still shows the old branding in-product. Re-run
+      the app, which still shows the old branding and the old blue theme in-product. Re-run
       `scripts/capture-app-screens.js` after the app is rebranded.
-- [ ] **Firebase** — optionally create a new hosting site named `deetzo-website` and update
-      `.firebaserc`; the project ID itself cannot be renamed.
-- [ ] **Old domain** — set up a 301 redirect from `usebizflow.com` to `deetzo.com`.
 
 ## Related Repositories
 
