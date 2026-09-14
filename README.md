@@ -156,11 +156,12 @@ These are outside the code and still need doing:
       while (usually minutes, up to 24h) — `deetzo.com` is unaffected throughout.
 - [x] **Google Workspace** — `support@deetzo.com` exists and `deetzo.com` MX points at
       Google.
-- [ ] **Contact form delivery** — the form posts to Web3Forms, and it is the *access key*
-      (`src/app/contact/page.tsx`) that decides which inbox receives submissions, not the
-      address shown in the page copy. Only a real submission proves the key is bound to
-      `support@deetzo.com`, so send one test enquiry through the live form and confirm it
-      lands. Also forward the old `@usebizflow.com` addresses while the domain winds down.
+- [x] **Contact form delivery** — verified end to end on 14 Sep 2026: a test enquiry
+      through the live form arrived at `support@deetzo.com`. Note it is the Web3Forms
+      *access key* in `src/app/contact/page.tsx` that decides the destination inbox, not
+      the address shown in the page copy — re-test after ever changing that key.
+- [ ] **Old mailboxes** — forward the `@usebizflow.com` addresses while the domain winds
+      down.
 - [ ] **App PWA name** — the Flutter app still installs as "Install BizFlow"; that string
       lives in the app repo's web manifest, not here.
 - [ ] **Product tour screenshots** — `public/screenshots/capture-v3/*.webp` are captures of
