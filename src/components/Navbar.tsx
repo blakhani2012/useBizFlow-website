@@ -22,8 +22,8 @@ export default function Navbar() {
           <Link href="/" className="flex items-center">
             <img
               src="/logo-light.png"
-              alt="useBizflow"
-              width={541}
+              alt="Deetzo"
+              width={499}
               height={180}
               className="h-9 w-auto"
             />
@@ -43,7 +43,7 @@ export default function Navbar() {
 
           <div className="hidden md:flex md:items-center md:gap-x-4">
             <a
-              href="https://app.usebizflow.com"
+              href="https://erp.deetzo.com"
               className="text-sm font-medium text-muted hover:text-foreground transition-colors"
             >
               Sign In

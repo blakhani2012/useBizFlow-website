@@ -39,7 +39,7 @@ const featureSections = [
     gradient: "from-blue-500 to-blue-600",
     screenshot: "/screenshots/capture-v3/crm.webp",
     screenshotAlt:
-      "BizFlow CRM dashboard: pipeline value, win rate, conversion, today's follow-ups, and a live pipeline snapshot",
+      "Deetzo CRM dashboard: pipeline value, win rate, conversion, today's follow-ups, and a live pipeline snapshot",
     tourStop: "crm",
     features: [
       { icon: Users, title: "Visual Pipeline", desc: "Drag-and-drop Kanban with New, Qualified, Proposal, Negotiation, Won/Lost." },
@@ -60,7 +60,7 @@ const featureSections = [
     gradient: "from-emerald-500 to-emerald-600",
     screenshot: "/screenshots/capture-v3/inventory.webp",
     screenshotAlt:
-      "BizFlow inventory: product catalogue with SKUs, categories, live stock levels and low-stock highlighting",
+      "Deetzo inventory: product catalogue with SKUs, categories, live stock levels and low-stock highlighting",
     tourStop: "inventory",
     features: [
       { icon: Package, title: "Product Master", desc: "Pricing tiers, HSN codes, dimensions, material grades and images." },
@@ -77,7 +77,7 @@ const featureSections = [
     gradient: "from-violet-500 to-violet-600",
     screenshot: "/screenshots/capture-v3/sales-invoices.webp",
     screenshotAlt:
-      "BizFlow invoices: outstanding, overdue, draft and paid KPIs over GST tax invoices with payment tracking",
+      "Deetzo invoices: outstanding, overdue, draft and paid KPIs over GST tax invoices with payment tracking",
     tourStop: "sales-invoices",
     features: [
       { icon: FileText, title: "Tax Invoices", desc: "GST-compliant invoices with automatic CGST, SGST and IGST." },
@@ -94,7 +94,7 @@ const featureSections = [
     gradient: "from-orange-500 to-orange-600",
     screenshot: "/screenshots/capture-v3/purchases.webp",
     screenshotAlt:
-      "BizFlow purchases: purchase orders with approval workflow, goods-receipt progress and open-value KPIs",
+      "Deetzo purchases: purchase orders with approval workflow, goods-receipt progress and open-value KPIs",
     tourStop: "purchases",
     features: [
       { icon: ShoppingCart, title: "Purchase Orders", desc: "Full lifecycle: Draft, Submitted, Approved, Rejected, Received." },
@@ -111,7 +111,7 @@ const featureSections = [
     gradient: "from-rose-500 to-rose-600",
     screenshot: "/screenshots/capture-v3/work-orders.webp",
     screenshotAlt:
-      "BizFlow work orders: finished goods and sub-assemblies with live progress, floor status and drafts to release",
+      "Deetzo work orders: finished goods and sub-assemblies with live progress, floor status and drafts to release",
     tourStop: "work-orders",
     features: [
       { icon: Network, title: "Bill of Materials", desc: "Multi-level BOMs with operations and revisions, costed against live stock." },
@@ -131,7 +131,7 @@ const featureSections = [
     subtitle: "Task management, documents, notifications and team collaboration",
     gradient: "from-cyan-500 to-cyan-600",
     screenshot: "/screenshots/capture-v3/tasks-board.webp",
-    screenshotAlt: "BizFlow tasks board: team tasks by status with assignees and deadlines",
+    screenshotAlt: "Deetzo tasks board: team tasks by status with assignees and deadlines",
     tourStop: "tasks-board",
     features: [
       { icon: ClipboardCheck, title: "Task Management", desc: "Assignment, deadlines, attachments and links to CRM activities." },
@@ -146,7 +146,7 @@ export default function FeaturesPage() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">

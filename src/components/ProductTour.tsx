@@ -132,7 +132,7 @@ const stops: Stop[] = [
       "Quick actions + a live CRM pipeline snapshot",
     ],
     image: `${IMG}/home.webp`,
-    url: "app.usebizflow.com/#/home",
+    url: "erp.deetzo.com/#/home",
     hotspots: [
       { left: 16.3, top: 33.5, width: 82, height: 5, target: "inventory", label: "34 products low — open the catalogue" },
       { left: 16.3, top: 71, width: 45, height: 21, target: "crm", label: "Jump into the CRM pipeline" },
@@ -153,7 +153,7 @@ const stops: Stop[] = [
       "Table or Board view; release, start, close",
     ],
     image: `${IMG}/work-orders.webp`,
-    url: "app.usebizflow.com/#/production",
+    url: "erp.deetzo.com/#/production",
     hotspots: [
       { left: 16.3, top: 28, width: 82, height: 6, target: "bom", label: "The BOM behind this work order" },
       { left: 16.3, top: 14, width: 25, height: 13, target: "inspections", label: "Jobs feed the inspection queue" },
@@ -173,7 +173,7 @@ const stops: Stop[] = [
       "Stock-shortage flags before production",
     ],
     image: `${IMG}/bom.webp`,
-    url: "app.usebizflow.com/#/bom",
+    url: "erp.deetzo.com/#/bom",
     hotspots: [
       { left: 16.3, top: 33, width: 82, height: 6, target: "work-orders", label: "Turn this BOM into a work order" },
       { left: 75.5, top: 16, width: 23, height: 13, target: "inventory", label: "22 with stock shortage — check items" },
@@ -193,7 +193,7 @@ const stops: Stop[] = [
       "Top defect codes + supplier scorecard",
     ],
     image: `${IMG}/quality-overview.webp`,
-    url: "app.usebizflow.com/#/production/quality",
+    url: "erp.deetzo.com/#/production/quality",
     hotspots: [
       { left: 82, top: 16, width: 16, height: 13, target: "ncr", label: "Open the NCRs awaiting action" },
       { left: 16.3, top: 30, width: 30, height: 15, target: "inspections", label: "See the inspections behind this" },
@@ -213,7 +213,7 @@ const stops: Stop[] = [
       "Assign, pass, fail or hold each check",
     ],
     image: `${IMG}/inspections.webp`,
-    url: "app.usebizflow.com/#/production/inspections",
+    url: "erp.deetzo.com/#/production/inspections",
     hotspots: [
       { left: 16.3, top: 32, width: 82, height: 6, target: "ncr", label: "A failed check raises an NCR" },
     ],
@@ -232,7 +232,7 @@ const stops: Stop[] = [
       "Disposition: rework, scrap or use-as-is",
     ],
     image: `${IMG}/ncr.webp`,
-    url: "app.usebizflow.com/#/production/ncr",
+    url: "erp.deetzo.com/#/production/ncr",
     hotspots: [
       { left: 16.3, top: 22, width: 82, height: 8, target: "inspections", label: "Back to the inspection that found it" },
     ],
@@ -251,7 +251,7 @@ const stops: Stop[] = [
       "Block, warn or skip-lot on a clean run",
     ],
     image: `${IMG}/control-points.webp`,
-    url: "app.usebizflow.com/#/production/control-points",
+    url: "erp.deetzo.com/#/production/control-points",
     hotspots: [
       { left: 16.5, top: 33, width: 31, height: 20, target: "inspections", label: "Gates feed the inspection queue" },
     ],
@@ -270,7 +270,7 @@ const stops: Stop[] = [
       "Versioned and bound to products/stages",
     ],
     image: `${IMG}/quality-templates.webp`,
-    url: "app.usebizflow.com/#/production/quality-templates",
+    url: "erp.deetzo.com/#/production/quality-templates",
     hotspots: [
       { left: 16.3, top: 34, width: 82, height: 6, target: "inspections", label: "Templates drive the inspections" },
     ],
@@ -290,7 +290,7 @@ const stops: Stop[] = [
       "Live pipeline snapshot by stage",
     ],
     image: `${IMG}/crm.webp`,
-    url: "app.usebizflow.com/#/crm",
+    url: "erp.deetzo.com/#/crm",
     crmTabs: true,
     hotspots: [
       { left: 16.5, top: 44, width: 39, height: 45, target: "crm-followups", label: "Follow-ups on a calendar" },
@@ -311,7 +311,7 @@ const stops: Stop[] = [
       "One-click import, export & assignment",
     ],
     image: `${IMG}/crm-leads.webp`,
-    url: "app.usebizflow.com/#/crm › Leads",
+    url: "erp.deetzo.com/#/crm › Leads",
     crmTabs: true,
     hotspots: [],
   },
@@ -329,7 +329,7 @@ const stops: Stop[] = [
       "Complete or reschedule in one tap",
     ],
     image: `${IMG}/crm-followups.webp`,
-    url: "app.usebizflow.com/#/crm › Follow-ups",
+    url: "erp.deetzo.com/#/crm › Follow-ups",
     crmTabs: true,
     hotspots: [],
   },
@@ -347,7 +347,7 @@ const stops: Stop[] = [
       "Stage conversion rates for coaching",
     ],
     image: `${IMG}/crm-reports.webp`,
-    url: "app.usebizflow.com/#/crm › Reports",
+    url: "erp.deetzo.com/#/crm › Reports",
     crmTabs: true,
     hotspots: [
       { left: 16.5, top: 30, width: 82, height: 34, target: "crm-leads", label: "The leads behind these numbers" },
@@ -367,7 +367,7 @@ const stops: Stop[] = [
       "Instant search across all contacts",
     ],
     image: `${IMG}/crm-contacts.webp`,
-    url: "app.usebizflow.com/#/crm › Contacts",
+    url: "erp.deetzo.com/#/crm › Contacts",
     crmTabs: true,
     hotspots: [],
   },
@@ -385,7 +385,7 @@ const stops: Stop[] = [
       "Budget roll-up across campaigns",
     ],
     image: `${IMG}/crm-campaigns.webp`,
-    url: "app.usebizflow.com/#/crm › Campaigns",
+    url: "erp.deetzo.com/#/crm › Campaigns",
     crmTabs: true,
     hotspots: [],
   },
@@ -404,7 +404,7 @@ const stops: Stop[] = [
       "Tasks linked to projects and leads",
     ],
     image: `${IMG}/tasks.webp`,
-    url: "app.usebizflow.com/#/tasks",
+    url: "erp.deetzo.com/#/tasks",
     taskTabs: true,
     hotspots: [
       { left: 16.3, top: 40, width: 82, height: 6, target: "projects", label: "Open the project this task belongs to" },
@@ -424,7 +424,7 @@ const stops: Stop[] = [
       "Filter the board by team member",
     ],
     image: `${IMG}/tasks-board.webp`,
-    url: "app.usebizflow.com/#/tasks › Board",
+    url: "erp.deetzo.com/#/tasks › Board",
     taskTabs: true,
     hotspots: [],
   },
@@ -442,7 +442,7 @@ const stops: Stop[] = [
       "Completion trend over time",
     ],
     image: `${IMG}/tasks-dashboard.webp`,
-    url: "app.usebizflow.com/#/tasks › Dashboard",
+    url: "erp.deetzo.com/#/tasks › Dashboard",
     taskTabs: true,
     hotspots: [],
   },
@@ -460,7 +460,7 @@ const stops: Stop[] = [
       "My Timesheet for effort logging",
     ],
     image: `${IMG}/projects.webp`,
-    url: "app.usebizflow.com/#/projects",
+    url: "erp.deetzo.com/#/projects",
     hotspots: [
       { left: 16.3, top: 31, width: 82, height: 6, target: "tasks", label: "The tasks inside this project" },
     ],
@@ -480,7 +480,7 @@ const stops: Stop[] = [
       "Customers pulled straight from CRM",
     ],
     image: `${IMG}/sales-invoices.webp`,
-    url: "app.usebizflow.com/#/sales/invoices",
+    url: "erp.deetzo.com/#/sales/invoices",
     hotspots: [
       { left: 16.3, top: 39, width: 82, height: 6, target: "sales-orders", label: "Raised from a sales order" },
     ],
@@ -499,7 +499,7 @@ const stops: Stop[] = [
       "Partial invoicing tracked per order",
     ],
     image: `${IMG}/sales-orders.webp`,
-    url: "app.usebizflow.com/#/sales/orders",
+    url: "erp.deetzo.com/#/sales/orders",
     hotspots: [
       { left: 16.3, top: 40, width: 82, height: 6, target: "sales-invoices", label: "Its invoices live in Invoices" },
     ],
@@ -518,7 +518,7 @@ const stops: Stop[] = [
       "Convert an accepted quote to an order",
     ],
     image: `${IMG}/sales-quotes.webp`,
-    url: "app.usebizflow.com/#/sales/quotes",
+    url: "erp.deetzo.com/#/sales/quotes",
     hotspots: [
       { left: 16.3, top: 40, width: 82, height: 6, target: "sales-orders", label: "Accepted — becomes a sales order" },
     ],
@@ -537,7 +537,7 @@ const stops: Stop[] = [
       "Delivery challans generated in a tap",
     ],
     image: `${IMG}/sales-deliveries.webp`,
-    url: "app.usebizflow.com/#/sales/deliveries",
+    url: "erp.deetzo.com/#/sales/deliveries",
     hotspots: [
       { left: 16.3, top: 35, width: 82, height: 6, target: "sales-orders", label: "The order behind this delivery" },
     ],
@@ -556,7 +556,7 @@ const stops: Stop[] = [
       "Shared with CRM, quotes & invoices",
     ],
     image: `${IMG}/sales-customers.webp`,
-    url: "app.usebizflow.com/#/sales/customers",
+    url: "erp.deetzo.com/#/sales/customers",
     hotspots: [
       { left: 16.3, top: 24, width: 82, height: 6, target: "crm", label: "Customers begin as CRM leads" },
     ],
@@ -576,7 +576,7 @@ const stops: Stop[] = [
       "Open value & overdue-PO KPIs",
     ],
     image: `${IMG}/purchases.webp`,
-    url: "app.usebizflow.com/#/purchases",
+    url: "erp.deetzo.com/#/purchases",
     hotspots: [
       { left: 16.3, top: 39, width: 82, height: 6, target: "vendor-bills", label: "The bill raised against this PO" },
     ],
@@ -595,7 +595,7 @@ const stops: Stop[] = [
       "Matched to purchase orders",
     ],
     image: `${IMG}/vendor-bills.webp`,
-    url: "app.usebizflow.com/#/purchases/bills",
+    url: "erp.deetzo.com/#/purchases/bills",
     hotspots: [
       { left: 16.3, top: 31, width: 82, height: 6, target: "purchases", label: "Raised from a purchase order" },
     ],
@@ -614,7 +614,7 @@ const stops: Stop[] = [
       "Feeds purchase orders and bills",
     ],
     image: `${IMG}/suppliers.webp`,
-    url: "app.usebizflow.com/#/purchases/suppliers",
+    url: "erp.deetzo.com/#/purchases/suppliers",
     hotspots: [
       { left: 16.3, top: 30, width: 82, height: 6, target: "vendor-bills", label: "This supplier's bills" },
     ],
@@ -634,7 +634,7 @@ const stops: Stop[] = [
       "Barcode scan & quick add",
     ],
     image: `${IMG}/inventory.webp`,
-    url: "app.usebizflow.com/#/catalog",
+    url: "erp.deetzo.com/#/catalog",
     hotspots: [
       { left: 16.3, top: 24, width: 82, height: 6, target: "purchases", label: "Low stock? Raise a purchase order" },
     ],
@@ -818,7 +818,7 @@ export default function ProductTour() {
                 <img
                   key={s.id}
                   src={s.image}
-                  alt={`BizFlow — ${s.title}`}
+                  alt={`Deetzo — ${s.title}`}
                   width={1600}
                   height={914}
                   decoding="async"

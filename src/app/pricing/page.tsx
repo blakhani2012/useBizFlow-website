@@ -70,7 +70,7 @@ const steps = [
     icon: CalendarCheck,
     title: "Book a free demo",
     description:
-      "A 30-minute walkthrough of BizFlow on your use cases — no commitment, no credit card, no sales pressure.",
+      "A 30-minute walkthrough of Deetzo on your use cases — no commitment, no credit card, no sales pressure.",
   },
   {
     icon: Puzzle,
@@ -98,19 +98,19 @@ const included = [
 const faqs = [
   {
     q: "Why don't you list prices on this page?",
-    a: "Because no two businesses use BizFlow the same way. A trading business that needs Sales & Inventory shouldn't pay the same as a manufacturer using every module. After a short demo, we quote you only for the modules and seats you actually need.",
+    a: "Because no two businesses use Deetzo the same way. A trading business that needs Sales & Inventory shouldn't pay the same as a manufacturer using every module. After a short demo, we quote you only for the modules and seats you actually need.",
   },
   {
     q: "What decides my price?",
-    a: "Two things: which modules you switch on, and how many team members will use BizFlow. That's it — no per-feature surprises, no hidden fees.",
+    a: "Two things: which modules you switch on, and how many team members will use Deetzo. That's it — no per-feature surprises, no hidden fees.",
   },
   {
     q: "Is the demo really free? Is there any commitment?",
-    a: "Yes, completely free and commitment-free. It's a 30-minute session where we walk through BizFlow on scenarios from your business, answer your questions, and only then talk pricing.",
+    a: "Yes, completely free and commitment-free. It's a 30-minute session where we walk through Deetzo on scenarios from your business, answer your questions, and only then talk pricing.",
   },
   {
     q: "Can I add or remove modules later?",
-    a: "Absolutely. BizFlow is modular by design — you can switch on Manufacturing or Purchases later as your business grows, and your price adjusts accordingly.",
+    a: "Absolutely. Deetzo is modular by design — you can switch on Manufacturing or Purchases later as your business grows, and your price adjusts accordingly.",
   },
   {
     q: "Do you offer annual billing discounts?",
@@ -141,7 +141,7 @@ export default function PricingPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-violet-50 py-14 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -154,7 +154,7 @@ export default function PricingPage() {
               </h1>
               <p className="mt-5 text-lg text-muted leading-relaxed">
                 Every business is different — so we don&apos;t do one-size-fits-all
-                plans. Pick the modules you need, see BizFlow in a free demo, and
+                plans. Pick the modules you need, see Deetzo in a free demo, and
                 get a quote tailored to your team.
               </p>
             </div>
@@ -290,7 +290,7 @@ export default function PricingPage() {
                 Always included, whatever you choose
               </h2>
               <p className="mt-3 text-muted">
-                Every BizFlow setup ships with the essentials — at no extra cost.
+                Every Deetzo setup ships with the essentials — at no extra cost.
               </p>
             </div>
           </AnimatedSection>
@@ -349,19 +349,19 @@ export default function PricingPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-blue-700 py-16">
+      <section className="bg-gradient-to-r from-primary to-primary-dark py-16">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl font-bold text-white">
-              See BizFlow in action first
+              See Deetzo in action first
             </h2>
-            <p className="mt-3 text-blue-100">
+            <p className="mt-3 text-violet-100">
               Take the self-guided product tour, or book a live demo with our team.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact?interest=Product Demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-violet-50 transition-colors"
               >
                 Book a Free Demo <ArrowRight className="h-4 w-4" />
               </Link>

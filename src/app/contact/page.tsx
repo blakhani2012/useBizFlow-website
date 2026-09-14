@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 
 // Get your free access key at https://web3forms.com
-// Enter support@usebizflow.com to receive form submissions via email
-const WEB3FORMS_ACCESS_KEY = "e5167ec0-8ffb-4b28-a9bd-6ea09ad337e9";
+// Enter support@deetzo.com to receive form submissions via email
+const WEB3FORMS_ACCESS_KEY = "8fdca415-6ab8-4528-ad3d-43e89c8c7644";
 
 function ContactPageInner() {
   // Prefill from links like /contact?interest=Custom Pricing&modules=CRM,...
@@ -31,7 +31,7 @@ function ContactPageInner() {
   const [interest, setInterest] = useState(searchParams.get("interest") ?? "");
   const [message, setMessage] = useState(
     modulesParam
-      ? `Hi, I'd like a demo of BizFlow. We're interested in these modules: ${modulesParam}.`
+      ? `Hi, I'd like a demo of Deetzo. We're interested in these modules: ${modulesParam}.`
       : ""
   );
 
@@ -42,8 +42,8 @@ function ContactPageInner() {
 
     const formData = new FormData(e.currentTarget);
     formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-    formData.append("subject", "New Inquiry from BizFlow Website");
-    formData.append("from_name", "BizFlow Website");
+    formData.append("subject", "New Inquiry from Deetzo Website");
+    formData.append("from_name", "Deetzo Website");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -59,7 +59,7 @@ function ContactPageInner() {
         setError("Something went wrong. Please try again or email us directly.");
       }
     } catch {
-      setError("Network error. Please try again or email us at support@usebizflow.com");
+      setError("Network error. Please try again or email us at support@deetzo.com");
     } finally {
       setLoading(false);
     }
@@ -68,7 +68,7 @@ function ContactPageInner() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -95,7 +95,7 @@ function ContactPageInner() {
                   Let&apos;s talk about your business
                 </h2>
                 <p className="text-muted mb-8">
-                  Whether you&apos;re exploring BizFlow for the first time or ready to
+                  Whether you&apos;re exploring Deetzo for the first time or ready to
                   get started, we&apos;re here to help you find the right solution.
                 </p>
 
@@ -109,7 +109,7 @@ function ContactPageInner() {
                         Email
                       </div>
                       <div className="text-sm text-muted">
-                        support@usebizflow.com
+                        support@deetzo.com
                       </div>
                     </div>
                   </div>

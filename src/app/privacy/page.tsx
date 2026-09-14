@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | BizFlow",
+  title: "Privacy Policy | Deetzo",
   description:
-    "How BizFlow collects, uses, and protects your information — covering the website, demo requests, and the BizFlow application.",
+    "How Deetzo collects, uses, and protects your information — covering the website, demo requests, and the Deetzo application.",
 };
 
 const sections = [
   {
     heading: "Who we are",
     body: [
-      "BizFlow is a business management platform operated by Finscape Innovation (“we”, “us”). This policy explains what information we collect through usebizflow.com and how we handle it. You can reach us anytime at support@usebizflow.com.",
+      "Deetzo is a business management platform operated by Finscape Innovation (“we”, “us”). This policy explains what information we collect through deetzo.com and how we handle it. You can reach us anytime at support@deetzo.com.",
     ],
   },
   {
@@ -38,9 +38,9 @@ const sections = [
     ],
   },
   {
-    heading: "Data in the BizFlow application",
+    heading: "Data in the Deetzo application",
     body: [
-      "Business data you store inside the BizFlow application (your leads, invoices, inventory, documents, and so on) belongs to you. We process it only to provide the service to you, under the terms of your service agreement. This website policy covers the marketing site and demo requests; your service agreement governs application data in detail.",
+      "Business data you store inside the Deetzo application (your leads, invoices, inventory, documents, and so on) belongs to you. We process it only to provide the service to you, under the terms of your service agreement. This website policy covers the marketing site and demo requests; your service agreement governs application data in detail.",
     ],
   },
   {
@@ -52,7 +52,7 @@ const sections = [
   {
     heading: "Your rights",
     body: [
-      "You can ask us to access, correct, or delete the personal information we hold about you, or to stop contacting you, by emailing support@usebizflow.com. We respond within a reasonable time and in line with applicable Indian data protection law.",
+      "You can ask us to access, correct, or delete the personal information we hold about you, or to stop contacting you, by emailing support@deetzo.com. We respond within a reasonable time and in line with applicable Indian data protection law.",
     ],
   },
   {
@@ -66,7 +66,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-16 sm:py-20">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Privacy Policy</h1>
           <p className="mt-3 text-muted">Last updated: 12 June 2026</p>
@@ -86,8 +86,8 @@ export default function PrivacyPage() {
           ))}
           <div className="rounded-2xl bg-surface border border-slate-100 p-6 text-sm text-muted">
             Questions about this policy or your data? Email{" "}
-            <a href="mailto:support@usebizflow.com" className="text-primary font-medium">
-              support@usebizflow.com
+            <a href="mailto:support@deetzo.com" className="text-primary font-medium">
+              support@deetzo.com
             </a>{" "}
             or see our <Link href="/terms" className="text-primary font-medium">Terms of Service</Link>.
           </div>

@@ -5,16 +5,16 @@ import ProductTour from "@/components/ProductTour";
 import { ArrowRight, MousePointerClick } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Product Tour — BizFlow",
+  title: "Product Tour — Deetzo",
   description:
-    "Take a self-guided tour of BizFlow: production control & quality, CRM pipeline, work orders, invoicing, purchases, tasks and inventory — see the real product before you book a demo.",
+    "Take a self-guided tour of Deetzo: production control & quality, CRM pipeline, work orders, invoicing, purchases, tasks and inventory — see the real product before you book a demo.",
 };
 
 export default function DemoPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 py-12 sm:py-14">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-violet-50 py-12 sm:py-14">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -23,7 +23,7 @@ export default function DemoPage() {
                 Self-guided tour · 27 product screens
               </div>
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
-                See BizFlow in action
+                See Deetzo in action
               </h1>
               <p className="mt-4 text-lg text-muted leading-relaxed">
                 Walk through the actual product, from production control and
@@ -45,13 +45,13 @@ export default function DemoPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-blue-700 py-16">
+      <section className="bg-gradient-to-r from-primary to-primary-dark py-16">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl font-bold text-white">
               Want to see it on your business?
             </h2>
-            <p className="mt-3 text-blue-100 max-w-2xl mx-auto">
+            <p className="mt-3 text-violet-100 max-w-2xl mx-auto">
               Book a free 30-minute live demo — we&apos;ll walk through your
               workflows, answer questions, and tailor a quote to the modules you
               need.
@@ -59,7 +59,7 @@ export default function DemoPage() {
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact?interest=Product Demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-violet-50 transition-colors"
               >
                 Book a Free Demo <ArrowRight className="h-4 w-4" />
               </Link>

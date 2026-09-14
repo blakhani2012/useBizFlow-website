@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About BizFlow — Built by Finscape Innovation",
+  title: "About Deetzo — Built by Finscape Innovation",
   description:
-    "Why we built an all-in-one business management platform for growing Indian businesses, and the team behind BizFlow.",
+    "Why we built an all-in-one business management platform for growing Indian businesses, and the team behind Deetzo.",
 };
 
 export default function AboutLayout({

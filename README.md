@@ -1,6 +1,11 @@
-# BizFlow Marketing Website
+# Deetzo Marketing Website
 
-Marketing website for **BizFlow** — the all-in-one business management platform.
+Marketing website for **Deetzo** — the all-in-one business management platform.
+
+> **Rebrand note:** the product was previously called *useBizflow*. Site copy, links and
+> the support address now use Deetzo. The Firebase project ID (`bizflow-9983e`) and the
+> hosting site name (`usebizflow-website`) are immutable infrastructure identifiers and
+> still carry the old name — see [Outstanding rebrand tasks](#outstanding-rebrand-tasks).
 
 ## Tech Stack
 
@@ -16,42 +21,68 @@ Marketing website for **BizFlow** — the all-in-one business management platfor
 |-------|-------------|
 | `/` | Homepage — hero, modules showcase, highlights, testimonials, CTA |
 | `/features` | Detailed breakdown of all 6 modules (CRM, Inventory, Sales, Purchases, Manufacturing, More) |
-| `/pricing` | Free / Pro / Business tiers with FAQ |
+| `/pricing` | Modular pricing — quote after a demo, with FAQ |
+| `/demo` | Self-guided product tour |
 | `/contact` | Contact form + company info |
 | `/about` | Company story, timeline, core values |
+| `/privacy`, `/terms` | Legal pages |
 
 ## Domain Architecture
 
 ```
-usebizflow.com              → Marketing website (this repo, Vercel)
-app.usebizflow.com          → BizFlow Flutter app (Firebase Hosting)
-*.usebizflow.com (email)    → Google Workspace
+deetzo.com              → Marketing website (this repo, Vercel)
+erp.deetzo.com          → Deetzo Flutter app (Firebase Hosting)
+*.deetzo.com (email)    → Google Workspace
 ```
 
-### DNS Records (BigRock)
+### DNS Records
 
 | Type | Host | Value | Purpose |
 |------|------|-------|---------|
-| CNAME | `app` | `bizflow-9983e.web.app` | Flutter app on Firebase Hosting |
+| CNAME | `erp` | `bizflow-9983e.web.app` | Flutter app on Firebase Hosting |
 | CNAME | `www` | `cname.vercel-dns.com` | Marketing site (add when deploying to Vercel) |
 | A | `@` | `76.76.21.21` | Marketing site root (add when deploying to Vercel) |
-| MX | `@` | *(Google Workspace)* | Email — configured by BigRock |
-| CNAME | `fudxogqab75i` | `gv-odxxwna46yiqg4.dv.googlehosted.com` | Google Workspace domain verification |
+| MX | `@` | *(Google Workspace)* | Email |
+| CNAME | *(Google-issued host)* | *(Google-issued value)* | Google Workspace domain verification |
 
 > **Note:** Vercel DNS records (A and www CNAME) should only be added after deploying to Vercel.
+> Records above are for `deetzo.com`; the equivalent `usebizflow.com` records stay in place
+> until that domain is retired or redirected.
 
 ### Firebase Hosting Setup
 
-- **Project:** `bizflow-9983e`
-- **Custom domain:** `app.usebizflow.com` (pending SSL provisioning)
-- **Default URL:** `bizflow-9983e.web.app` (still works)
-- **Status:** CNAME record added, waiting for Firebase to verify and provision SSL certificate (can take up to 24 hours)
+- **Project:** `bizflow-9983e` *(project IDs cannot be renamed — kept as-is)*
+- **Hosting site:** `usebizflow-website` *(site name — kept as-is; see below)*
+- **Custom domain for the app:** `erp.deetzo.com`
+- **Default URL:** `bizflow-9983e.web.app`
 
 ### Google Workspace
 
-- **Registrar:** BigRock
-- **Domain:** `usebizflow.com`
-- **Email:** `hello@usebizflow.com`, `bhavesh@usebizflow.com`
+- **Domain:** `deetzo.com`
+- **Support email:** `support@deetzo.com`
+
+## Brand
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `--primary` | `#4814a9` | Brand purple, sampled from the logo tile — buttons, links, CTA band |
+| `--primary-dark` | `#370f82` | Button hover, far end of the CTA gradient |
+| `--primary-light` | `#6d3bd4` | Icons on tinted panels |
+| `--accent` | `#c026d3` | Magenta, a short hop round the wheel — gradient sweeps only |
+
+Defined in `src/app/globals.css`. The six-colour module palette (blue / emerald /
+violet / orange / rose / cyan) is categorical — it codes which module a card belongs
+to and is deliberately *not* tied to the brand colour.
+
+Logo and icons are generated from `screenshots-src/logo.png`:
+
+```bash
+python3 scripts/optimize-assets.py logos
+```
+
+That produces `public/logo-light.png`, `public/logo-dark.png` (wordmark knocked to
+white for the footer), and `src/app/{icon,apple-icon,favicon}` — Next picks the last
+three up by filename.
 
 ## Development
 
@@ -72,8 +103,8 @@ npm run build
 
 1. Import this repo on [vercel.com](https://vercel.com)
 2. Vercel auto-detects Next.js and deploys
-3. Add custom domain `usebizflow.com` in Vercel dashboard
-4. Add A record (`@` → `76.76.21.21`) and CNAME (`www` → `cname.vercel-dns.com`) in BigRock DNS
+3. Add custom domain `deetzo.com` in Vercel dashboard
+4. Add A record (`@` → `76.76.21.21`) and CNAME (`www` → `cname.vercel-dns.com`) in DNS
 5. Vercel provisions SSL automatically
 
 ## Project Structure
@@ -86,14 +117,34 @@ src/
 │   ├── globals.css         # Global styles + Tailwind theme
 │   ├── features/page.tsx   # Features page
 │   ├── pricing/page.tsx    # Pricing page
+│   ├── demo/page.tsx       # Product tour page
 │   ├── contact/page.tsx    # Contact page
-│   └── about/page.tsx      # About page
+│   ├── about/page.tsx      # About page
+│   └── privacy|terms/      # Legal pages
 └── components/
     ├── Navbar.tsx           # Responsive navbar with mobile menu
     ├── Footer.tsx           # Footer with links
+    ├── ProductTour.tsx      # Interactive screenshot tour
     └── AnimatedSection.tsx  # Framer Motion scroll animation wrapper
 ```
 
+## Outstanding rebrand tasks
+
+These are outside the code and still need doing:
+
+- [x] **Logo and icons** — built from `screenshots-src/logo.png` by
+      `python3 scripts/optimize-assets.py logos`.
+- [x] **Web3Forms** — key in `src/app/contact/page.tsx` re-pointed to the Deetzo inbox.
+- [ ] **Google Workspace** — create `support@deetzo.com` and forward the old addresses.
+- [ ] **App PWA name** — the Flutter app still installs as "Install BizFlow"; that string
+      lives in the app repo's web manifest, not here.
+- [ ] **Product tour screenshots** — `public/screenshots/capture-v3/*.webp` are captures of
+      the app, which still shows the old branding in-product. Re-run
+      `scripts/capture-app-screens.js` after the app is rebranded.
+- [ ] **Firebase** — optionally create a new hosting site named `deetzo-website` and update
+      `.firebaserc`; the project ID itself cannot be renamed.
+- [ ] **Old domain** — set up a 301 redirect from `usebizflow.com` to `deetzo.com`.
+
 ## Related Repositories
 
-- **BizFlow App** (Flutter + Firebase): Main SaaS application deployed at `app.usebizflow.com`
+- **Deetzo App** (Flutter + Firebase): Main SaaS application deployed at `erp.deetzo.com`

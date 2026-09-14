@@ -103,7 +103,7 @@ const platformTiles = [
 const testimonials = [
   {
     quote:
-      "BizFlow replaced 4 different tools we were using. Everything from CRM to invoicing is now in one place.",
+      "Deetzo replaced 4 different tools we were using. Everything from CRM to invoicing is now in one place.",
     who: "Director",
     where: "Manufacturing pilot · early-access customer",
   },
@@ -125,7 +125,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-violet-50">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primary/5 animate-float" />
           <div className="absolute top-60 -left-20 h-60 w-60 rounded-full bg-accent/5 animate-float-delayed" />
@@ -188,14 +188,14 @@ export default function Home() {
                     </div>
                     <div className="flex-1 flex justify-center">
                       <div className="bg-white rounded-full px-4 py-0.5 text-[11px] text-muted border border-slate-200">
-                        app.usebizflow.com/#/crm
+                        erp.deetzo.com/#/crm
                       </div>
                     </div>
                   </div>
                   <div className="relative bg-slate-50">
                     <img
                       src="/screenshots/capture-v3/crm-hero.webp"
-                      alt="BizFlow CRM dashboard: 25 leads, ₹29.8L pipeline, today's follow-ups and this week's pipeline snapshot"
+                      alt="Deetzo CRM dashboard: 25 leads, ₹29.8L pipeline, today's follow-ups and this week's pipeline snapshot"
                       width={1797}
                       height={874}
                       className="w-full h-auto block"
@@ -284,7 +284,7 @@ export default function Home() {
                 Built for real businesses, not just demos
               </h2>
               <p className="mt-4 text-lg text-slate-400 leading-relaxed">
-                BizFlow comes packed with the features your team will actually use.
+                Deetzo comes packed with the features your team will actually use.
                 From day one.
               </p>
               <div className="mt-10 grid sm:grid-cols-2 gap-4">
@@ -324,7 +324,7 @@ export default function Home() {
                 What our pilot businesses told us
               </h2>
               <p className="mt-4 text-lg text-muted">
-                BizFlow was shaped around early-access customers in manufacturing,
+                Deetzo was shaped around early-access customers in manufacturing,
                 trading and services.
               </p>
             </div>
@@ -352,20 +352,20 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-blue-700 py-20">
+      <section className="bg-gradient-to-r from-primary to-primary-dark py-20">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">
               Ready to streamline your business?
             </h2>
-            <p className="mt-4 text-lg text-blue-100 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-violet-100 max-w-2xl mx-auto">
               Run CRM, sales, purchases, inventory and production in one place.
               Book a free demo and we&apos;ll tailor it to the modules you need.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact?interest=Product Demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-semibold text-primary shadow-lg hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-semibold text-primary shadow-lg hover:bg-violet-50 transition-colors"
               >
                 Book a Free Demo
                 <ArrowRight className="h-4 w-4" />

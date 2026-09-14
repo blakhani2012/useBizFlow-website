@@ -1,5 +1,5 @@
 /**
- * Captures BizFlow app screens for the website product tour.
+ * Captures Deetzo app screens for the website product tour.
  *
  * The app is a Flutter-web SPA (canvas rendering — no DOM text), so
  * navigation uses URL hash routes instead of clicks, and in-page tabs are
@@ -35,8 +35,8 @@ const path = require("path");
 const OUT_DIR =
   process.env.CAPTURE_OUT ||
   path.join(__dirname, "..", "screenshots-src", "capture-v3");
-const PROFILE_DIR = "/tmp/bizflow-capture-profile";
-const APP_URL = "https://app.usebizflow.com";
+const PROFILE_DIR = "/tmp/deetzo-capture-profile";
+const APP_URL = "https://erp.deetzo.com";
 const SETTLE_MS = 5500; // Flutter screens need a moment to paint + load data
 const CLICK_SETTLE_MS = 2800;
 
@@ -91,7 +91,7 @@ const ROUTES = [
   //    (CRM/Tasks tab clicks work; this segmented control does not).
 ];
 
-// "Install BizFlow" PWA banner ✕ (canvas-rendered — click by coordinates).
+// "Install Deetzo" PWA banner ✕ (canvas-rendered — click by coordinates).
 // In the 2026 redesign a single dismiss holds for the session; we dismiss once
 // after login. The ✕ sits at the far bottom-right of the full-width banner.
 const BANNER_CLOSE = [1470, 822];
@@ -107,7 +107,7 @@ const log = (m) => console.log(`[capture] ${m}`);
     viewport: { width: 1505, height: 860 },
     deviceScaleFactor: 2,
   });
-  // Suppress the "Install BizFlow" PWA banner at the source: swallow the
+  // Suppress the "Install Deetzo" PWA banner at the source: swallow the
   // browser's beforeinstallprompt before the Flutter app's own listener sees
   // it, so the banner never renders (more reliable than clicking its ✕).
   await context.addInitScript(() => {

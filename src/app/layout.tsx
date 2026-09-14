@@ -22,7 +22,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "BizFlow — All-in-One Business Management Platform",
+  title: "Deetzo — All-in-One Business Management Platform",
   description:
     "CRM, Inventory, Sales, Purchases, Production Control & Quality, and more — all in one powerful platform. Built for growing businesses in India and beyond.",
   keywords: [

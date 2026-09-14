@@ -8,14 +8,15 @@
 Sources live outside `public/` so only optimised files ship in the export:
 
   screenshots-src/capture-v3/*.png   3010x1720 captures (capture-app-screens.js)
-  screenshots-src/logo-light.png     original logo exports (opaque background)
-  screenshots-src/logo-dark.png
+  screenshots-src/logo.png           master Deetzo lockup, dark wordmark
 
 Outputs:
 
   public/screenshots/capture-v3/*.webp     1600px wide, q82 (~8x smaller than PNG)
   public/screenshots/capture-v3/crm-hero.webp   readable crop for the home hero
-  public/logo-light.png / logo-dark.png     transparent, cropped, 180px tall
+  public/logo-light.png                    master, trimmed, 180px tall
+  public/logo-dark.png                     wordmark knocked to white for dark grounds
+  src/app/icon.png, apple-icon.png, favicon.ico   the monogram tile on its own
 """
 import sys
 from pathlib import Path
@@ -29,6 +30,9 @@ OUT = ROOT / "public" / "screenshots" / "capture-v3"
 SCREEN_WIDTH = 1600
 SCREEN_QUALITY = 82
 LOGO_HEIGHT = 180
+ICON_SIZE = 512
+APPLE_ICON_SIZE = 180
+BRAND_PURPLE = (72, 20, 169, 255)  # sampled from the logo tile
 
 # Crop of crm.png used in the home hero, as fractions of the full capture:
 # KPI row + today's follow-ups + the start of "This Week". Skips the sidebar,
@@ -53,15 +57,62 @@ def knock_out_background(im: Image.Image) -> Image.Image:
     return im.crop(bbox)
 
 
+def trim(im: Image.Image) -> Image.Image:
+    """Crop to the artwork, knocking out an opaque background first if there is one."""
+    im = im.convert("RGBA")
+    if im.getextrema()[3][0] == 255:  # fully opaque export — flood-fill the background
+        im = knock_out_background(im)
+    return im.crop(im.getbbox())
+
+
+def whiten_wordmark(im: Image.Image) -> Image.Image:
+    """Recolour the near-black wordmark to white, leaving the purple tile alone.
+
+    Only neutral dark pixels are touched, so the tile (saturated purple) and the
+    white monogram inside it survive. Alpha is untouched, which keeps the glyph
+    edges anti-aliased against whatever the logo sits on.
+    """
+    im = im.convert("RGBA")
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a and max(r, g, b) - min(r, g, b) < 25 and (r + g + b) / 3 < 120:
+                px[x, y] = (255, 255, 255, a)
+    return im
+
+
+def resize_to_height(im: Image.Image, height: int) -> Image.Image:
+    return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+
+
+def save(im: Image.Image, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, optimize=True)
+    print(f"{dest.relative_to(ROOT)}  {im.width}x{im.height}  {dest.stat().st_size // 1024} KB")
+
+
 def build_logos() -> None:
-    for name in ("logo-light", "logo-dark"):
-        src = SRC / f"{name}.png"
-        im = knock_out_background(Image.open(src))
-        scale = LOGO_HEIGHT / im.height
-        im = im.resize((round(im.width * scale), LOGO_HEIGHT), Image.LANCZOS)
-        dest = ROOT / "public" / f"{name}.png"
-        im.save(dest, optimize=True)
-        print(f"{dest.relative_to(ROOT)}  {im.width}x{im.height}  {dest.stat().st_size // 1024} KB")
+    master = trim(Image.open(SRC / "logo.png"))
+
+    save(resize_to_height(master, LOGO_HEIGHT), ROOT / "public" / "logo-light.png")
+    save(resize_to_height(whiten_wordmark(master), LOGO_HEIGHT), ROOT / "public" / "logo-dark.png")
+
+    # The monogram tile is the square at the left of the lockup; it stands alone
+    # as the favicon and the touch icon. Next picks these up from app/ by name.
+    app = ROOT / "src" / "app"
+    tile = master.crop((0, 0, master.height, master.height))
+    save(tile.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS), app / "icon.png")
+
+    # iOS applies its own rounded mask, so the touch icon is full-bleed: the
+    # tile's own rounded corners are filled in with the brand purple.
+    apple = Image.new("RGBA", (APPLE_ICON_SIZE, APPLE_ICON_SIZE), BRAND_PURPLE)
+    apple.alpha_composite(tile.resize((APPLE_ICON_SIZE, APPLE_ICON_SIZE), Image.LANCZOS))
+    save(apple.convert("RGB"), app / "apple-icon.png")
+
+    ico = app / "favicon.ico"
+    tile.save(ico, sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    print(f"{ico.relative_to(ROOT)}  multi-size  {ico.stat().st_size // 1024} KB")
 
 
 def build_screens() -> None:

@@ -30,7 +30,7 @@ const values = [
     icon: Lightbulb,
     title: "Continuous Innovation",
     description:
-      "We ship improvements every week. Our roadmap is driven by real feedback from real businesses using BizFlow daily.",
+      "We ship improvements every week. Our roadmap is driven by real feedback from real businesses using Deetzo daily.",
   },
   {
     icon: Users,
@@ -57,7 +57,7 @@ const milestones = [
     year: "2025",
     title: "SaaS Launch",
     description:
-      "Transformed into a multi-tenant SaaS platform, opening BizFlow to businesses of all sizes across India.",
+      "Transformed into a multi-tenant SaaS platform, opening Deetzo to businesses of all sizes across India.",
   },
   {
     year: "2026",
@@ -71,7 +71,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-14 sm:py-16">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -79,7 +79,7 @@ export default function AboutPage() {
                 Enterprise-grade tools for growing Indian businesses
               </h1>
               <p className="mt-5 text-lg text-muted leading-relaxed">
-                BizFlow was born from a simple idea: growing businesses in India
+                Deetzo was born from a simple idea: growing businesses in India
                 deserve enterprise-grade tools without the enterprise-grade complexity
                 or cost.
               </p>
@@ -98,7 +98,7 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-muted leading-relaxed">
                 <p>
-                  BizFlow started as an internal tool at Finscape Innovation. We were
+                  Deetzo started as an internal tool at Finscape Innovation. We were
                   tired of juggling between a CRM, an invoicing tool, a separate
                   inventory system, and spreadsheets for everything else.
                 </p>
@@ -108,12 +108,12 @@ export default function AboutPage() {
                   or don&apos;t need the complexity of SAP or Oracle.
                 </p>
                 <p>
-                  So we built BizFlow — an all-in-one platform that brings CRM,
+                  So we built Deetzo — an all-in-one platform that brings CRM,
                   inventory, sales, purchases, manufacturing, and task management
                   together in one beautiful, affordable package.
                 </p>
                 <p>
-                  Today, BizFlow is a multi-tenant SaaS platform serving businesses
+                  Today, Deetzo is a multi-tenant SaaS platform serving businesses
                   across manufacturing, trading, and services industries. And we&apos;re
                   just getting started.
                 </p>
@@ -209,19 +209,19 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-blue-700 py-16">
+      <section className="bg-gradient-to-r from-primary to-primary-dark py-16">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl font-bold text-white">
-              See BizFlow on your own workflows
+              See Deetzo on your own workflows
             </h2>
-            <p className="mt-3 text-blue-100">
+            <p className="mt-3 text-violet-100">
               A free 30-minute demo, then a quote for exactly the modules you need.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact?interest=Product Demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-violet-50 transition-colors"
               >
                 Book a Free Demo <ArrowRight className="h-4 w-4" />
               </Link>

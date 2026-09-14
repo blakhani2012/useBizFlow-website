@@ -2,40 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | BizFlow",
+  title: "Terms of Service | Deetzo",
   description:
-    "The terms that govern your use of the BizFlow website and the BizFlow business management platform.",
+    "The terms that govern your use of the Deetzo website and the Deetzo business management platform.",
 };
 
 const sections = [
   {
     heading: "1. Agreement",
     body: [
-      "These terms govern your use of usebizflow.com and the BizFlow application (together, the “service”), operated by Finscape Innovation. By using the service you agree to these terms. Where you have a signed service agreement or order form with us, that document prevails over these terms if they conflict.",
+      "These terms govern your use of deetzo.com and the Deetzo application (together, the “service”), operated by Finscape Innovation. By using the service you agree to these terms. Where you have a signed service agreement or order form with us, that document prevails over these terms if they conflict.",
     ],
   },
   {
     heading: "2. The service",
     body: [
-      "BizFlow is a modular business management platform — CRM, sales and invoicing, purchases, inventory, projects, tasks, and documents. Modules and features evolve over time; we may improve, add, or modify functionality without materially reducing what you have paid for.",
+      "Deetzo is a modular business management platform — CRM, sales and invoicing, purchases, inventory, projects, tasks, and documents. Modules and features evolve over time; we may improve, add, or modify functionality without materially reducing what you have paid for.",
     ],
   },
   {
     heading: "3. Accounts and access",
     body: [
-      "You are responsible for keeping your login credentials confidential and for all activity under your account. Tell us immediately at support@usebizflow.com if you suspect unauthorised access. Access is provisioned for your business and your invited team members.",
+      "You are responsible for keeping your login credentials confidential and for all activity under your account. Tell us immediately at support@deetzo.com if you suspect unauthorised access. Access is provisioned for your business and your invited team members.",
     ],
   },
   {
     heading: "4. Fees",
     body: [
-      "BizFlow is priced per engagement: after a demo, we quote based on the modules you choose and your team size. Fees, billing cycle, and any trial period are set out in your quote or order form. Quoted fees are exclusive of applicable taxes (such as GST) unless stated otherwise.",
+      "Deetzo is priced per engagement: after a demo, we quote based on the modules you choose and your team size. Fees, billing cycle, and any trial period are set out in your quote or order form. Quoted fees are exclusive of applicable taxes (such as GST) unless stated otherwise.",
     ],
   },
   {
     heading: "5. Your data",
     body: [
-      "Business data you enter into BizFlow belongs to you. We process it only to provide the service, in line with our Privacy Policy. You are responsible for the accuracy and lawfulness of the data you store, including ensuring you have the right to store your customers' details.",
+      "Business data you enter into Deetzo belongs to you. We process it only to provide the service, in line with our Privacy Policy. You are responsible for the accuracy and lawfulness of the data you store, including ensuring you have the right to store your customers' details.",
       "On termination, you may export your data within a reasonable period before it is deleted from active systems.",
     ],
   },
@@ -48,13 +48,13 @@ const sections = [
   {
     heading: "7. Intellectual property",
     body: [
-      "We own the BizFlow software, branding, and website content. You receive a limited, non-exclusive, non-transferable right to use the service for your business while your subscription is active.",
+      "We own the Deetzo software, branding, and website content. You receive a limited, non-exclusive, non-transferable right to use the service for your business while your subscription is active.",
     ],
   },
   {
     heading: "8. Availability and support",
     body: [
-      "We work to keep the service available and respond promptly to support requests at support@usebizflow.com. Unless a service level is agreed in writing, the service is provided “as is” and we do not guarantee uninterrupted availability.",
+      "We work to keep the service available and respond promptly to support requests at support@deetzo.com. Unless a service level is agreed in writing, the service is provided “as is” and we do not guarantee uninterrupted availability.",
     ],
   },
   {
@@ -86,7 +86,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-50 py-16 sm:py-20">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Terms of Service</h1>
           <p className="mt-3 text-muted">Last updated: 12 June 2026</p>
@@ -106,8 +106,8 @@ export default function TermsPage() {
           ))}
           <div className="rounded-2xl bg-surface border border-slate-100 p-6 text-sm text-muted">
             Questions about these terms? Email{" "}
-            <a href="mailto:support@usebizflow.com" className="text-primary font-medium">
-              support@usebizflow.com
+            <a href="mailto:support@deetzo.com" className="text-primary font-medium">
+              support@deetzo.com
             </a>{" "}
             or read our <Link href="/privacy" className="text-primary font-medium">Privacy Policy</Link>.
           </div>

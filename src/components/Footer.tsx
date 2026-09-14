@@ -19,7 +19,7 @@ const footerLinks = {
     { name: "Contact", href: "/contact" },
     { name: "Book a Free Demo", href: "/contact?interest=Product Demo" },
     { name: "Help & Support", href: "/contact?interest=Support" },
-    { name: "Sign In", href: "https://app.usebizflow.com" },
+    { name: "Sign In", href: "https://erp.deetzo.com" },
   ],
   Legal: [
     { name: "Privacy Policy", href: "/privacy" },
@@ -35,8 +35,8 @@ export default function Footer() {
           <div className="col-span-2">
             <img
               src="/logo-dark.png"
-              alt="useBizflow"
-              width={714}
+              alt="Deetzo"
+              width={499}
               height={180}
               className="h-8 w-auto mb-4"
             />
@@ -45,10 +45,10 @@ export default function Footer() {
               in India. CRM, inventory, sales, purchases, production and tasks.
             </p>
             <a
-              href="mailto:support@usebizflow.com"
+              href="mailto:support@deetzo.com"
               className="mt-3 inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors"
             >
-              support@usebizflow.com
+              support@deetzo.com
             </a>
             <p className="mt-1 text-sm text-slate-500">
               Finscape Innovation · Ahmedabad, Gujarat
@@ -76,7 +76,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-slate-500">
-            &copy; {new Date().getFullYear()} BizFlow by Finscape Innovation. All rights reserved.
+            &copy; {new Date().getFullYear()} Deetzo by Finscape Innovation. All rights reserved.
           </p>
           <p className="text-sm text-slate-500">
             Mon – Sat, 10:00 AM – 7:00 PM IST

@@ -3,10 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-light: #3b82f6;
-  --accent: #06b6d4;
+  /* Brand purple, sampled from the logo tile, with a darker press/hover step,
+     a lighter step for icons on tinted panels, and a magenta accent a short
+     hop round the wheel for the gradient sweeps. */
+  --primary: #4814a9;
+  --primary-dark: #370f82;
+  --primary-light: #6d3bd4;
+  --accent: #c026d3;
   --surface: #f8fafc;
   --muted: #64748b;
 }
