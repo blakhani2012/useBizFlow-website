@@ -154,9 +154,13 @@ These are outside the code and still need doing:
       `usebizflow-redirect`. There is no CLI command for this. Firebase re-provisions the
       SSL certificate on the new site, so expect `usebizflow.com` to be unreachable for a
       while (usually minutes, up to 24h) — `deetzo.com` is unaffected throughout.
-- [ ] **Google Workspace** — confirm the `support@deetzo.com` mailbox exists (domain MX
-      already points at Google) and forward the old addresses to it. Send a test through
-      the contact form before it starts collecting real leads.
+- [x] **Google Workspace** — `support@deetzo.com` exists and `deetzo.com` MX points at
+      Google.
+- [ ] **Contact form delivery** — the form posts to Web3Forms, and it is the *access key*
+      (`src/app/contact/page.tsx`) that decides which inbox receives submissions, not the
+      address shown in the page copy. Only a real submission proves the key is bound to
+      `support@deetzo.com`, so send one test enquiry through the live form and confirm it
+      lands. Also forward the old `@usebizflow.com` addresses while the domain winds down.
 - [ ] **App PWA name** — the Flutter app still installs as "Install BizFlow"; that string
       lives in the app repo's web manifest, not here.
 - [ ] **Product tour screenshots** — `public/screenshots/capture-v3/*.webp` are captures of
