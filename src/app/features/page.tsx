@@ -26,6 +26,10 @@ import {
   FileWarning,
   Waypoints,
   FileCog,
+  Landmark,
+  Scale,
+  BookOpen,
+  Building2,
   PlayCircle,
 } from "lucide-react";
 import Link from "next/link";
@@ -125,6 +129,25 @@ const featureSections = [
     ],
   },
   {
+    id: "books",
+    icon: Landmark,
+    title: "Books & Accounting",
+    subtitle: "Statements that post themselves from the documents you already raise",
+    gradient: "from-amber-500 to-amber-600",
+    screenshot: "/screenshots/capture-v3/books.webp",
+    screenshotAlt:
+      "Deetzo books: balance sheet with assets, liabilities and equity, alongside P&L, trial balance, journal and fixed-asset tabs",
+    tourStop: "books",
+    features: [
+      { icon: Scale, title: "Balance Sheet", desc: "Assets, liabilities and equity, with a running check that the books balance." },
+      { icon: BarChart3, title: "Profit & Loss", desc: "Income and expenses for any period, drillable down to the entry." },
+      { icon: FileSpreadsheet, title: "Trial Balance", desc: "Every account with its debit and credit totals before you close a period." },
+      { icon: BookOpen, title: "Journal", desc: "Entries posted automatically from invoices, bills, payments and stock moves." },
+      { icon: Landmark, title: "Chart of Accounts", desc: "A ready GST-aware chart you can extend with your own ledgers." },
+      { icon: Building2, title: "Fixed Assets", desc: "Asset register with depreciation carried through to the balance sheet." },
+    ],
+  },
+  {
     id: "more",
     icon: ClipboardCheck,
     title: "Tasks, Documents & Team",
@@ -154,8 +177,8 @@ export default function FeaturesPage() {
                 Powerful features for every department
               </h1>
               <p className="mt-5 text-lg text-muted leading-relaxed">
-                CRM, inventory, sales, purchases, production control and tasks
-                in one platform. Every screen below is the real product.
+                CRM, inventory, sales, purchases, production control, books and
+                tasks in one platform. Every screen below is the real product.
               </p>
             </div>
           </AnimatedSection>

@@ -125,7 +125,7 @@ export default function AboutPage() {
                 {[
                   { icon: MapPin, term: "Based in", detail: "Ahmedabad, Gujarat. Built by Finscape Innovation." },
                   { icon: Globe, term: "Runs on", detail: "Web, iOS and Android from a single codebase." },
-                  { icon: Zap, term: "Six modules", detail: "CRM, inventory, sales, purchases, production and tasks." },
+                  { icon: Zap, term: "Seven modules", detail: "CRM, inventory, sales, purchases, production, tasks and books." },
                   { icon: Users, term: "Shaped with", detail: "Pilot customers in manufacturing, trading and services." },
                 ].map((item) => (
                   <div key={item.term} className="flex gap-4 py-4 first:pt-0 last:pb-0">

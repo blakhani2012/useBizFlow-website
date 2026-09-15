@@ -9,6 +9,7 @@ import {
   ShoppingCart,
   Factory,
   ClipboardCheck,
+  Landmark,
   ArrowRight,
   HelpCircle,
   CalendarCheck,
@@ -62,6 +63,12 @@ const modules = [
     name: "Task Management",
     description: "Team tasks, deadlines, attachments, CRM integration",
     gradient: "from-cyan-500 to-cyan-600",
+  },
+  {
+    icon: Landmark,
+    name: "Books & Accounting",
+    description: "Balance sheet, P&L, trial balance, journal, fixed assets",
+    gradient: "from-amber-500 to-amber-600",
   },
 ];
 

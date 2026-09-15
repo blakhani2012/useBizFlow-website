@@ -12,6 +12,7 @@ const footerLinks = {
     { name: "Sales & Invoicing", href: "/features#sales" },
     { name: "Purchases", href: "/features#purchases" },
     { name: "Production & Quality", href: "/features#manufacturing" },
+    { name: "Books & Accounting", href: "/features#books" },
     { name: "Tasks & Documents", href: "/features#more" },
   ],
   Company: [
@@ -42,7 +43,7 @@ export default function Footer() {
             />
             <p className="text-sm text-slate-400 max-w-xs">
               The all-in-one business management platform for growing companies
-              in India. CRM, inventory, sales, purchases, production and tasks.
+              in India. CRM, inventory, sales, purchases, production, books and tasks.
             </p>
             <a
               href="mailto:support@deetzo.com"

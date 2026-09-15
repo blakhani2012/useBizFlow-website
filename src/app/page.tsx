@@ -9,6 +9,7 @@ import {
   ShoppingCart,
   Factory,
   ClipboardCheck,
+  Landmark,
   Bell,
   Shield,
   Zap,
@@ -70,11 +71,19 @@ const modules = [
     color: "from-cyan-500 to-cyan-600",
     href: "/features#more",
   },
+  {
+    icon: Landmark,
+    title: "Books & Accounting",
+    description:
+      "Balance sheet, P&L, trial balance, journal and fixed assets, posted from the documents you already raise.",
+    color: "from-amber-500 to-amber-600",
+    href: "/features#books",
+  },
 ];
 
 // Facts a buyer can act on, not vanity numbers.
 const facts = [
-  "Six modules, switch on only what you need",
+  "Seven modules, switch on only what you need",
   "Web, iOS and Android from one login",
   "GST invoices, proformas and challans as PDFs",
   "Free 30-minute demo, quote per module",
@@ -146,8 +155,9 @@ export default function Home() {
                 from one place
               </h1>
               <p className="mt-6 text-lg text-muted max-w-xl leading-relaxed">
-                CRM, inventory, sales, purchases, production control and tasks,
-                integrated in one platform built for growing Indian businesses.
+                CRM, inventory, sales, purchases, production control, books and
+                tasks, integrated in one platform built for growing Indian
+                businesses.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
                 <Link
@@ -210,7 +220,7 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="mt-3 text-center text-xs text-muted">
-                  The CRM dashboard, captured from the live product. 27 more screens in the tour.
+                  The CRM dashboard, captured from the live product. 34 more screens in the tour.
                 </p>
               </Link>
             </AnimatedSection>
@@ -241,7 +251,7 @@ export default function Home() {
                 Everything you need to run your business
               </h2>
               <p className="mt-4 text-lg text-muted">
-                Six modules, one platform. No more juggling between tools.
+                Seven modules, one platform. No more juggling between tools.
               </p>
             </div>
           </AnimatedSection>

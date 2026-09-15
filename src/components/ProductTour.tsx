@@ -29,6 +29,7 @@ import {
   Wallet,
   Building2,
   Boxes,
+  Landmark,
   ChevronLeft,
   ChevronRight,
   Play,
@@ -58,15 +59,16 @@ interface Hotspot {
 // Coordinates are % of the 3010×1720 image (= CSS px in the 1505×860 capture
 // viewport ÷ 15.05 for x, ÷ 8.60 for y).
 
-// CRM top tab bar (tabbed CRM screens only — not the Quotes/Cards tabs, which
-// have no dedicated tour stop).
+// CRM top tab bar. Quotes and Cards have no dedicated stop, and Contacts is
+// deliberately absent from the tour — that screen is a list of real email
+// addresses and phone numbers, so it is never captured.
 const CRM_TABS = [
-  { target: "crm", label: "Dashboard", left: 16.4, width: 10 },
-  { target: "crm-leads", label: "Leads", left: 27.0, width: 10 },
-  { target: "crm-followups", label: "Follow-ups", left: 48.1, width: 10 },
-  { target: "crm-reports", label: "Reports", left: 58.6, width: 10 },
-  { target: "crm-contacts", label: "Contacts", left: 69.2, width: 10 },
-  { target: "crm-campaigns", label: "Campaigns", left: 90.3, width: 9.5 },
+  { target: "crm", label: "Dashboard", left: 16.5, width: 7.5 },
+  { target: "crm-leads", label: "Leads", left: 26.5, width: 6.5 },
+  { target: "crm-followups", label: "Follow-ups", left: 45.0, width: 8 },
+  { target: "crm-reports", label: "Reports", left: 54.5, width: 6.5 },
+  { target: "crm-cases", label: "Cases", left: 73.5, width: 6.5 },
+  { target: "crm-campaigns", label: "Campaigns", left: 92.0, width: 7 },
 ];
 
 const crmTabsFor = (current: string): Hotspot[] =>
@@ -127,191 +129,54 @@ const stops: Stop[] = [
     description:
       "The moment you log in: today's sales and outstanding dues, low-stock and overdue-task alerts, your live CRM pipeline, and one-tap actions for invoices, work orders and the catalogue.",
     highlights: [
-      "Sales, outstanding, drafts, unpaid & overdue at a glance",
+      "Sales, outstanding, drafts, unpaid and overdue at a glance",
       "Low-stock and overdue-task alerts up top",
-      "Quick actions + a live CRM pipeline snapshot",
+      "Quick actions plus a live CRM pipeline snapshot",
     ],
     image: `${IMG}/home.webp`,
     url: "erp.deetzo.com/#/home",
     hotspots: [
-      { left: 16.3, top: 33.5, width: 82, height: 5, target: "inventory", label: "34 products low — open the catalogue" },
-      { left: 16.3, top: 71, width: 45, height: 21, target: "crm", label: "Jump into the CRM pipeline" },
+      { left: 16, top: 20.5, width: 82, height: 7, target: "inventory", label: "87 products low — open the catalogue" },
+      { left: 16, top: 29, width: 82, height: 6.5, target: "tasks", label: "4 tasks need attention" },
+      { left: 16, top: 58, width: 49, height: 18, target: "crm", label: "Jump into the CRM pipeline" },
+      { left: 83, top: 77.5, width: 15, height: 6.5, target: "work-orders", label: "Open work orders" },
     ],
   },
-  // ───────────────────────────── Production Control (new)
-  {
-    id: "work-orders",
-    icon: Factory,
-    label: "Work Orders",
-    module: "Production Control",
-    title: "Every job on the floor, from release to finished goods",
-    description:
-      "Work orders roll finished goods up with their sub-assemblies — live progress, due dates and floor status on each. See what needs attention, what's late, and the drafts still waiting to release.",
-    highlights: [
-      "Finished-good → sub-assembly hierarchy",
-      "Live progress & stage status per order",
-      "Table or Board view; release, start, close",
-    ],
-    image: `${IMG}/work-orders.webp`,
-    url: "erp.deetzo.com/#/production",
-    hotspots: [
-      { left: 16.3, top: 28, width: 82, height: 6, target: "bom", label: "The BOM behind this work order" },
-      { left: 16.3, top: 14, width: 25, height: 13, target: "inspections", label: "Jobs feed the inspection queue" },
-    ],
-  },
-  {
-    id: "bom",
-    icon: Network,
-    label: "Bill of Materials",
-    module: "Production Control",
-    title: "Define what every product is made of",
-    description:
-      "Multi-level BOMs with materials, operations and revisions — costed automatically and checked against live stock, so shortages surface before a job ever hits the floor.",
-    highlights: [
-      "Materials + operations per product, versioned",
-      "Auto-costed with total material value",
-      "Stock-shortage flags before production",
-    ],
-    image: `${IMG}/bom.webp`,
-    url: "erp.deetzo.com/#/bom",
-    hotspots: [
-      { left: 16.3, top: 33, width: 82, height: 6, target: "work-orders", label: "Turn this BOM into a work order" },
-      { left: 75.5, top: 16, width: 23, height: 13, target: "inventory", label: "22 with stock shortage — check items" },
-    ],
-  },
-  {
-    id: "quality-overview",
-    icon: ShieldCheck,
-    label: "Quality Overview",
-    module: "Production Control",
-    title: "Quality, measured across the whole plant",
-    description:
-      "First-pass yield, inspections done, rejected and quarantined quantities and open NCRs — with pass rates by inspection type, top defect codes and a supplier scorecard.",
-    highlights: [
-      "First-pass yield & rejection at a glance",
-      "Pass rate by inspection type",
-      "Top defect codes + supplier scorecard",
-    ],
-    image: `${IMG}/quality-overview.webp`,
-    url: "erp.deetzo.com/#/production/quality",
-    hotspots: [
-      { left: 82, top: 16, width: 16, height: 13, target: "ncr", label: "Open the NCRs awaiting action" },
-      { left: 16.3, top: 30, width: 30, height: 15, target: "inspections", label: "See the inspections behind this" },
-    ],
-  },
-  {
-    id: "inspections",
-    icon: ClipboardCheck,
-    label: "Inspection Worklist",
-    module: "Production Control",
-    title: "One queue for every inspection due",
-    description:
-      "Incoming, in-process and final inspections in a single worklist — sample sizes resolved from the bound template, assignable to inspectors, with pass rate and turnaround tracked.",
-    highlights: [
-      "Incoming / in-process / final in one list",
-      "Sample size from the bound template",
-      "Assign, pass, fail or hold each check",
-    ],
-    image: `${IMG}/inspections.webp`,
-    url: "erp.deetzo.com/#/production/inspections",
-    hotspots: [
-      { left: 16.3, top: 32, width: 82, height: 6, target: "ncr", label: "A failed check raises an NCR" },
-    ],
-  },
-  {
-    id: "ncr",
-    icon: FileWarning,
-    label: "Non-conformance",
-    module: "Production Control",
-    title: "Non-conformances, quarantined and dispositioned",
-    description:
-      "Every reject becomes a tracked NCR — severity, quantity held out of stock, and the disposition (rework, scrap, use-as-is) recorded against its work order or supplier.",
-    highlights: [
-      "Open, awaiting-disposition & critical counts",
-      "Quantity held out of sellable stock",
-      "Disposition: rework, scrap or use-as-is",
-    ],
-    image: `${IMG}/ncr.webp`,
-    url: "erp.deetzo.com/#/production/ncr",
-    hotspots: [
-      { left: 16.3, top: 22, width: 82, height: 8, target: "inspections", label: "Back to the inspection that found it" },
-    ],
-  },
-  {
-    id: "control-points",
-    icon: Waypoints,
-    label: "Control Points",
-    module: "Production Control",
-    title: "Gate quality at every stage",
-    description:
-      "Bind a check to each stage — goods receipt, first article, in-process, final and pre-dispatch — with a template, a frequency and what happens on a fail, so nothing moves on unchecked.",
-    highlights: [
-      "Five stages from receipt to pre-dispatch",
-      "Each gate binds a template + frequency",
-      "Block, warn or skip-lot on a clean run",
-    ],
-    image: `${IMG}/control-points.webp`,
-    url: "erp.deetzo.com/#/production/control-points",
-    hotspots: [
-      { left: 16.5, top: 33, width: 31, height: 20, target: "inspections", label: "Gates feed the inspection queue" },
-    ],
-  },
-  {
-    id: "quality-templates",
-    icon: FileCog,
-    label: "Quality Templates",
-    module: "Production Control",
-    title: "Reusable inspection specs, bound to what they check",
-    description:
-      "Define the parameters, sample size and acceptance once as a versioned template, then bind it to the products and stages it should govern — so every inspector checks the same way.",
-    highlights: [
-      "Quantitative & qualitative parameters",
-      "Sample size + acceptance built in",
-      "Versioned and bound to products/stages",
-    ],
-    image: `${IMG}/quality-templates.webp`,
-    url: "erp.deetzo.com/#/production/quality-templates",
-    hotspots: [
-      { left: 16.3, top: 34, width: 82, height: 6, target: "inspections", label: "Templates drive the inspections" },
-    ],
-  },
+
   // ───────────────────────────── CRM
   {
     id: "crm",
     icon: Gauge,
     label: "CRM Dashboard",
     module: "CRM",
-    title: "A complete sales command center",
+    title: "Your pipeline, scored and prioritised",
     description:
-      "Pipeline value, win rate and conversion up top; today's follow-ups with one-tap call and email; and a live pipeline snapshot by stage — with leads, quotes, reports and campaigns a tab away.",
+      "Total and open leads, pipeline value, win rate and conversion across the top, then today's follow-ups queued in order and a stage-by-stage snapshot of where every deal sits.",
     highlights: [
-      "Total, open, pipeline value, won & win rate",
-      "Today's follow-ups with one-tap call & email",
-      "Live pipeline snapshot by stage",
+      "42 leads, ₹32.5L pipeline, 78.6% win rate on closed deals",
+      "Today's follow-ups with one-tap complete and reschedule",
+      "Pipeline snapshot from New through to Won",
     ],
     image: `${IMG}/crm.webp`,
-    url: "erp.deetzo.com/#/crm",
+    url: "erp.deetzo.com/#/crm/dashboard",
     crmTabs: true,
-    hotspots: [
-      { left: 16.5, top: 44, width: 39, height: 45, target: "crm-followups", label: "Follow-ups on a calendar" },
-      { left: 58, top: 60, width: 40, height: 12, target: "crm-leads", label: "Open the leads behind the pipeline" },
-    ],
+    hotspots: [],
   },
   {
     id: "crm-leads",
     icon: Users,
     label: "Leads",
     module: "CRM",
-    title: "Every lead, scored and filtered",
+    title: "Every lead, filtered the way you work",
     description:
-      "All your leads with stage chips, lead scores and follow-up dates — list, board or card views, with one-click import, export and assignment.",
+      "One table for the whole funnel with saved views, stage filters and owner filters, plus CSV import and export. Stage counts sit above the list so you can jump straight to what needs moving.",
     highlights: [
-      "Stage chips from New to Won with live counts",
-      "Lead scores & overdue follow-ups flagged",
-      "One-click import, export & assignment",
+      "Filter by stage, owner, platform or your own saved views",
+      "New, Proposal, Won and win-rate counters across the top",
+      "Import and export the list as CSV",
     ],
     image: `${IMG}/crm-leads.webp`,
-    url: "erp.deetzo.com/#/crm › Leads",
+    url: "erp.deetzo.com/#/crm/leads",
     crmTabs: true,
     hotspots: [],
   },
@@ -320,54 +185,34 @@ const stops: Stop[] = [
     icon: CalendarClock,
     label: "Follow-ups",
     module: "CRM",
-    title: "Follow-ups on a calendar, not in your head",
+    title: "Work top to bottom, one action a card",
     description:
-      "Scheduled calls, emails, visits and WhatsApp follow-ups land on the team calendar — color-coded by type, with overdue ones flagged so nothing slips.",
+      "Queues for due today, overdue, awaiting reply and no next step, each card carrying the call, the attempt count and the deal value. Log the outcome or snooze without leaving the list.",
     highlights: [
-      "Calls, emails, visits & WhatsApp, color-coded",
-      "Overdue follow-ups flagged in red",
-      "Complete or reschedule in one tap",
+      "Queues by due, overdue, awaiting reply and no next step",
+      "Log a call, WhatsApp or email straight from the card",
+      "Suggested next step, with the lead's timeline beside it",
     ],
     image: `${IMG}/crm-followups.webp`,
-    url: "erp.deetzo.com/#/crm › Follow-ups",
+    url: "erp.deetzo.com/#/crm/follow-ups",
     crmTabs: true,
     hotspots: [],
   },
   {
-    id: "crm-reports",
-    icon: BarChart3,
-    label: "CRM Reports",
+    id: "crm-cases",
+    icon: ShieldCheck,
+    label: "Cases",
     module: "CRM",
-    title: "Know where deals are won and lost",
+    title: "Support cases with an SLA clock",
     description:
-      "The conversion funnel with values per stage, average days in stage and stage-to-stage conversion rates — your sales process, measured.",
+      "Post-sale issues tracked separately from the pipeline: priority, status, owner and age, with a count of what is open, waiting on the customer and already past its SLA.",
     highlights: [
-      "Conversion funnel with value per stage",
-      "Average days in stage spots bottlenecks",
-      "Stage conversion rates for coaching",
+      "Open, waiting, overdue and resolved counts up top",
+      "Priority and SLA age on every case",
+      "Sorted by priority then oldest, so nothing rots",
     ],
-    image: `${IMG}/crm-reports.webp`,
-    url: "erp.deetzo.com/#/crm › Reports",
-    crmTabs: true,
-    hotspots: [
-      { left: 16.5, top: 30, width: 82, height: 34, target: "crm-leads", label: "The leads behind these numbers" },
-    ],
-  },
-  {
-    id: "crm-contacts",
-    icon: Contact,
-    label: "Contacts",
-    module: "CRM",
-    title: "Your contact book, action-ready",
-    description:
-      "Every contact with their company, pipeline status, and one-tap call, WhatsApp or email — straight from the row.",
-    highlights: [
-      "One-tap call / WhatsApp / email per contact",
-      "Pipeline status on every contact",
-      "Instant search across all contacts",
-    ],
-    image: `${IMG}/crm-contacts.webp`,
-    url: "erp.deetzo.com/#/crm › Contacts",
+    image: `${IMG}/crm-cases.webp`,
+    url: "erp.deetzo.com/#/crm/cases",
     crmTabs: true,
     hotspots: [],
   },
@@ -376,55 +221,490 @@ const stops: Stop[] = [
     icon: Megaphone,
     label: "Campaigns",
     module: "CRM",
-    title: "Email campaigns with live results",
+    title: "Email campaigns tied back to leads won",
     description:
-      "Send product or promo emails to filtered leads and track delivery, opens, generated leads and budget per campaign.",
+      "Build and schedule campaigns, then measure them where it matters — sends, open rate, leads generated and deals won against the budget you set.",
     highlights: [
-      "Sent, open & win tracking per campaign",
-      "Statuses from Draft to Completed",
-      "Budget roll-up across campaigns",
+      "Draft, scheduled, sending, paused and completed states",
+      "Sent, open rate, leads and won on every campaign row",
+      "Budget tracked per campaign",
     ],
     image: `${IMG}/crm-campaigns.webp`,
-    url: "erp.deetzo.com/#/crm › Campaigns",
+    url: "erp.deetzo.com/#/crm/campaigns",
     crmTabs: true,
     hotspots: [],
   },
-  // ───────────────────────────── Tasks & Projects
+  {
+    id: "crm-reports",
+    icon: BarChart3,
+    label: "CRM Reports",
+    module: "CRM",
+    title: "Where deals stall, in days",
+    description:
+      "A conversion funnel from New to Won with the value at each stage, and stage analytics showing the average days a deal sits before it moves.",
+    highlights: [
+      "Lead conversion funnel with value at every stage",
+      "Average days in stage, New through Won",
+      "Export to Excel for the board pack",
+    ],
+    image: `${IMG}/crm-reports.webp`,
+    url: "erp.deetzo.com/#/crm/reports",
+    crmTabs: true,
+    hotspots: [],
+  },
+
+  // ───────────────────────────── Sales
+  {
+    id: "sales-invoices",
+    icon: FileText,
+    label: "Invoices",
+    module: "Sales",
+    title: "GST invoices, and who still owes you",
+    description:
+      "Outstanding, overdue, drafts and paid across the top, then every tax invoice, proforma and challan with its age and the amount still open.",
+    highlights: [
+      "97 invoices billed, outstanding and overdue split out",
+      "Tax invoice, proforma and challan in one register",
+      "Approval queue for invoices that need a second pair of eyes",
+    ],
+    image: `${IMG}/sales-invoices.webp`,
+    url: "erp.deetzo.com/#/sales/invoices",
+    hotspots: [],
+  },
+  {
+    id: "sales-orders",
+    icon: ShoppingBag,
+    label: "Sales Orders",
+    module: "Sales",
+    title: "Order backlog, from draft to fully invoiced",
+    description:
+      "Every order with its delivery date, line count and remaining value, grouped by how far through the cycle it is — draft, confirmed, partially invoiced or closed.",
+    highlights: [
+      "Draft, confirmed, partial and fully invoiced counts",
+      "Open backlog value across all live orders",
+      "Remaining versus total on every line",
+    ],
+    image: `${IMG}/sales-orders.webp`,
+    url: "erp.deetzo.com/#/sales/orders",
+    hotspots: [],
+  },
+  {
+    id: "sales-quotes",
+    icon: FileSpreadsheet,
+    label: "Quotes",
+    module: "Sales",
+    title: "Quotes that convert into orders",
+    description:
+      "Draft, sent and accepted quotes with expiry dates and a live win rate, each linked back to the lead it came from and forward to the order it became.",
+    highlights: [
+      "Draft, sent, viewed, accepted and rejected states",
+      "Win rate across everything decided so far",
+      "Every quote traceable back to its source lead",
+    ],
+    image: `${IMG}/sales-quotes.webp`,
+    url: "erp.deetzo.com/#/sales/quotes",
+    hotspots: [],
+  },
+  {
+    id: "sales-deliveries",
+    icon: Truck,
+    label: "Deliveries",
+    module: "Sales",
+    title: "Dispatch notes against the order",
+    description:
+      "Goods sent to customers with carrier and LR number, showing what is still to dispatch, what is in transit and what has been received and invoiced.",
+    highlights: [
+      "To dispatch, in transit, delivered and returned",
+      "Carrier and LR number captured per dispatch",
+      "Invoiced flag so nothing ships without billing",
+    ],
+    image: `${IMG}/sales-deliveries.webp`,
+    url: "erp.deetzo.com/#/sales/deliveries",
+    hotspots: [],
+  },
+  {
+    id: "sales-payments",
+    icon: Wallet,
+    label: "Payments Received",
+    module: "Sales",
+    title: "Receipts matched to the invoices they clear",
+    description:
+      "Money in, by mode and customer, applied against invoices with TDS withheld and advances on account tracked separately.",
+    highlights: [
+      "Receipts by UPI, bank transfer and the rest",
+      "TDS deducted by customers held apart",
+      "Advances on account, ready to apply",
+    ],
+    image: `${IMG}/sales-payments.webp`,
+    url: "erp.deetzo.com/#/sales/payments",
+    hotspots: [],
+  },
+  {
+    id: "sales-eway-bills",
+    icon: Waypoints,
+    label: "E-Way Bills",
+    module: "Sales",
+    title: "E-way bills against finalised documents",
+    description:
+      "Goods in movement, drafted from the invoice or challan they belong to, ready to file once the business links its e-way bill portal account.",
+    highlights: [
+      "Drafted straight from the finalised document",
+      "Draft, generated, failed and cancelled states",
+      "Connects to the government portal for filing",
+    ],
+    image: `${IMG}/sales-eway-bills.webp`,
+    url: "erp.deetzo.com/#/sales/eway-bills",
+    hotspots: [],
+  },
+  {
+    id: "sales-customers",
+    icon: UserSquare,
+    label: "Customers",
+    module: "Sales",
+    title: "Customers, categorised, with balances",
+    description:
+      "The customer master with GSTIN, city and state, tagged by type — retail, contractor, architect, reseller — and carrying the balance each one owes.",
+    highlights: [
+      "25 customers, 17 carrying an outstanding balance",
+      "Filter by category: retail, contractor, architect, reseller",
+      "GSTIN and place of supply held per customer",
+    ],
+    image: `${IMG}/sales-customers.webp`,
+    url: "erp.deetzo.com/#/sales/customers",
+    hotspots: [],
+  },
+
+  // ───────────────────────────── Purchases
+  {
+    id: "purchases",
+    icon: ShoppingCart,
+    label: "Purchase Orders",
+    module: "Purchases",
+    title: "POs with approvals and receipt progress",
+    description:
+      "Every purchase order with its approval state, how much has been received against it, and the payment status — plus what is already past its expected date.",
+    highlights: [
+      "55 POs, 33 open, ₹3.1L active value",
+      "Draft, submitted, approved and rejected flow",
+      "Receipt progress bar on every order",
+    ],
+    image: `${IMG}/purchases.webp`,
+    url: "erp.deetzo.com/#/purchases",
+    hotspots: [],
+  },
+  {
+    id: "purchase-requisitions",
+    icon: ClipboardCheck,
+    label: "Requisitions",
+    module: "Purchases",
+    title: "Ask before you buy",
+    description:
+      "Internal requests raised against a work order or department, moving through sourcing — inquiry sent, quotes received, converted to a PO.",
+    highlights: [
+      "39 requisitions, 32 already converted to orders",
+      "Linked to the work order or sales order that needs the material",
+      "Inquiry sent and quotes received tracked per line",
+    ],
+    image: `${IMG}/purchase-requisitions.webp`,
+    url: "erp.deetzo.com/#/purchases/requisitions",
+    hotspots: [],
+  },
+  {
+    id: "vendor-bills",
+    icon: FileText,
+    label: "Vendor Bills",
+    module: "Purchases",
+    title: "Supplier invoices, payables and due dates",
+    description:
+      "Bills matched to their purchase order with outstanding amounts, due dates and input-tax-credit eligibility, so nothing slips past its payment date unnoticed.",
+    highlights: [
+      "Open, partially paid, paid and cancelled",
+      "ITC eligibility flagged per bill",
+      "Overdue payables surfaced up top",
+    ],
+    image: `${IMG}/vendor-bills.webp`,
+    url: "erp.deetzo.com/#/purchases/bills",
+    hotspots: [],
+  },
+  {
+    id: "purchase-expenses",
+    icon: Wallet,
+    label: "Expenses",
+    module: "Purchases",
+    title: "Operating spend, and what is re-billable",
+    description:
+      "Expenses by category and vendor with tax split out, marked billable where the cost gets passed on to a customer.",
+    highlights: [
+      "Taxable, GST and total on every expense",
+      "Unbilled billable spend surfaced separately",
+      "Recurring expenses set up once",
+    ],
+    image: `${IMG}/purchase-expenses.webp`,
+    url: "erp.deetzo.com/#/purchases/expenses",
+    hotspots: [],
+  },
+  {
+    id: "purchase-payments",
+    icon: Wallet,
+    label: "Payments Made",
+    module: "Purchases",
+    title: "Money out, against vendor bills",
+    description:
+      "Payments applied to supplier bills by mode and reference, with advances on account kept apart until they are allocated.",
+    highlights: [
+      "Paid this period and across the current view",
+      "Bank transfer, UPI and cash with reference numbers",
+      "Advances on account, unapplied to bills",
+    ],
+    image: `${IMG}/purchase-payments.webp`,
+    url: "erp.deetzo.com/#/purchases/payments",
+    hotspots: [],
+  },
+  {
+    id: "suppliers",
+    icon: Building2,
+    label: "Suppliers",
+    module: "Purchases",
+    title: "Vendors, terms and what you owe them",
+    description:
+      "The supplier master with GSTIN, category and payment terms, carrying the payable balance against each one and flagging MSME registration.",
+    highlights: [
+      "Payable outstanding across suppliers",
+      "MSME registered vendors flagged for payment terms",
+      "Carriers kept as their own category",
+    ],
+    image: `${IMG}/suppliers.webp`,
+    url: "erp.deetzo.com/#/purchases/suppliers",
+    hotspots: [],
+  },
+
+  // ───────────────────────────── Inventory
+  {
+    id: "inventory",
+    icon: Boxes,
+    label: "Items",
+    module: "Inventory",
+    title: "One catalogue, stock by store",
+    description:
+      "Everything you buy, make and sell, with stock split across stores and work-in-progress, low-stock thresholds, and the total value sitting on the shelf.",
+    highlights: [
+      "175 items, 87 at or below threshold",
+      "Stock shown per store, WIP kept separate",
+      "Filter by nature: raw material, finished goods, imported",
+    ],
+    image: `${IMG}/inventory.webp`,
+    url: "erp.deetzo.com/#/catalog",
+    hotspots: [],
+  },
+  {
+    id: "inventory-movements",
+    icon: Activity,
+    label: "Stock Movements",
+    module: "Inventory",
+    title: "Every movement, with its reason",
+    description:
+      "A running ledger of stock in and out — goods receipts, opening stock, corrections and issues to production, each backfilled to the document that caused it.",
+    highlights: [
+      "465 movements, filterable by reason and period",
+      "Goods receipt, correction, issue to production, opening stock",
+      "Each line traced to its PO, GRN or work order",
+    ],
+    image: `${IMG}/inventory-movements.webp`,
+    url: "erp.deetzo.com/#/catalog/stock-movements",
+    hotspots: [],
+  },
+  {
+    id: "inventory-reorder",
+    icon: ShoppingCart,
+    label: "Reorder Suggestions",
+    module: "Inventory",
+    title: "What to buy, grouped by supplier",
+    description:
+      "Items below their reorder point, with a suggested quantity that accounts for safety stock, what is already on order and the supplier's minimum order quantity.",
+    highlights: [
+      "Suggested quantity = reorder point + safety stock − current",
+      "Grouped by preferred supplier, ready to raise draft POs",
+      "Items with no preferred supplier called out",
+    ],
+    image: `${IMG}/inventory-reorder.webp`,
+    url: "erp.deetzo.com/#/catalog/reorder",
+    hotspots: [],
+  },
+
+  // ───────────────────────────── Production Control
+  {
+    id: "bom",
+    icon: Network,
+    label: "Bill of Materials",
+    module: "Production Control",
+    title: "Define it once, before it hits the floor",
+    description:
+      "Materials and operations per product with revisions and approval state, costed per batch and checked against live stock so shortages show before release.",
+    highlights: [
+      "86 BOMs, 83 approved and live",
+      "38 flagged with a stock shortage",
+      "Revisions, operations and work centres per product",
+    ],
+    image: `${IMG}/bom.webp`,
+    url: "erp.deetzo.com/#/bom",
+    hotspots: [],
+  },
+  {
+    id: "work-orders",
+    icon: Factory,
+    label: "Work Orders",
+    module: "Production Control",
+    title: "The floor, finished goods down to sub-assemblies",
+    description:
+      "Work orders nested under the finished good they build, each with quantity, due date, live progress and floor status — and a count of what is running late.",
+    highlights: [
+      "336 work orders, 103 running late, 61 drafts to release",
+      "Sub-assemblies nested under their finished good",
+      "Table or board view, whichever suits the shift",
+    ],
+    image: `${IMG}/work-orders.webp`,
+    url: "erp.deetzo.com/#/work-orders",
+    hotspots: [],
+  },
+  {
+    id: "quality-overview",
+    icon: Gauge,
+    label: "Quality Overview",
+    module: "Production Control",
+    title: "First-pass yield, and what is holding stock",
+    description:
+      "Yield and rejection trends over 30 days, pass rate by inspection type and by QC gate, top defect codes and a supplier scorecard — with anything needing attention called out.",
+    highlights: [
+      "88% first-pass yield, trend against the prior period",
+      "Pass rate by inspection type and by QC gate",
+      "Quarantined quantity and open NCRs",
+    ],
+    image: `${IMG}/quality-overview.webp`,
+    url: "erp.deetzo.com/#/production/quality",
+    hotspots: [],
+  },
+  {
+    id: "inspections",
+    icon: ClipboardCheck,
+    label: "Inspection Worklist",
+    module: "Production Control",
+    title: "One queue for every inspection",
+    description:
+      "Incoming, in-process and final inspections in a single worklist, each carrying its source document, lot, sample size and inspector, with assign and start in the row.",
+    highlights: [
+      "139 inspections, sample size resolved from the template",
+      "Pending, in progress, passed, failed and on hold",
+      "Traced to the PO, GRN or work order behind it",
+    ],
+    image: `${IMG}/inspections.webp`,
+    url: "erp.deetzo.com/#/production/inspections",
+    hotspots: [],
+  },
+  {
+    id: "ncr",
+    icon: FileWarning,
+    label: "Non-Conformance",
+    module: "Production Control",
+    title: "Quarantine, and the decision that follows",
+    description:
+      "Non-conformance reports with severity, quantity held out of stock and the source that raised them, each waiting on a disposition — rework, scrap or use as is.",
+    highlights: [
+      "Open, awaiting disposition, critical and closed",
+      "Quantity quarantined out of sellable stock",
+      "Raised from inspection, job-work return or the floor",
+    ],
+    image: `${IMG}/ncr.webp`,
+    url: "erp.deetzo.com/#/production/ncr",
+    hotspots: [],
+  },
+  {
+    id: "control-points",
+    icon: Waypoints,
+    label: "Control Points",
+    module: "Production Control",
+    title: "Gates across the five stages",
+    description:
+      "Where quality is checked — receipt, first article, in-process, final and pre-dispatch — what each gate binds to, how often it fires and what happens when it fails.",
+    highlights: [
+      "One gate per stage, from receipt to pre-dispatch",
+      "Blocking gates hold the next step on a fail",
+      "Skip-lot relaxes checks after a clean run",
+    ],
+    image: `${IMG}/control-points.webp`,
+    url: "erp.deetzo.com/#/production/control-points",
+    hotspots: [],
+  },
+  {
+    id: "quality-templates",
+    icon: FileCog,
+    label: "Quality Templates",
+    module: "Production Control",
+    title: "Reusable specs, versioned",
+    description:
+      "Inspection specifications bound to what they should check, with parameters, sample size and acceptance limits — versioned so a spec change never rewrites history.",
+    highlights: [
+      "Quantitative parameters with sample and allowance",
+      "Bound to a product, or flagged as never triggering",
+      "Versioned, with active and draft states",
+    ],
+    image: `${IMG}/quality-templates.webp`,
+    url: "erp.deetzo.com/#/production/quality-templates",
+    hotspots: [],
+  },
+
+  // ───────────────────────────── Books
+  {
+    id: "books",
+    icon: Landmark,
+    label: "Books & Accounting",
+    module: "Books",
+    title: "Statements that post themselves",
+    description:
+      "Balance sheet, P&L, trial balance, journal and fixed assets, built from the invoices, bills, payments and stock movements you already raise — with a running check that the books balance.",
+    highlights: [
+      "Balance sheet, P&L, trial balance, journal and fixed assets",
+      "A GST-aware chart of accounts, extendable with your own",
+      "Figures masked in this tour — your books stay yours",
+    ],
+    image: `${IMG}/books.webp`,
+    url: "erp.deetzo.com/#/books",
+    hotspots: [],
+  },
+
+  // ───────────────────────────── Workspace
   {
     id: "tasks",
     icon: ListChecks,
     label: "Tasks",
-    module: "Tasks & Projects",
-    title: "Every job assigned and tracked",
+    module: "Workspace",
+    title: "Team tasks, with the deadlines that matter",
     description:
-      "Tasks carry owners, priorities, deadlines and statuses — linked to projects and leads, with overdue and unassigned surfaced up top and workflow-created follow-ups mixed in.",
+      "Every task with its lead, project, assignee, priority and deadline — and counts of what is open, overdue, due this week and owned by nobody.",
     highlights: [
-      "List, Board, Deadline & Analytics views",
-      "Open, overdue, due-this-week & unassigned KPIs",
-      "Tasks linked to projects and leads",
+      "25 tasks, 19 active, 4 past their deadline",
+      "14 unassigned, surfaced rather than buried",
+      "Linked to the project or CRM lead that spawned them",
     ],
     image: `${IMG}/tasks.webp`,
     url: "erp.deetzo.com/#/tasks",
     taskTabs: true,
-    hotspots: [
-      { left: 16.3, top: 40, width: 82, height: 6, target: "projects", label: "Open the project this task belongs to" },
-    ],
+    hotspots: [],
   },
   {
     id: "tasks-board",
     icon: KanbanSquare,
     label: "Task Board",
-    module: "Tasks & Projects",
-    title: "Drag work across the board",
+    module: "Workspace",
+    title: "The same tasks, as a board",
     description:
-      "The same tasks as a kanban board — Pending through Completed — with live counts and overdue badges per column.",
+      "Pending, in progress, on hold, in review and completed as columns, with assignee and deadline on the card — drag between columns to move the work.",
     highlights: [
-      "Kanban columns with live counts",
-      "Overdue badges right on the column",
-      "Filter the board by team member",
+      "Five columns from pending to completed",
+      "Assignee, priority and deadline on every card",
+      "Overdue deadlines flagged in red",
     ],
     image: `${IMG}/tasks-board.webp`,
-    url: "erp.deetzo.com/#/tasks › Board",
+    url: "erp.deetzo.com/#/tasks",
     taskTabs: true,
     hotspots: [],
   },
@@ -432,17 +712,17 @@ const stops: Stop[] = [
     id: "tasks-dashboard",
     icon: Activity,
     label: "Task Analytics",
-    module: "Tasks & Projects",
-    title: "Team productivity, measured",
+    module: "Workspace",
+    title: "Who is carrying what",
     description:
-      "Status breakdown, deadline compliance, the completion trend and per-assignee workload — accountability without micromanaging.",
+      "Completion rate over time, a status breakdown, deadline compliance, and assigned-versus-done per person so workload imbalance shows up early.",
     highlights: [
-      "Overdue, due-this-week & on-time rate",
-      "Workload and % done per assignee",
-      "Completion trend over time",
+      "Completed and ongoing tasks by month",
+      "Deadline compliance and on-time rate",
+      "Assigned, done and percent done per team member",
     ],
     image: `${IMG}/tasks-dashboard.webp`,
-    url: "erp.deetzo.com/#/tasks › Dashboard",
+    url: "erp.deetzo.com/#/tasks",
     taskTabs: true,
     hotspots: [],
   },
@@ -450,194 +730,18 @@ const stops: Stop[] = [
     id: "projects",
     icon: FolderKanban,
     label: "Projects",
-    module: "Tasks & Projects",
-    title: "Projects grouped, tracked and timed",
+    module: "Workspace",
+    title: "Projects over the tasks beneath them",
     description:
-      "Active projects with progress, tasks, milestones and open issues — grouped by category, with a built-in team timesheet.",
+      "Projects with owner, progress, task and milestone counts and open issues, so a slipping project is visible before the deadline arrives.",
     highlights: [
-      "Progress, milestones & issues per project",
-      "Grouped by category",
-      "My Timesheet for effort logging",
+      "Active, on hold and completed, with average progress",
+      "Tasks and milestones counted per project",
+      "Open issues and due dates flagged",
     ],
     image: `${IMG}/projects.webp`,
     url: "erp.deetzo.com/#/projects",
-    hotspots: [
-      { left: 16.3, top: 31, width: 82, height: 6, target: "tasks", label: "The tasks inside this project" },
-    ],
-  },
-  // ───────────────────────────── Sales
-  {
-    id: "sales-invoices",
-    icon: FileText,
-    label: "Invoices",
-    module: "Sales",
-    title: "GST invoices with payment tracking",
-    description:
-      "Outstanding, overdue, draft and paid KPIs over every Tax Invoice, Proforma and Challan — filtered by unpaid, drafts and paid, with customers pulled straight from CRM.",
-    highlights: [
-      "Outstanding, overdue, drafts & paid up top",
-      "Unpaid / draft / paid filters with totals",
-      "Customers pulled straight from CRM",
-    ],
-    image: `${IMG}/sales-invoices.webp`,
-    url: "erp.deetzo.com/#/sales/invoices",
-    hotspots: [
-      { left: 16.3, top: 39, width: 82, height: 6, target: "sales-orders", label: "Raised from a sales order" },
-    ],
-  },
-  {
-    id: "sales-orders",
-    icon: ShoppingBag,
-    label: "Sales Orders",
-    module: "Sales",
-    title: "Orders tracked from confirmation to invoice",
-    description:
-      "A status pipeline from Draft to Invoiced, with open-order and backlog KPIs — partial invoicing and deliveries handled along the way.",
-    highlights: [
-      "Draft → Confirmed → Invoiced pipeline",
-      "Open orders & backlog value KPIs",
-      "Partial invoicing tracked per order",
-    ],
-    image: `${IMG}/sales-orders.webp`,
-    url: "erp.deetzo.com/#/sales/orders",
-    hotspots: [
-      { left: 16.3, top: 40, width: 82, height: 6, target: "sales-invoices", label: "Its invoices live in Invoices" },
-    ],
-  },
-  {
-    id: "sales-quotes",
-    icon: FileSpreadsheet,
-    label: "Quotes",
-    module: "Sales",
-    title: "Quotes with win-rate built in",
-    description:
-      "Every quotation tracked from Draft to Accepted, with GST and HSN on each line — shared by WhatsApp or email and converted to an order in a click.",
-    highlights: [
-      "Quoted, accepted & win-rate KPIs",
-      "GST & HSN on every line item",
-      "Convert an accepted quote to an order",
-    ],
-    image: `${IMG}/sales-quotes.webp`,
-    url: "erp.deetzo.com/#/sales/quotes",
-    hotspots: [
-      { left: 16.3, top: 40, width: 82, height: 6, target: "sales-orders", label: "Accepted — becomes a sales order" },
-    ],
-  },
-  {
-    id: "sales-deliveries",
-    icon: Truck,
-    label: "Deliveries",
-    module: "Sales",
-    title: "Delivery orders and challans, tracked",
-    description:
-      "Turn confirmed orders into delivery orders and challans — dispatch status and quantities followed from the warehouse to the customer's door.",
-    highlights: [
-      "Delivery orders raised from sales orders",
-      "Dispatch status & quantities tracked",
-      "Delivery challans generated in a tap",
-    ],
-    image: `${IMG}/sales-deliveries.webp`,
-    url: "erp.deetzo.com/#/sales/deliveries",
-    hotspots: [
-      { left: 16.3, top: 35, width: 82, height: 6, target: "sales-orders", label: "The order behind this delivery" },
-    ],
-  },
-  {
-    id: "sales-customers",
-    icon: UserSquare,
-    label: "Customers",
-    module: "Sales",
-    title: "Your customer ledger, GST-ready",
-    description:
-      "Every customer with city, GSTIN, type and outstanding balance — one directory shared across CRM, quotes and invoices.",
-    highlights: [
-      "GSTIN & type per customer",
-      "Outstanding balance at a glance",
-      "Shared with CRM, quotes & invoices",
-    ],
-    image: `${IMG}/sales-customers.webp`,
-    url: "erp.deetzo.com/#/sales/customers",
-    hotspots: [
-      { left: 16.3, top: 24, width: 82, height: 6, target: "crm", label: "Customers begin as CRM leads" },
-    ],
-  },
-  // ───────────────────────────── Purchases
-  {
-    id: "purchases",
-    icon: ShoppingCart,
-    label: "Purchase Orders",
-    module: "Purchases",
-    title: "POs with approvals and goods receipt",
-    description:
-      "Raise purchase orders and follow them through approval to receipt — with KPIs for open value, overdue POs and receipts still pending, and partial receipt tracked per line.",
-    highlights: [
-      "Draft → Submitted → Approved → Received",
-      "Partial receipt tracking per order",
-      "Open value & overdue-PO KPIs",
-    ],
-    image: `${IMG}/purchases.webp`,
-    url: "erp.deetzo.com/#/purchases",
-    hotspots: [
-      { left: 16.3, top: 39, width: 82, height: 6, target: "vendor-bills", label: "The bill raised against this PO" },
-    ],
-  },
-  {
-    id: "vendor-bills",
-    icon: Wallet,
-    label: "Vendor Bills",
-    module: "Purchases",
-    title: "Supplier bills and payables in one place",
-    description:
-      "Open, partially paid and paid bills with payable and overdue KPIs — matched to their purchase orders and due dates.",
-    highlights: [
-      "Open payable & overdue KPIs",
-      "Due dates tracked per bill",
-      "Matched to purchase orders",
-    ],
-    image: `${IMG}/vendor-bills.webp`,
-    url: "erp.deetzo.com/#/purchases/bills",
-    hotspots: [
-      { left: 16.3, top: 31, width: 82, height: 6, target: "purchases", label: "Raised from a purchase order" },
-    ],
-  },
-  {
-    id: "suppliers",
-    icon: Building2,
-    label: "Suppliers",
-    module: "Purchases",
-    title: "Your supplier directory, GST-ready",
-    description:
-      "Suppliers with contacts, GSTIN, payment terms and payable balance — MSME-aware and feeding straight into purchase orders and bills.",
-    highlights: [
-      "GSTIN & payment terms per supplier",
-      "Payable balance & MSME flag",
-      "Feeds purchase orders and bills",
-    ],
-    image: `${IMG}/suppliers.webp`,
-    url: "erp.deetzo.com/#/purchases/suppliers",
-    hotspots: [
-      { left: 16.3, top: 30, width: 82, height: 6, target: "vendor-bills", label: "This supplier's bills" },
-    ],
-  },
-  // ───────────────────────────── Inventory
-  {
-    id: "inventory",
-    icon: Boxes,
-    label: "Inventory",
-    module: "Inventory",
-    title: "Your catalogue with live stock",
-    description:
-      "Products with SKUs, categories, stock levels and reorder points — low stock highlighted, synced with sales, purchases and production.",
-    highlights: [
-      "Live stock with low-stock highlighting",
-      "Categories with product counts",
-      "Barcode scan & quick add",
-    ],
-    image: `${IMG}/inventory.webp`,
-    url: "erp.deetzo.com/#/catalog",
-    hotspots: [
-      { left: 16.3, top: 24, width: 82, height: 6, target: "purchases", label: "Low stock? Raise a purchase order" },
-    ],
+    hotspots: [],
   },
 ];
 
@@ -805,7 +909,7 @@ export default function ProductTour() {
           </div>
           <div className="relative aspect-[3010/1720] bg-slate-50">
             {/* Only the current screen and its neighbours are mounted, so the
-                page never downloads all 27 screens at once. The neighbours are
+                page never downloads all 35 screens at once. The neighbours are
                 preloaded for the crossfade; each WebP is ~50 KB and stays in
                 the browser cache once seen. */}
             {stops.map((s, i) => {

@@ -7,7 +7,7 @@ import { ArrowRight, MousePointerClick } from "lucide-react";
 export const metadata: Metadata = {
   title: "Product Tour — Deetzo",
   description:
-    "Take a self-guided tour of Deetzo: production control & quality, CRM pipeline, work orders, invoicing, purchases, tasks and inventory — see the real product before you book a demo.",
+    "Take a self-guided tour of Deetzo: production control & quality, CRM pipeline, work orders, invoicing, purchases, books, tasks and inventory — see the real product before you book a demo.",
 };
 
 export default function DemoPage() {
@@ -20,14 +20,14 @@ export default function DemoPage() {
             <div className="text-center max-w-3xl mx-auto">
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-5">
                 <MousePointerClick className="h-4 w-4" />
-                Self-guided tour · 27 product screens
+                Self-guided tour · 35 product screens
               </div>
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
                 See Deetzo in action
               </h1>
               <p className="mt-4 text-lg text-muted leading-relaxed">
                 Walk through the actual product, from production control and
-                quality to the CRM pipeline, invoicing, purchases and inventory.
+                quality to the CRM pipeline, invoicing, purchases, books and inventory.
                 Pick any screen, or sit back and let it play.
               </p>
             </div>
