@@ -34,6 +34,23 @@ ICON_SIZE = 512
 APPLE_ICON_SIZE = 180
 BRAND_PURPLE = (72, 20, 169, 255)  # sampled from the logo tile
 
+# Regions pixelated on their way into public/, as (left, top, width, height)
+# percentages of the capture. The app screens are shot from a live tenant, so
+# anything that identifies a real person or exposes real money is masked here.
+# Keep this in step with scripts/capture-app-screens.js, which decides which
+# screens are too sensitive to capture at all.
+REDACTIONS = {
+    # Lead list — the MOBILE column.
+    "crm-leads": [(46.5, 50, 9, 50)],
+    # Detail panel on the right carries the account owner's own mobile number.
+    "crm-followups": [(90, 31, 9, 5)],
+    # Customer table — the PHONE and GSTIN columns.
+    "sales-customers": [(36, 31, 9, 69), (70, 31, 10, 69)],
+    # Balance sheet — headline totals, then the Assets and Liabilities amounts.
+    # Structure, account names and the tab bar stay legible; the money does not.
+    "books": [(16, 29, 57, 7), (47, 50, 10, 50), (87, 50, 11, 38)],
+}
+
 # Crop of crm.png used in the home hero, as fractions of the full capture:
 # KPI row + today's follow-ups + the start of "This Week". Skips the sidebar,
 # the greeting line and the rows further down.
@@ -115,11 +132,39 @@ def build_logos() -> None:
     print(f"{ico.relative_to(ROOT)}  multi-size  {ico.stat().st_size // 1024} KB")
 
 
+def redact(im: Image.Image, regions: list[tuple[float, float, float, float]]) -> Image.Image:
+    """Pixelate rectangles given as (left, top, width, height) percentages.
+
+    Applied here rather than to the capture on disk, so the source PNG stays
+    intact and — more importantly — a re-capture cannot silently republish the
+    unredacted version. Whatever ships is redacted every time it is built.
+    """
+    im = im.copy()
+    for l, t, w, h in regions:
+        box = (
+            round(l / 100 * im.width),
+            round(t / 100 * im.height),
+            round((l + w) / 100 * im.width),
+            round((t + h) / 100 * im.height),
+        )
+        patch = im.crop(box)
+        cells_w = max(1, patch.width // 26)
+        cells_h = max(1, patch.height // 26)
+        patch = patch.resize((cells_w, cells_h), Image.BOX).resize(
+            patch.size, Image.NEAREST
+        )
+        im.paste(patch, box)
+    return im
+
+
 def build_screens() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     total_in = total_out = 0
     for src in sorted((SRC / "capture-v3").glob("*.png")):
         im = Image.open(src).convert("RGB")
+        if src.stem in REDACTIONS:
+            im = redact(im, REDACTIONS[src.stem])
+            print(f"{'  redacted ' + src.stem:32s} {len(REDACTIONS[src.stem])} region(s)")
         scale = SCREEN_WIDTH / im.width
         small = im.resize((SCREEN_WIDTH, round(im.height * scale)), Image.LANCZOS)
         dest = OUT / f"{src.stem}.webp"
