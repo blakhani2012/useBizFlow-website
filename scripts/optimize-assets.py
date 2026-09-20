@@ -41,14 +41,34 @@ BRAND_PURPLE = (72, 20, 169, 255)  # sampled from the logo tile
 # screens are too sensitive to capture at all.
 REDACTIONS = {
     # Lead list — the MOBILE column.
-    "crm-leads": [(46.5, 50, 9, 50)],
+    "crm-leads": [(44.0, 46.5, 8.4, 53.5)],
     # Detail panel on the right carries the account owner's own mobile number.
-    "crm-followups": [(90, 31, 9, 5)],
+    "crm-followups": [(90.5, 29.0, 8.5, 3.0)],
     # Customer table — the PHONE and GSTIN columns.
-    "sales-customers": [(36, 31, 9, 69), (70, 31, 10, 69)],
+    "sales-customers": [(36.5, 29, 8, 71), (72, 29, 9, 71)],
     # Balance sheet — headline totals, then the Assets and Liabilities amounts.
     # Structure, account names and the tab bar stay legible; the money does not.
-    "books": [(16, 29, 57, 7), (47, 50, 10, 50), (87, 50, 11, 38)],
+    "books": [(16, 26.0, 62, 4.0), (47, 47, 10, 53), (87, 47, 11, 53)],
+}
+
+# Sep 2026 redesign: list rows now print the party's phone number as a muted
+# second line under its name — customer on the sales screens, supplier on the
+# purchase ones. A fixed rectangle cannot mask that without swallowing the
+# names too (the two alternate down the column), so MUTED_LINE_COLUMNS names
+# the column band instead and mask_muted_lines finds the sub-lines by colour:
+# the name is near-black (luminance ~31) and the phone is grey (~145), so a
+# text line containing no dark pixel at all is the phone. That keeps working
+# when the row count or pitch changes on the next re-capture.
+# Values are (left, top, right, bottom) percentages bounding the column.
+# Only the sales screens need this: their rows carry real customers' mobile
+# numbers. The purchase-side screens show one synthetic "Test Contact ·
+# 9200000001" against a UAT supplier, which is not worth pixelating over.
+MUTED_LINE_COLUMNS = {
+    "sales-invoices": (34.0, 41.0, 49.0, 100.0),
+    "sales-orders": (26.0, 41.0, 41.0, 100.0),
+    "sales-quotes": (27.5, 41.0, 41.5, 100.0),
+    "sales-deliveries": (33.0, 41.0, 41.0, 100.0),
+    "sales-payments": (49.0, 41.0, 57.0, 100.0),
 }
 
 # Crop of crm.png used in the home hero, as fractions of the full capture:
@@ -141,20 +161,68 @@ def redact(im: Image.Image, regions: list[tuple[float, float, float, float]]) ->
     """
     im = im.copy()
     for l, t, w, h in regions:
-        box = (
-            round(l / 100 * im.width),
-            round(t / 100 * im.height),
-            round((l + w) / 100 * im.width),
-            round((t + h) / 100 * im.height),
+        pixelate(
+            im,
+            (
+                round(l / 100 * im.width),
+                round(t / 100 * im.height),
+                round((l + w) / 100 * im.width),
+                round((t + h) / 100 * im.height),
+            ),
         )
-        patch = im.crop(box)
-        cells_w = max(1, patch.width // 26)
-        cells_h = max(1, patch.height // 26)
-        patch = patch.resize((cells_w, cells_h), Image.BOX).resize(
-            patch.size, Image.NEAREST
-        )
-        im.paste(patch, box)
     return im
+
+
+def pixelate(im: Image.Image, box: tuple[int, int, int, int]) -> None:
+    """Pixelate one box of `im` in place, at roughly 26px cells."""
+    patch = im.crop(box)
+    if not patch.width or not patch.height:
+        return
+    cells_w = max(1, patch.width // 26)
+    cells_h = max(1, patch.height // 26)
+    patch = patch.resize((cells_w, cells_h), Image.BOX).resize(patch.size, Image.NEAREST)
+    im.paste(patch, box)
+
+
+def mask_muted_lines(
+    im: Image.Image,
+    bounds: tuple[float, float, float, float],
+    dark: int = 100,
+    ink: int = 200,
+    pad: int = 4,
+) -> tuple[Image.Image, int]:
+    """Pixelate the muted grey sub-lines inside a table column.
+
+    Within the column the party name is near-black and the phone number under
+    it is grey, so they separate by luminance alone: a run of pixel rows that
+    carries ink but never gets darker than `dark` is the phone line. Returns
+    the image and how many lines were masked, so a band that has drifted off
+    its column shows up as a count of zero rather than as a silent leak.
+    """
+    im = im.copy()
+    l, t, r, b = bounds
+    x0, y0 = round(l / 100 * im.width), round(t / 100 * im.height)
+    x1, y1 = round(r / 100 * im.width), round(b / 100 * im.height)
+    band = im.crop((x0, y0, x1, y1)).convert("L")
+
+    # Classify each pixel row on its own rather than splitting the column into
+    # lines on blank rows first: on the tighter tables the name and the phone
+    # under it touch, with no clear row between them to split on.
+    mins = [min(band.crop((0, y, band.width, y + 1)).getdata()) for y in range(band.height)]
+    muted = [dark <= m < ink for m in mins]
+
+    masked = 0
+    start = None
+    for y in range(band.height + 1):
+        is_muted = y < band.height and muted[y]
+        if is_muted and start is None:
+            start = y
+        elif not is_muted and start is not None:
+            if y - start >= 6:  # a text line, not a stray anti-aliased edge
+                pixelate(im, (x0, y0 + start - pad, x1, y0 + y + pad))
+                masked += 1
+            start = None
+    return im, masked
 
 
 def build_screens() -> None:
@@ -165,6 +233,10 @@ def build_screens() -> None:
         if src.stem in REDACTIONS:
             im = redact(im, REDACTIONS[src.stem])
             print(f"{'  redacted ' + src.stem:32s} {len(REDACTIONS[src.stem])} region(s)")
+        if src.stem in MUTED_LINE_COLUMNS:
+            im, n = mask_muted_lines(im, MUTED_LINE_COLUMNS[src.stem])
+            note = "phone line(s)" if n else "phone line(s)  <-- CHECK THE BAND"
+            print(f"{'  masked ' + src.stem:32s} {n} {note}")
         scale = SCREEN_WIDTH / im.width
         small = im.resize((SCREEN_WIDTH, round(im.height * scale)), Image.LANCZOS)
         dest = OUT / f"{src.stem}.webp"

@@ -205,7 +205,7 @@ export default function Home() {
                   <div className="relative bg-slate-50">
                     <img
                       src="/screenshots/capture-v3/crm-hero.webp"
-                      alt="Deetzo CRM dashboard: 25 leads, ₹29.8L pipeline, today's follow-ups and this week's pipeline snapshot"
+                      alt="Deetzo CRM dashboard: 41 leads, ₹32.5L pipeline, today's follow-ups and this week's pipeline snapshot"
                       width={1797}
                       height={874}
                       className="w-full h-auto block"

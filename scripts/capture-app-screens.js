@@ -22,15 +22,17 @@
  * auto-expands that screen's group, so the sidebar is contextual per screen.
  *
  * The CRM tabs became real routes (#/crm/leads and friends), so none of the
- * coordinate-clicking the old CRM stops relied on is needed any more. Every
- * route below is addressable by hash alone, which is why `clicks` is unused —
- * keep it that way unless a screen genuinely has no route of its own.
+ * coordinate-clicking the old CRM stops relied on is needed any more. Tasks is
+ * the one screen left whose views are component state rather than routes, so
+ * it is the only user of `clicks` — keep it that way unless a screen genuinely
+ * has no route of its own.
  *
  * Deliberately NOT captured, and why:
  *   #/inbox, #/payroll/*      — empty in this tenant, nothing to show
  *   #/reports                 — throws a Firestore missing-index error
  *   #/staff, #/mails          — real personal email addresses
  *   #/documents               — a real personal insurance PDF
+ *   #/crm/contacts            — full email and phone columns for real people
  *   #/sales/credit-notes      — empty state
  * Books IS captured but its monetary figures are redacted afterwards, see
  * the REDACTIONS note at the bottom of this file.
@@ -66,7 +68,6 @@ const ROUTES = [
   { file: "crm", hash: "#/crm/dashboard", settle: 6500 },
   { file: "crm-leads", hash: "#/crm/leads" },
   { file: "crm-followups", hash: "#/crm/follow-ups" },
-  { file: "crm-contacts", hash: "#/crm/contacts" },
   { file: "crm-cases", hash: "#/crm/cases" },
   { file: "crm-campaigns", hash: "#/crm/campaigns" },
   { file: "crm-reports", hash: "#/crm/reports" },
@@ -111,12 +112,25 @@ const ROUTES = [
   { file: "books-bank-accounts", hash: "#/books/bank-accounts" },
 
   // ── Workspace
-  // Tasks has no route per view, so its Board and Dashboard still need a tap on
-  // the view switcher. Measured in the 1505x860 viewport: the strip sits at
-  // y=92, My Day 1000 · List 1065 · Board 1135 · Deadline 1217 · Dashboard 1313.
-  { file: "tasks", hash: "#/tasks", settle: 6500 },
-  { file: "tasks-board", hash: "#/tasks", clicks: [[1135, 92]] },
-  { file: "tasks-dashboard", hash: "#/tasks", clicks: [[1313, 92]] },
+  // Tasks has no route per view, so every view but the default still needs a
+  // tap on the view switcher. The Sep 2026 redesign moved that switcher from a
+  // strip under the title to the header row, top right.
+  //
+  // MIND THE COORDINATE SPACE. This profile renders the app at 90% page zoom,
+  // so the page's own CSS viewport is 1672 wide even though Playwright's is
+  // 1505 — and mouse coordinates are taken in the page's space, not
+  // Playwright's. A position measured off a screenshot therefore has to be
+  // scaled by 1672/1505 = 1.111 before it is clicked. (That factor is why the
+  // pre-redesign y of 92 was right for a strip sitting at y=83.) Measured
+  // centres on the screenshot: My Day 1044 · List 1110 · Board 1171 ·
+  // Deadline 1246 · Dashboard 1332, all at y=83 — scaled below.
+  //
+  // The view is component state, not a route, so `goto` on the same #/tasks
+  // hash is a no-op and would leave the previous capture's view showing. Each
+  // of these declares `resetVia` to force a real navigation in between.
+  { file: "tasks", hash: "#/tasks", settle: 6500, resetVia: "#/home", clicks: [[1233, 92]] },
+  { file: "tasks-board", hash: "#/tasks", resetVia: "#/home", clicks: [[1301, 92]] },
+  { file: "tasks-dashboard", hash: "#/tasks", resetVia: "#/home", clicks: [[1480, 92]] },
   { file: "projects", hash: "#/projects" },
 ];
 
@@ -221,6 +235,15 @@ async function waitForStableFrame(page, { minMs, maxMs = 30000, gapMs = 1200 }) 
     : ROUTES;
 
   for (const route of routes) {
+    // Hash-only navigation to the route the app is already on does nothing, so
+    // a screen whose view is component state keeps whatever the last capture
+    // left selected. Bounce through another route first.
+    if (route.resetVia) {
+      await page.goto(`${APP_URL}/${route.resetVia}`, {
+        waitUntil: "domcontentloaded",
+      });
+      await page.waitForTimeout(1500);
+    }
     await page.goto(`${APP_URL}/${route.hash}`, {
       waitUntil: "domcontentloaded",
     });

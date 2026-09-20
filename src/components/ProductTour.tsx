@@ -83,19 +83,21 @@ const crmTabsFor = (current: string): Hotspot[] =>
   }));
 
 // Tasks view switcher (My Day / List / Board / Deadline / Dashboard) — we tour
-// List, Board and the analytics Dashboard.
+// List, Board and the analytics Dashboard. The Sep 2026 redesign moved this
+// switcher out of a strip under the title and into the header row, top right,
+// so these sit much further right and higher than they used to.
 const TASK_TABS = [
-  { target: "tasks", label: "List", left: 66.2, width: 9 },
-  { target: "tasks-board", label: "Board", left: 71.3, width: 9 },
-  { target: "tasks-dashboard", label: "Analytics", left: 83.2, width: 9.5 },
+  { target: "tasks", label: "List", left: 71.8, width: 3.7 },
+  { target: "tasks-board", label: "Board", left: 76.0, width: 3.6 },
+  { target: "tasks-dashboard", label: "Analytics", left: 86.2, width: 4.6 },
 ];
 
 const taskTabsFor = (current: string): Hotspot[] =>
   TASK_TABS.filter((t) => t.target !== current).map((t) => ({
     left: t.left,
-    top: 8.2,
+    top: 8.1,
     width: t.width,
-    height: 5,
+    height: 3.5,
     target: t.target,
     label: t.label,
     pulse: false,
@@ -127,19 +129,20 @@ const stops: Stop[] = [
     module: "Overview",
     title: "Run your whole day from one screen",
     description:
-      "The moment you log in: today's sales and outstanding dues, low-stock and overdue-task alerts, your live CRM pipeline, and one-tap actions for invoices, work orders and the catalogue.",
+      "The moment you log in: a row of what needs attention right now, then today's and this month's sales, what is still outstanding, six months of revenue against collections, and the customers worth chasing — with one-tap actions for invoices, work orders and the catalogue.",
     highlights: [
-      "Sales, outstanding, drafts, unpaid and overdue at a glance",
-      "Low-stock and overdue-task alerts up top",
-      "Quick actions plus a live CRM pipeline snapshot",
+      "Needs attention up top: low stock, overdue tasks, money owed",
+      "Today's sales, this month, outstanding, drafts, unpaid and overdue",
+      "Revenue against collections, and outstanding dues with one-tap reminders",
     ],
     image: `${IMG}/home.webp`,
     url: "erp.deetzo.com/#/home",
     hotspots: [
-      { left: 16, top: 20.5, width: 82, height: 7, target: "inventory", label: "87 products low — open the catalogue" },
-      { left: 16, top: 29, width: 82, height: 6.5, target: "tasks", label: "4 tasks need attention" },
-      { left: 16, top: 58, width: 49, height: 18, target: "crm", label: "Jump into the CRM pipeline" },
-      { left: 83, top: 77.5, width: 15, height: 6.5, target: "work-orders", label: "Open work orders" },
+      { left: 17, top: 20.3, width: 26.6, height: 6.8, target: "inventory", label: "159 products low — open the catalogue" },
+      { left: 44.4, top: 20.3, width: 26.6, height: 6.8, target: "tasks", label: "6 tasks overdue across the team" },
+      { left: 71.7, top: 20.3, width: 26.7, height: 6.8, target: "sales-invoices", label: "₹24.8L outstanding from 11 customers" },
+      { left: 84, top: 8.75, width: 5.3, height: 3.5, target: "bom", label: "Jump to the bill of materials" },
+      { left: 89.8, top: 8.75, width: 8.6, height: 3.5, target: "work-orders", label: "Open work orders" },
     ],
   },
 
@@ -153,7 +156,7 @@ const stops: Stop[] = [
     description:
       "Total and open leads, pipeline value, win rate and conversion across the top, then today's follow-ups queued in order and a stage-by-stage snapshot of where every deal sits.",
     highlights: [
-      "42 leads, ₹32.5L pipeline, 78.6% win rate on closed deals",
+      "41 leads, ₹32.5L pipeline, 78.6% win rate on closed deals",
       "Today's follow-ups with one-tap complete and reschedule",
       "Pipeline snapshot from New through to Won",
     ],
@@ -366,7 +369,7 @@ const stops: Stop[] = [
       "The customer master with GSTIN, city and state, tagged by type — retail, contractor, architect, reseller — and carrying the balance each one owes.",
     highlights: [
       "25 customers, 17 carrying an outstanding balance",
-      "Filter by category: retail, contractor, architect, reseller",
+      "Filter by category: retail, contractor, architect, interior designer, reseller",
       "GSTIN and place of supply held per customer",
     ],
     image: `${IMG}/sales-customers.webp`,
@@ -384,7 +387,7 @@ const stops: Stop[] = [
     description:
       "Every purchase order with its approval state, how much has been received against it, and the payment status — plus what is already past its expected date.",
     highlights: [
-      "55 POs, 33 open, ₹3.1L active value",
+      "63 POs, 31 open, ₹3.1L active value",
       "Draft, submitted, approved and rejected flow",
       "Receipt progress bar on every order",
     ],
@@ -401,7 +404,7 @@ const stops: Stop[] = [
     description:
       "Internal requests raised against a work order or department, moving through sourcing — inquiry sent, quotes received, converted to a PO.",
     highlights: [
-      "39 requisitions, 32 already converted to orders",
+      "44 requisitions, 36 already ordered and closed",
       "Linked to the work order or sales order that needs the material",
       "Inquiry sent and quotes received tracked per line",
     ],
@@ -488,7 +491,7 @@ const stops: Stop[] = [
     description:
       "Everything you buy, make and sell, with stock split across stores and work-in-progress, low-stock thresholds, and the total value sitting on the shelf.",
     highlights: [
-      "175 items, 87 at or below threshold",
+      "247 items, 159 at or below threshold",
       "Stock shown per store, WIP kept separate",
       "Filter by nature: raw material, finished goods, imported",
     ],
@@ -505,7 +508,7 @@ const stops: Stop[] = [
     description:
       "A running ledger of stock in and out — goods receipts, opening stock, corrections and issues to production, each backfilled to the document that caused it.",
     highlights: [
-      "465 movements, filterable by reason and period",
+      "500 movements, filterable by reason and period",
       "Goods receipt, correction, issue to production, opening stock",
       "Each line traced to its PO, GRN or work order",
     ],
@@ -541,8 +544,8 @@ const stops: Stop[] = [
     description:
       "Materials and operations per product with revisions and approval state, costed per batch and checked against live stock so shortages show before release.",
     highlights: [
-      "86 BOMs, 83 approved and live",
-      "38 flagged with a stock shortage",
+      "133 BOMs, 131 approved and live",
+      "85 flagged with a stock shortage",
       "Revisions, operations and work centres per product",
     ],
     image: `${IMG}/bom.webp`,
@@ -558,7 +561,7 @@ const stops: Stop[] = [
     description:
       "Work orders nested under the finished good they build, each with quantity, due date, live progress and floor status — and a count of what is running late.",
     highlights: [
-      "336 work orders, 103 running late, 61 drafts to release",
+      "429 work orders, 123 running late, 61 drafts to release",
       "Sub-assemblies nested under their finished good",
       "Table or board view, whichever suits the shift",
     ],
@@ -575,7 +578,7 @@ const stops: Stop[] = [
     description:
       "Yield and rejection trends over 30 days, pass rate by inspection type and by QC gate, top defect codes and a supplier scorecard — with anything needing attention called out.",
     highlights: [
-      "88% first-pass yield, trend against the prior period",
+      "93% first-pass yield, up 13.3 points on the prior period",
       "Pass rate by inspection type and by QC gate",
       "Quarantined quantity and open NCRs",
     ],
@@ -592,7 +595,7 @@ const stops: Stop[] = [
     description:
       "Incoming, in-process and final inspections in a single worklist, each carrying its source document, lot, sample size and inspector, with assign and start in the row.",
     highlights: [
-      "139 inspections, sample size resolved from the template",
+      "291 inspections, sample size resolved from the template",
       "Pending, in progress, passed, failed and on hold",
       "Traced to the PO, GRN or work order behind it",
     ],
@@ -662,7 +665,7 @@ const stops: Stop[] = [
     description:
       "Balance sheet, P&L, trial balance, journal and fixed assets, built from the invoices, bills, payments and stock movements you already raise — with a running check that the books balance.",
     highlights: [
-      "Balance sheet, P&L, trial balance, journal and fixed assets",
+      "Balance sheet, P&L, trial balance, journal, banking and fixed assets",
       "A GST-aware chart of accounts, extendable with your own",
       "Figures masked in this tour — your books stay yours",
     ],
@@ -681,8 +684,8 @@ const stops: Stop[] = [
     description:
       "Every task with its lead, project, assignee, priority and deadline — and counts of what is open, overdue, due this week and owned by nobody.",
     highlights: [
-      "25 tasks, 19 active, 4 past their deadline",
-      "14 unassigned, surfaced rather than buried",
+      "32 tasks, 26 active, 6 past their deadline",
+      "20 unassigned, surfaced rather than buried",
       "Linked to the project or CRM lead that spawned them",
     ],
     image: `${IMG}/tasks.webp`,
