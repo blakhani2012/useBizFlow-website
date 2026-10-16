@@ -83,6 +83,29 @@ const modules = [
 ];
 
 // Facts a buyer can act on, not vanity numbers.
+const flow = [
+  {
+    title: "Lead to quote",
+    detail: "A lead becomes a quote. Accepting the quote marks the lead won.",
+  },
+  {
+    title: "Sales order",
+    detail: "The order is the hub. It shows the invoice, the delivery, and what is still open.",
+  },
+  {
+    title: "Make or buy",
+    detail: "A manufactured item raises a work order. A shortage raises a purchase.",
+  },
+  {
+    title: "Invoice",
+    detail: "Finalising the invoice takes the goods out of stock and posts the sale.",
+  },
+  {
+    title: "Books",
+    detail: "Payments, bills, and payroll post their own entries. Nobody types the journal.",
+  },
+];
+
 const facts = [
   "Seven modules, switch on only what you need",
   "Web, iOS and Android from one login",
@@ -270,6 +293,49 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* How it fits together — distilled from the Academy flows guide */}
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <AnimatedSection>
+            <div className="max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+                One record, handed from desk to desk
+              </h2>
+              <p className="mt-4 text-lg text-muted leading-relaxed">
+                Deetzo is not a set of separate apps that share a login. A quote
+                accepted in CRM becomes a sales order. That order raises the work
+                for the factory and the purchase desk. Each document keeps a link
+                to the one it came from.
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {flow.map((item, index) => (
+              <li key={item.title} className="rounded-2xl border border-slate-200 bg-surface p-5">
+                <div className="text-xs font-semibold text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <h3 className="mt-2 text-base font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm text-muted leading-relaxed">{item.detail}</p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-8">
+            <a
+              href="https://erp.deetzo.com/academy/flows.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
+            >
+              See how the modules connect
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </p>
         </div>
       </section>
 
