@@ -17,7 +17,7 @@ const sections = [
   {
     heading: "2. The service",
     body: [
-      "Deetzo is a modular business management platform — CRM, sales and invoicing, purchases, inventory, projects, tasks, and documents. Modules and features evolve over time; we may improve, add, or modify functionality without materially reducing what you have paid for.",
+      "Deetzo is a modular business management platform — CRM, sales and invoicing, purchases, inventory, production, books, projects, tasks, and documents. Modules and features evolve over time; we may improve, add, or modify functionality without materially reducing what you have paid for.",
     ],
   },
   {

@@ -1,15 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 import {
-  Users,
-  Package,
-  FileText,
-  ShoppingCart,
-  Factory,
-  ClipboardCheck,
-  Landmark,
   Bell,
   Shield,
   Zap,
@@ -24,60 +18,67 @@ import {
 
 const modules = [
   {
-    icon: Users,
-    title: "CRM & Lead Management",
+    id: "crm",
+    label: "CRM",
     description:
-      "Visual Kanban pipeline, lead scoring, automated workflows, email and WhatsApp, quotes.",
-    color: "from-blue-500 to-blue-600",
+      "Leads, quotes, and the next follow-up on one board. Email and WhatsApp stay on the lead.",
+    image: "/screenshots/capture-v3/crm-hero.webp",
+    alt: "Deetzo CRM dashboard with the pipeline and today's follow-ups",
     href: "/features#crm",
   },
   {
-    icon: Package,
-    title: "Inventory Management",
+    id: "inventory",
+    label: "Inventory",
     description:
-      "Product master with variants, live stock, barcode scanning, low-stock alerts, catalogs.",
-    color: "from-emerald-500 to-emerald-600",
+      "Product master, variants, and live stock. Scan to receive, pick, or count.",
+    image: "/screenshots/capture-v3/inventory.webp",
+    alt: "Deetzo inventory list",
     href: "/features#inventory",
   },
   {
-    icon: FileText,
-    title: "Sales & Invoicing",
+    id: "sales",
+    label: "Sales",
     description:
-      "GST-compliant tax invoices, proforma invoices, delivery challans, professional PDFs.",
-    color: "from-violet-500 to-violet-600",
+      "GST tax invoices, proformas, delivery challans, and e-way bills, as PDFs.",
+    image: "/screenshots/capture-v3/sales-invoices.webp",
+    alt: "Deetzo sales invoices",
     href: "/features#sales",
   },
   {
-    icon: ShoppingCart,
-    title: "Purchase Management",
+    id: "purchases",
+    label: "Purchases",
     description:
-      "Purchase orders with multi-level approval, goods receipt notes, supplier ledger, payments.",
-    color: "from-orange-500 to-orange-600",
+      "Requisitions, purchase orders, and goods receipt, with approval before the order goes out.",
+    image: "/screenshots/capture-v3/purchases.webp",
+    alt: "Deetzo purchase orders",
     href: "/features#purchases",
   },
   {
-    icon: Factory,
-    title: "Production Control & Quality",
+    id: "production",
+    label: "Production",
     description:
-      "Bill of materials, work orders, inspections, non-conformance, control points, lot traceability.",
-    color: "from-rose-500 to-rose-600",
+      "Bill of materials, work orders, inspections, and lot traceability through to dispatch.",
+    image: "/screenshots/capture-v3/work-orders.webp",
+    alt: "Deetzo work orders",
     href: "/features#manufacturing",
   },
   {
-    icon: ClipboardCheck,
-    title: "Task Management",
+    id: "books",
+    label: "Books",
     description:
-      "Full task lifecycle, team assignment, deadlines, attachments, and links to CRM activities.",
-    color: "from-cyan-500 to-cyan-600",
-    href: "/features#more",
+      "Balance sheet, profit and loss, and the journal, posted from the invoices you already raise.",
+    image: "/screenshots/capture-v3/books.webp",
+    alt: "Deetzo books and accounting",
+    href: "/features#books",
   },
   {
-    icon: Landmark,
-    title: "Books & Accounting",
+    id: "tasks",
+    label: "Tasks",
     description:
-      "Balance sheet, P&L, trial balance, journal and fixed assets, posted from the documents you already raise.",
-    color: "from-amber-500 to-amber-600",
-    href: "/features#books",
+      "Work assigned to a person, with a deadline, linked back to the lead or the order.",
+    image: "/screenshots/capture-v3/tasks.webp",
+    alt: "Deetzo task list",
+    href: "/features#more",
   },
 ];
 
@@ -90,7 +91,7 @@ const facts = [
 ];
 
 const highlights = [
-  "Role-based team permissions with 6 preset roles",
+  "Department presets, so each person sees only their work",
   "Workflow automation engine with custom rules",
   "Real-time push & email notifications",
   "Professional PDF & DOCX document generation",
@@ -131,6 +132,9 @@ const testimonials = [
 ];
 
 export default function Home() {
+  const [activeId, setActiveId] = useState(modules[0].id);
+  const active = modules.find((mod) => mod.id === activeId) ?? modules[0];
+
   return (
     <>
       {/* Hero */}
@@ -141,8 +145,8 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8 lg:py-32">
-          <div className="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-center">
-            <AnimatedSection>
+          <div className="grid min-w-0 lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-center">
+            <AnimatedSection className="min-w-0">
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-6">
                 <Zap className="h-4 w-4" />
                 All-in-one business platform
@@ -187,42 +191,69 @@ export default function Home() {
               </div>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.1}>
-              <Link href="/demo#crm" className="relative block group">
-                <div className="rounded-2xl bg-white shadow-2xl shadow-slate-300/40 border border-slate-200/70 overflow-hidden">
-                  <div className="bg-slate-100 px-4 py-2.5 flex items-center gap-3 border-b border-slate-200/60">
-                    <div className="flex gap-1.5">
-                      <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                      <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                      <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
-                    </div>
-                    <div className="flex-1 flex justify-center">
-                      <div className="bg-white rounded-full px-4 py-0.5 text-[11px] text-muted border border-slate-200">
-                        erp.deetzo.com/#/crm
-                      </div>
-                    </div>
-                  </div>
-                  <div className="relative bg-slate-50">
-                    <img
-                      src="/screenshots/capture-v3/crm-hero.webp"
-                      alt="Deetzo CRM dashboard: 41 leads, ₹32.5L pipeline, today's follow-ups and this week's pipeline snapshot"
-                      width={1797}
-                      height={874}
-                      className="w-full h-auto block"
-                      fetchPriority="high"
-                    />
-                    <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-colors flex items-center justify-center">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary shadow-xl opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all">
-                        <PlayCircle className="h-5 w-5" />
-                        Open this screen in the tour
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-3 text-center text-xs text-muted">
-                  The CRM dashboard, captured from the live product. 34 more screens in the tour.
+            <AnimatedSection delay={0.1} className="min-w-0">
+              <div
+                className="mb-3 flex gap-2 overflow-x-auto pb-1"
+                role="tablist"
+                aria-label="Deetzo modules"
+                onKeyDown={(event) => {
+                  const current = modules.findIndex((mod) => mod.id === active.id);
+                  const next =
+                    event.key === "ArrowRight"
+                      ? modules[(current + 1) % modules.length]
+                      : event.key === "ArrowLeft"
+                        ? modules[(current - 1 + modules.length) % modules.length]
+                        : null;
+                  if (!next) return;
+                  event.preventDefault();
+                  setActiveId(next.id);
+                  requestAnimationFrame(() =>
+                    document.getElementById(`module-tab-${next.id}`)?.focus()
+                  );
+                }}
+              >
+                {modules.map((mod) => {
+                  const selected = mod.id === active.id;
+                  return (
+                    <button
+                      key={mod.id}
+                      id={`module-tab-${mod.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-controls="module-panel"
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => setActiveId(mod.id)}
+                      className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                        selected
+                          ? "bg-primary text-white"
+                          : "bg-white text-muted ring-1 ring-slate-200 hover:text-foreground"
+                      }`}
+                    >
+                      {mod.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div id="module-panel" role="tabpanel" aria-labelledby={`module-tab-${active.id}`}>
+                <Link href={active.href} className="block max-w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/70">
+                  <img
+                    key={active.id}
+                    src={active.image}
+                    alt={active.alt}
+                    width={1797}
+                    height={874}
+                    className="block h-auto w-full"
+                    fetchPriority="high"
+                  />
+                </Link>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {active.description}{" "}
+                  <Link href={active.href} className="font-medium text-primary hover:text-primary-dark">
+                    See {active.label}
+                  </Link>
                 </p>
-              </Link>
+              </div>
             </AnimatedSection>
           </div>
         </div>
@@ -239,49 +270,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* Modules */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-                Everything you need to run your business
-              </h2>
-              <p className="mt-4 text-lg text-muted">
-                Seven modules, one platform. No more juggling between tools.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {modules.map((mod, i) => (
-              <AnimatedSection key={mod.title} delay={i * 0.04} className="h-full">
-                <Link
-                  href={mod.href}
-                  className="group flex h-full flex-col bg-white rounded-2xl border border-slate-200 p-6 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
-                >
-                  <div
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${mod.color} mb-4`}
-                  >
-                    <mod.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    {mod.title}
-                  </h3>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {mod.description}
-                  </p>
-                  <span className="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    See features
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              </AnimatedSection>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -369,7 +357,7 @@ export default function Home() {
               Ready to streamline your business?
             </h2>
             <p className="mt-4 text-lg text-violet-100 max-w-2xl mx-auto">
-              Run CRM, sales, purchases, inventory and production in one place.
+              Run CRM, sales, purchases, inventory, production and books in one place.
               Book a free demo and we&apos;ll tailor it to the modules you need.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">

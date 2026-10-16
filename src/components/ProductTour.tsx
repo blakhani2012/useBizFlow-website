@@ -751,6 +751,12 @@ const stops: Stop[] = [
 export default function ProductTour() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPlaying(false);
+    }
+  }, []);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const goTo = useCallback((i: number, manual = true) => {
@@ -764,7 +770,7 @@ export default function ProductTour() {
     const syncFromHash = () => {
       const id = window.location.hash.replace("#", "");
       const i = id ? stops.findIndex((s) => s.id === id) : -1;
-      if (i > 0) goTo(i);
+      if (i >= 0) goTo(i);
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL on mount
     syncFromHash();
@@ -955,7 +961,7 @@ export default function ProductTour() {
               >
                 {h.pulse !== false && (
                   <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 animate-ping" />
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 animate-ping motion-reduce:animate-none" />
                     <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-primary ring-2 ring-white" />
                   </span>
                 )}

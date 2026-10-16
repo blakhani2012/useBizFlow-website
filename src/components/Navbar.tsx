@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const navigation = [
@@ -14,6 +15,7 @@ const navigation = [
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/60">
@@ -29,19 +31,25 @@ export default function Navbar() {
             />
           </Link>
 
-          <div className="hidden md:flex md:gap-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium text-muted hover:text-foreground transition-colors"
-              >
-                {item.name}
-              </Link>
-            ))}
+          <div className="hidden lg:flex lg:gap-x-8">
+            {navigation.map((item) => {
+              const current = pathname === item.href;
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`text-sm font-medium transition-colors ${
+                    current ? "text-foreground" : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
 
-          <div className="hidden md:flex md:items-center md:gap-x-4">
+          <div className="hidden lg:flex lg:items-center lg:gap-x-4">
             <a
               href="https://erp.deetzo.com"
               className="text-sm font-medium text-muted hover:text-foreground transition-colors"
@@ -58,7 +66,9 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="md:hidden -m-2 p-2 text-muted"
+            className="lg:hidden -m-2 p-2 text-muted"
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -66,18 +76,32 @@ export default function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden pb-4">
+          <div className="lg:hidden pb-4">
             <div className="flex flex-col gap-2 pt-2">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="block px-3 py-2 text-base font-medium text-muted hover:text-foreground hover:bg-surface rounded-lg transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {navigation.map((item) => {
+                const current = pathname === item.href;
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    aria-current={current ? "page" : undefined}
+                    className={`block px-3 py-2 text-base font-medium rounded-lg transition-colors ${
+                      current
+                        ? "text-foreground bg-surface"
+                        : "text-muted hover:text-foreground hover:bg-surface"
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
+              <a
+                href="https://erp.deetzo.com"
+                className="block px-3 py-2 text-base font-medium text-muted hover:text-foreground hover:bg-surface rounded-lg transition-colors"
+              >
+                Sign In
+              </a>
               <Link
                 href="/contact?interest=Product Demo"
                 className="mt-2 block rounded-full bg-primary px-5 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors"

@@ -17,7 +17,7 @@ const sections = [
   {
     heading: "What we collect",
     body: [
-      "Demo and contact requests: when you submit our contact form we collect the details you provide — your name, work email, company name, phone number, the modules you're interested in, and your message.",
+      "Demo and contact requests: when you submit our contact form we collect the details you provide — your name, work email, company name, phone number, what you are interested in, and your message. The enquiry is saved as a lead in our Deetzo account so we can reply, and a copy is emailed to support@deetzo.com.",
       "Technical data: like most websites, our hosting provider records basic server logs (IP address, browser type, pages requested) for security and performance. We do not run advertising trackers on this site.",
       "Cookies: the website uses only essential cookies needed for it to function. We do not use third-party advertising or cross-site tracking cookies.",
     ],
@@ -33,7 +33,7 @@ const sections = [
   {
     heading: "Who we share it with",
     body: [
-      "Service providers that help us run the website and respond to you — such as our hosting provider (Google Firebase Hosting) and email services. They process data on our instructions only.",
+      "Service providers that help us run the website and deliver your enquiry — our hosting provider (Google Firebase Hosting) and the email service that sends the copy to our inbox. They process data on our instructions only.",
       "Authorities, if required by applicable law.",
     ],
   },
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
       <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Privacy Policy</h1>
-          <p className="mt-3 text-muted">Last updated: 12 June 2026</p>
+          <p className="mt-3 text-muted">Last updated: 17 October 2026</p>
         </div>
       </section>
       <section className="bg-white py-12 sm:py-16">

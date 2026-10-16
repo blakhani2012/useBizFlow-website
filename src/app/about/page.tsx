@@ -109,8 +109,8 @@ export default function AboutPage() {
                 </p>
                 <p>
                   So we built Deetzo — an all-in-one platform that brings CRM,
-                  inventory, sales, purchases, manufacturing, and task management
-                  together in one beautiful, affordable package.
+                  inventory, sales, purchases, production, books, and task management
+                  together in one place.
                 </p>
                 <p>
                   Today, Deetzo is a multi-tenant SaaS platform serving businesses

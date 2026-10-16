@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DirectContact } from "@/components/SiteContact";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,10 +22,16 @@ const bricolage = Bricolage_Grotesque({
   axes: ["opsz"],
 });
 
+const description =
+  "CRM, inventory, sales, purchases, production, books and tasks in one platform. Built for growing businesses in India.";
+
 export const metadata: Metadata = {
-  title: "Deetzo — All-in-One Business Management Platform",
-  description:
-    "CRM, Inventory, Sales, Purchases, Production Control & Quality, and more — all in one powerful platform. Built for growing businesses in India and beyond.",
+  metadataBase: new URL("https://deetzo.com"),
+  title: {
+    default: "Deetzo — All-in-One Business Management Platform",
+    template: "%s",
+  },
+  description,
   keywords: [
     "ERP",
     "CRM",
@@ -35,6 +42,23 @@ export const metadata: Metadata = {
     "SaaS",
     "India",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Deetzo",
+    images: [
+      {
+        url: "/screenshots/capture-v3/crm-hero.webp",
+        width: 1797,
+        height: 874,
+        alt: "Deetzo CRM dashboard with the pipeline and today's follow-ups",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/screenshots/capture-v3/crm-hero.webp"],
+  },
 };
 
 export default function RootLayout({
@@ -51,6 +75,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1 pt-16">{children}</main>
         <Footer />
+        <DirectContact />
       </body>
     </html>
   );

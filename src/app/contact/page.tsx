@@ -1,9 +1,12 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import AnimatedSection from "@/components/AnimatedSection";
+import { GOOGLE_ADS_LEAD_URL, googleAdsLeadBody } from "@/lib/google-ads-lead";
+import { SocialLinks } from "@/components/SiteContact";
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/social";
 import {
   Mail,
   Phone,
@@ -19,6 +22,15 @@ import {
 // Enter support@deetzo.com to receive form submissions via email
 const WEB3FORMS_ACCESS_KEY = "8fdca415-6ab8-4528-ad3d-43e89c8c7644";
 
+const fieldClass =
+  "w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors";
+
+function interestFromQuery(value: string | null) {
+  if (!value) return "";
+  if (value === "Support") return "Technical Support";
+  return value;
+}
+
 function ContactPageInner() {
   // Prefill from links like /contact?interest=Custom Pricing&modules=CRM,...
   // (set by the pricing page module picker and demo CTAs)
@@ -26,6 +38,7 @@ function ContactPageInner() {
   const modulesParam = searchParams.get("modules");
 
   const [submitted, setSubmitted] = useState(false);
+  const [inAccount, setInAccount] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [interest, setInterest] = useState(searchParams.get("interest") ?? "");
@@ -35,25 +48,70 @@ function ContactPageInner() {
       : ""
   );
 
+  useEffect(() => {
+    const nextInterest = interestFromQuery(searchParams.get("interest"));
+    if (nextInterest) setInterest(nextInterest);
+    const modules = searchParams.get("modules");
+    if (modules) {
+      setMessage(
+        `Hi, I'd like a demo of Deetzo. We're interested in these modules: ${modules}.`
+      );
+    }
+  }, [searchParams]);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
 
-    const formData = new FormData(e.currentTarget);
-    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-    formData.append("subject", "New Inquiry from Deetzo Website");
-    formData.append("from_name", "Deetzo Website");
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    if (String(formData.get("botcheck") || "").trim()) {
+      setSubmitted(true);
+      setLoading(false);
+      return;
+    }
+
+    const lead = fetch(GOOGLE_ADS_LEAD_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(
+        googleAdsLeadBody({
+          firstName: String(formData.get("first_name") || ""),
+          lastName: String(formData.get("last_name") || ""),
+          email: String(formData.get("email") || ""),
+          phone: String(formData.get("phone") || ""),
+          company: String(formData.get("company") || ""),
+          interest: String(formData.get("interest") || ""),
+          message: String(formData.get("message") || ""),
+        }),
+      ),
+    })
+      .then((response) => response.ok)
+      .catch(() => false);
+
+    const emailData = new FormData(form);
+    emailData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    emailData.append("subject", "New Inquiry from Deetzo Website");
+    emailData.append("from_name", "Deetzo Website");
+    const email = fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: emailData,
+    })
+      .then(async (response) => {
+        const result = (await response.json().catch(() => ({}))) as {
+          success?: boolean;
+        };
+        return result.success === true;
+      })
+      .catch(() => false);
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-
-      const result = await response.json();
-
-      if (result.success) {
+      const [inCrm, mailed] = await Promise.all([lead, email]);
+      if (inCrm) {
+        setInAccount(true);
+        setSubmitted(true);
+      } else if (mailed) {
         setSubmitted(true);
       } else {
         setError("Something went wrong. Please try again or email us directly.");
@@ -77,7 +135,7 @@ function ContactPageInner() {
               </h1>
               <p className="mt-5 text-lg text-muted">
                 Have questions? Want a demo? We&apos;d love to hear from you.
-                Our team typically responds within 24 hours.
+                Our team typically responds within one business day.
               </p>
             </div>
           </AnimatedSection>
@@ -108,9 +166,12 @@ function ContactPageInner() {
                       <div className="text-sm font-semibold text-foreground">
                         Email
                       </div>
-                      <div className="text-sm text-muted">
+                      <a
+                        href="mailto:support@deetzo.com"
+                        className="text-sm text-muted hover:text-primary"
+                      >
                         support@deetzo.com
-                      </div>
+                      </a>
                     </div>
                   </div>
 
@@ -122,9 +183,28 @@ function ContactPageInner() {
                       <div className="text-sm font-semibold text-foreground">
                         Phone
                       </div>
-                      <div className="text-sm text-muted">
-                        +91 98765 43210
+                      <a href={PHONE_TEL} className="text-sm text-muted hover:text-primary">
+                        {PHONE_DISPLAY}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="h-10 w-10 rounded-lg bg-[#25D366]/10 flex items-center justify-center shrink-0">
+                      <MessageSquare className="h-5 w-5 text-[#128C7E]" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-foreground">
+                        WhatsApp
                       </div>
+                      <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-muted hover:text-primary"
+                      >
+                        Message us on WhatsApp
+                      </a>
                     </div>
                   </div>
 
@@ -159,24 +239,35 @@ function ContactPageInner() {
                   </div>
                 </div>
 
+                <div className="mt-8">
+                  <div className="text-sm font-semibold text-foreground mb-3">Follow Deetzo</div>
+                  <SocialLinks />
+                </div>
+
                 {/* Quick options */}
                 <div className="mt-10 p-5 bg-surface rounded-xl border border-slate-100">
                   <h3 className="text-sm font-semibold text-foreground mb-3">
                     Quick options
                   </h3>
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm text-muted">
-                      <MessageSquare className="h-4 w-4 text-primary" />
-                      Book a 30-min product demo
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-muted">
-                      <MessageSquare className="h-4 w-4 text-primary" />
-                      Get a custom pricing quote
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-muted">
-                      <MessageSquare className="h-4 w-4 text-primary" />
-                      Talk to our implementation team
-                    </div>
+                    {[
+                      ["Product Demo", "Book a 30-min product demo"],
+                      ["Custom Pricing", "Get a custom pricing quote"],
+                      ["Implementation", "Talk to our implementation team"],
+                    ].map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => {
+                          setInterest(value);
+                          document.getElementById("interest")?.focus();
+                        }}
+                        className="flex w-full items-center gap-2 text-left text-sm text-muted hover:text-primary"
+                      >
+                        <MessageSquare className="h-4 w-4 text-primary" />
+                        {label}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </AnimatedSection>
@@ -195,111 +286,127 @@ function ContactPageInner() {
                         Thank you for reaching out!
                       </h3>
                       <p className="text-muted">
-                        We&apos;ve received your message and will get back to you within
-                        24 hours. Check your email for a confirmation.
+                        {inAccount
+                          ? "Your enquiry is in the Deetzo account. We will reply within one business day."
+                          : "We received your message by email. We will reply within one business day."}
                       </p>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    <form id="enquiry-form" onSubmit={handleSubmit} className="space-y-6">
                       {/* Honeypot for spam prevention */}
                       <input type="checkbox" name="botcheck" className="hidden" />
 
                       <div className="grid sm:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-sm font-medium text-foreground mb-1.5">
+                          <label htmlFor="first_name" className="block text-sm font-medium text-foreground mb-1.5">
                             First Name *
                           </label>
                           <input
+                            id="first_name"
                             type="text"
                             name="first_name"
                             required
-                            className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
+                            autoComplete="given-name"
+                            className={fieldClass}
                             placeholder="Priya"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-foreground mb-1.5">
+                          <label htmlFor="last_name" className="block text-sm font-medium text-foreground mb-1.5">
                             Last Name *
                           </label>
                           <input
+                            id="last_name"
                             type="text"
                             name="last_name"
                             required
-                            className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
+                            autoComplete="family-name"
+                            className={fieldClass}
                             placeholder="Mehta"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-1.5">
+                        <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
                           Work Email *
                         </label>
                         <input
+                          id="email"
                           type="email"
                           name="email"
                           required
-                          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
+                          autoComplete="email"
+                          className={fieldClass}
                           placeholder="priya@yourcompany.in"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-1.5">
+                        <label htmlFor="company" className="block text-sm font-medium text-foreground mb-1.5">
                           Company Name
                         </label>
                         <input
+                          id="company"
                           type="text"
                           name="company"
-                          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
+                          autoComplete="organization"
+                          className={fieldClass}
                           placeholder="Your company name"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-1.5">
-                          Phone Number
+                        <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-1.5">
+                          Phone number *
                         </label>
                         <input
+                          id="phone"
                           type="tel"
                           name="phone"
-                          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
-                          placeholder="+91 98765 43210"
+                          required
+                          autoComplete="tel"
+                          inputMode="tel"
+                          className={fieldClass}
+                          placeholder="10-digit mobile number"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-1.5">
+                        <label htmlFor="interest" className="block text-sm font-medium text-foreground mb-1.5">
                           What are you interested in? *
                         </label>
                         <select
+                          id="interest"
                           name="interest"
                           required
                           value={interest}
                           onChange={(e) => setInterest(e.target.value)}
-                          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
+                          className={fieldClass}
                         >
                           <option value="">Select an option</option>
                           <option value="Product Demo">Product Demo</option>
                           <option value="Free Trial">Free Trial</option>
                           <option value="Custom Pricing">Custom Pricing</option>
                           <option value="Technical Support">Technical Support</option>
+                          <option value="Implementation">Implementation</option>
                           <option value="Partnership">Partnership</option>
                           <option value="Other">Other</option>
                         </select>
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-1.5">
+                        <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1.5">
                           Message *
                         </label>
                         <textarea
+                          id="message"
                           name="message"
                           required
                           rows={4}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
-                          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-none"
+                          className={`${fieldClass} resize-none`}
                           placeholder="Tell us about your business and what you're looking for..."
                         />
                       </div>

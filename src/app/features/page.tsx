@@ -160,7 +160,7 @@ const featureSections = [
       { icon: ClipboardCheck, title: "Task Management", desc: "Assignment, deadlines, attachments and links to CRM activities." },
       { icon: FolderOpen, title: "Document Management", desc: "Folders, upload, search and multi-format support." },
       { icon: Bell, title: "Smart Notifications", desc: "11 notification types with per-channel control for push and email." },
-      { icon: UserCog, title: "Team & Permissions", desc: "6 preset roles with module-level permissions and invite onboarding." },
+      { icon: UserCog, title: "Team & Permissions", desc: "Department presets with module-level permissions and invite onboarding." },
     ],
   },
 ];

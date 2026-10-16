@@ -38,6 +38,11 @@ html {
   scroll-behavior: smooth;
 }
 
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 /* Headings use the display face; body and UI stay on Geist. */
 h1,
 h2,

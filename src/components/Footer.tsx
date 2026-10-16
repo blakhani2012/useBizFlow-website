@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SocialLinks } from "@/components/SiteContact";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/social";
 
 const footerLinks = {
   Product: [
@@ -19,7 +21,7 @@ const footerLinks = {
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
     { name: "Book a Free Demo", href: "/contact?interest=Product Demo" },
-    { name: "Help & Support", href: "/contact?interest=Support" },
+    { name: "Help & Support", href: "/contact?interest=Technical Support" },
     { name: "Sign In", href: "https://erp.deetzo.com" },
   ],
   Legal: [
@@ -51,7 +53,16 @@ export default function Footer() {
             >
               support@deetzo.com
             </a>
-            <p className="mt-1 text-sm text-slate-500">
+            <a
+              href={PHONE_TEL}
+              className="mt-1 block text-sm text-slate-400 hover:text-white transition-colors"
+            >
+              {PHONE_DISPLAY}
+            </a>
+            <div className="mt-4">
+              <SocialLinks tone="dark" />
+            </div>
+            <p className="mt-3 text-sm text-slate-500">
               Finscape Innovation · Ahmedabad, Gujarat
             </p>
           </div>
@@ -75,7 +86,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-12 pt-8 pb-20 border-t border-slate-800 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:pb-4 md:pr-64">
           <p className="text-sm text-slate-500">
             &copy; {new Date().getFullYear()} Deetzo by Finscape Innovation. All rights reserved.
           </p>
