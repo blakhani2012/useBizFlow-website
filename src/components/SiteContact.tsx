@@ -1,5 +1,4 @@
-import { Phone } from "lucide-react";
-import { PHONE_DISPLAY, PHONE_TEL, socialLinks, WHATSAPP_URL } from "@/lib/social";
+import { socialLinks, WHATSAPP_URL } from "@/lib/social";
 
 function BrandIcon({ name }: { name: "LinkedIn" | "X" | "Instagram" | "WhatsApp" }) {
   const common = {
@@ -60,27 +59,16 @@ export function SocialLinks({ tone = "light" }: { tone?: "light" | "dark" }) {
   );
 }
 
-/** Call and WhatsApp, fixed on every page. */
+/** WhatsApp, fixed on every page. */
 export function DirectContact() {
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
-      <a
-        href={PHONE_TEL}
-        aria-label={`Call ${PHONE_DISPLAY}`}
-        className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors"
-      >
-        <Phone className="h-4 w-4" />
-        <span className="hidden sm:inline">Call</span>
-      </a>
-      <a
-        href={WHATSAPP_URL}
-        aria-label="WhatsApp Deetzo"
-        {...external}
-        className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 hover:bg-[#1ebe5d] transition-colors"
-      >
-        <BrandIcon name="WhatsApp" />
-        <span className="hidden sm:inline">WhatsApp</span>
-      </a>
-    </div>
+    <a
+      href={WHATSAPP_URL}
+      aria-label="WhatsApp Deetzo"
+      {...external}
+      className="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm hover:bg-[#1ebe5d] transition-colors"
+    >
+      <BrandIcon name="WhatsApp" />
+    </a>
   );
 }

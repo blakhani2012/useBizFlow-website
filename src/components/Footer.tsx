@@ -86,7 +86,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-8 pb-20 border-t border-slate-200 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:pb-4 md:pr-64">
+        <div className="mt-12 pt-8 pb-16 border-t border-slate-200 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:pb-4 md:pr-16">
           <p className="text-sm text-muted">
             &copy; {new Date().getFullYear()} Deetzo by Finscape Innovation. All rights reserved.
           </p>
