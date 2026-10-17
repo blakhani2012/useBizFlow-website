@@ -66,7 +66,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Privacy Policy</h1>
           <p className="mt-3 text-muted">Last updated: 17 October 2026</p>

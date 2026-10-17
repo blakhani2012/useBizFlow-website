@@ -169,7 +169,7 @@ export default function FeaturesPage() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-14 sm:py-16">
+      <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -217,14 +217,7 @@ export default function FeaturesPage() {
                 }`}
               >
                 <AnimatedSection className={flip ? "lg:order-2" : ""}>
-                  <div className="rounded-2xl overflow-hidden shadow-xl shadow-slate-300/40 border border-slate-200/80 bg-white">
-                    <div className="bg-slate-100 px-4 py-2 flex items-center gap-2 border-b border-slate-200/60">
-                      <div className="flex gap-1.5">
-                        <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                        <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                        <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
-                      </div>
-                    </div>
+                  <div className="rounded-xl overflow-hidden border border-slate-200 bg-white">
                     <img
                       src={section.screenshot}
                       alt={section.screenshotAlt}
@@ -284,15 +277,15 @@ export default function FeaturesPage() {
       })}
 
       {/* CTA */}
-      <section className="bg-slate-900 py-16">
+      <section className="border-t border-slate-200 bg-white py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
               <div className="max-w-xl">
-                <h2 className="text-3xl font-bold text-white">
+                <h2 className="text-3xl font-bold text-foreground">
                   See it on your own workflows
                 </h2>
-                <p className="mt-3 text-slate-400">
+                <p className="mt-3 text-muted">
                   A free 30-minute demo on your use cases, then a quote for exactly
                   the modules you need.
                 </p>
@@ -300,13 +293,13 @@ export default function FeaturesPage() {
               <div className="flex flex-col sm:flex-row gap-4 shrink-0">
                 <Link
                   href="/contact?interest=Product Demo"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
                 >
                   Book a Free Demo <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-600 px-8 py-3.5 text-base font-semibold text-white hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 px-8 py-3.5 text-base font-semibold text-foreground hover:bg-surface transition-colors"
                 >
                   How pricing works
                 </Link>

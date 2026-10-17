@@ -52,9 +52,14 @@ function ContactPageInner() {
     const nextInterest = interestFromQuery(searchParams.get("interest"));
     if (nextInterest) setInterest(nextInterest);
     const modules = searchParams.get("modules");
+    const industry = searchParams.get("industry");
     if (modules) {
       setMessage(
         `Hi, I'd like a demo of Deetzo. We're interested in these modules: ${modules}.`
+      );
+    } else if (industry) {
+      setMessage(
+        `Hi, we are a ${industry.toLowerCase()} business. I'd like to talk about customizing Deetzo, and any integrations we need.`
       );
     }
   }, [searchParams]);
@@ -126,7 +131,7 @@ function ContactPageInner() {
   return (
     <>
       {/* Header */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-14 sm:py-16">
+      <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -420,7 +425,7 @@ function ContactPageInner() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {loading ? (
                           <>

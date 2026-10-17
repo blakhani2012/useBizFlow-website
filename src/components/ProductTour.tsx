@@ -889,7 +889,7 @@ export default function ProductTour() {
               type="button"
               onClick={() => goTo(index + 1)}
               aria-label="Next screen"
-              className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-colors"
+              className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary-dark transition-colors"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

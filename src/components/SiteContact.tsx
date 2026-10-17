@@ -67,7 +67,7 @@ export function DirectContact() {
       <a
         href={PHONE_TEL}
         aria-label={`Call ${PHONE_DISPLAY}`}
-        className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-lg shadow-primary/30 hover:bg-primary-dark transition-colors"
+        className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors"
       >
         <Phone className="h-4 w-4" />
         <span className="hidden sm:inline">Call</span>

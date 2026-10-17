@@ -32,50 +32,50 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300">
+    <footer className="bg-white text-muted border-t border-slate-200">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2">
             <img
-              src="/logo-dark.png"
+              src="/logo-light.png"
               alt="Deetzo"
               width={499}
               height={180}
               className="h-8 w-auto mb-4"
             />
-            <p className="text-sm text-slate-400 max-w-xs">
+            <p className="text-sm text-muted max-w-xs">
               The all-in-one business management platform for growing companies
               in India. CRM, inventory, sales, purchases, production, books and tasks.
             </p>
             <a
               href="mailto:support@deetzo.com"
-              className="mt-3 inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm text-foreground hover:text-primary transition-colors"
             >
               support@deetzo.com
             </a>
             <a
               href={PHONE_TEL}
-              className="mt-1 block text-sm text-slate-400 hover:text-white transition-colors"
+              className="mt-1 block text-sm text-foreground hover:text-primary transition-colors"
             >
               {PHONE_DISPLAY}
             </a>
             <div className="mt-4">
-              <SocialLinks tone="dark" />
+              <SocialLinks />
             </div>
-            <p className="mt-3 text-sm text-slate-500">
+            <p className="mt-3 text-sm text-muted">
               Finscape Innovation · Ahmedabad, Gujarat
             </p>
           </div>
 
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="text-sm font-semibold text-white mb-3">{category}</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-3">{category}</h3>
               <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-400 hover:text-white transition-colors"
+                      className="text-sm text-muted hover:text-foreground transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -86,11 +86,11 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-8 pb-20 border-t border-slate-800 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:pb-4 md:pr-64">
-          <p className="text-sm text-slate-500">
+        <div className="mt-12 pt-8 pb-20 border-t border-slate-200 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:pb-4 md:pr-64">
+          <p className="text-sm text-muted">
             &copy; {new Date().getFullYear()} Deetzo by Finscape Innovation. All rights reserved.
           </p>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted">
             Mon – Sat, 10:00 AM – 7:00 PM IST
           </p>
         </div>

@@ -14,7 +14,7 @@ export default function DemoPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-violet-50 py-12 sm:py-14">
+      <section className="relative overflow-hidden bg-white py-12 sm:py-14">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -45,7 +45,7 @@ export default function DemoPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-primary-dark py-16">
+      <section className="bg-primary py-16">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl font-bold text-white">

@@ -18,7 +18,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/60">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200">
       <nav className="mx-auto max-w-7xl px-6 lg:px-8" aria-label="Global">
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center">
@@ -58,7 +58,7 @@ export default function Navbar() {
             </a>
             <Link
               href="/contact?interest=Product Demo"
-              className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors"
+              className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-dark transition-colors"
             >
               Book a Demo
             </Link>

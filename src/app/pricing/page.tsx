@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     q: "What decides my price?",
-    a: "Two things: which modules you switch on, and how many team members will use Deetzo. That's it — no per-feature surprises, no hidden fees.",
+    a: "Two things for the product: which modules you switch on, and how many people will use Deetzo. Customization for your industry, and any integration we build, are scoped and quoted separately.",
   },
   {
     q: "Is the demo really free? Is there any commitment?",
@@ -124,8 +124,8 @@ const faqs = [
     a: "Yes, annual plans come at a discount over monthly billing. We'll include both options in your quote so you can compare.",
   },
   {
-    q: "What about enterprise or custom requirements?",
-    a: "For larger teams we offer custom onboarding, data migration assistance, dedicated support, and tailored agreements. Mention it when you book your demo and we'll bring the right people to the call.",
+    q: "Do you customize for an industry, or connect other systems?",
+    a: "Yes. We set Deetzo up for manufacturing, trading, or services, and we implement an integration when your process needs another system. Tell us on the demo and it goes into the quote, along with onboarding and data migration if you need them.",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function PricingPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-violet-50 py-14 sm:py-16">
+      <section className="relative overflow-hidden bg-white py-14 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
@@ -186,7 +186,7 @@ export default function PricingPage() {
             {steps.map((step, i) => (
               <AnimatedSection key={step.title} delay={i * 0.04} className="h-full">
                 <div className="relative bg-white rounded-2xl border border-slate-200 p-8 h-full hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
-                  <div className="absolute -top-4 left-8 h-8 w-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-primary/30">
+                  <div className="absolute -top-4 left-8 h-8 w-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shadow-sm">
                     {i + 1}
                   </div>
                   <step.icon className="h-8 w-8 text-primary mb-4 mt-2" />
@@ -261,16 +261,16 @@ export default function PricingPage() {
 
           {/* Sticky-feeling summary bar */}
           <AnimatedSection delay={0.15}>
-            <div className="mt-10 rounded-2xl bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+            <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="text-center sm:text-left">
-                <div className="text-white font-semibold text-lg">
+                <div className="text-foreground font-semibold text-lg">
                   {selected.length === 0
                     ? "Not sure yet? No problem."
                     : `${selected.length} module${
                         selected.length > 1 ? "s" : ""
                       } selected`}
                 </div>
-                <p className="text-slate-400 text-sm mt-1">
+                <p className="text-muted text-sm mt-1">
                   {selected.length === 0
                     ? "Book a demo and we'll help you figure out the right mix."
                     : "We'll tailor your demo and quote to these modules."}
@@ -278,7 +278,7 @@ export default function PricingPage() {
               </div>
               <Link
                 href={demoHref}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-all"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
               >
                 Book a Free Demo
                 <ArrowRight className="h-4 w-4" />
@@ -356,7 +356,7 @@ export default function PricingPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-primary-dark py-16">
+      <section className="bg-primary py-16">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl font-bold text-white">

@@ -6,7 +6,6 @@ import AnimatedSection from "@/components/AnimatedSection";
 import {
   Bell,
   Shield,
-  Zap,
   Globe,
   Smartphone,
   ScanBarcode,
@@ -106,6 +105,24 @@ const flow = [
   },
 ];
 
+const industries = [
+  {
+    name: "Manufacturing",
+    detail:
+      "Work orders, inspections, and traceability follow your shop floor. We set the stages, the quality gates, and how a shortage becomes a purchase.",
+  },
+  {
+    name: "Trading",
+    detail:
+      "Purchases, stock, GST invoices, and e-way bills follow how you buy and sell. We match approvals and the document set to your desk.",
+  },
+  {
+    name: "Services",
+    detail:
+      "Leads, quotes, tasks, and books follow how you sell and deliver. We set the pipeline, and what a won quote becomes.",
+  },
+];
+
 const facts = [
   "Seven modules, switch on only what you need",
   "Web, iOS and Android from one login",
@@ -161,25 +178,13 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-violet-50">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primary/5 animate-float" />
-          <div className="absolute top-60 -left-20 h-60 w-60 rounded-full bg-accent/5 animate-float-delayed" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8 lg:py-32">
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid min-w-0 lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-center">
             <AnimatedSection className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-6">
-                <Zap className="h-4 w-4" />
-                All-in-one business platform
-              </div>
+              <p className="text-sm font-semibold text-primary mb-4">All-in-one business platform</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-[1.05]">
-                Run your entire
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  {" "}business{" "}
-                </span>
-                from one place
+                Run your entire business from one place
               </h1>
               <p className="mt-6 text-lg text-muted max-w-xl leading-relaxed">
                 CRM, inventory, sales, purchases, production control, books and
@@ -189,7 +194,7 @@ export default function Home() {
               <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
                 <Link
                   href="/contact?interest=Product Demo"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark transition-all hover:shadow-xl hover:shadow-primary/30"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
                 >
                   Book a Free Demo
                   <ArrowRight className="h-4 w-4" />
@@ -259,7 +264,7 @@ export default function Home() {
                 })}
               </div>
               <div id="module-panel" role="tabpanel" aria-labelledby={`module-tab-${active.id}`}>
-                <Link href={active.href} className="block max-w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/70">
+                <Link href={active.href} className="block max-w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
                   <img
                     key={active.id}
                     src={active.image}
@@ -283,7 +288,7 @@ export default function Home() {
       </section>
 
       {/* Facts strip */}
-      <section className="bg-white border-y border-slate-100">
+      <section className="bg-surface border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8">
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3">
             {facts.map((fact) => (
@@ -339,26 +344,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Highlights */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 py-20 sm:py-28">
+      <section className="border-t border-slate-200 bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <AnimatedSection>
+            <div className="max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+                Customized for your industry
+              </h2>
+              <p className="mt-4 text-lg text-muted leading-relaxed">
+                The platform is the same. The setup is not. We shape Deetzo
+                around manufacturing, trading, or services, and we implement an
+                integration when a step in your process lives in another system.
+                That work is scoped in the quote.
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {industries.map((industry) => (
+              <article key={industry.name} className="flex flex-col rounded-xl border border-slate-200 bg-surface p-6">
+                <h3 className="text-lg font-semibold text-foreground">{industry.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{industry.detail}</p>
+                <Link
+                  href={`/contact?interest=Implementation&industry=${encodeURIComponent(industry.name)}`}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
+                >
+                  Discuss {industry.name.toLowerCase()}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Highlights */}
+      <section className="bg-surface py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             <AnimatedSection>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white">
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
                 Built for real businesses, not just demos
               </h2>
-              <p className="mt-4 text-lg text-slate-400 leading-relaxed">
+              <p className="mt-4 text-lg text-muted leading-relaxed">
                 Deetzo comes packed with the features your team will actually use.
                 From day one.
               </p>
-              <div className="mt-10 grid sm:grid-cols-2 gap-4">
+              <ul className="mt-10 grid sm:grid-cols-2 gap-x-6 gap-y-3">
                 {highlights.map((item) => (
-                  <div key={item} className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-0.5 shrink-0" />
-                    <span className="text-sm text-slate-300">{item}</span>
-                  </div>
+                  <li key={item} className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                    <span className="text-sm text-foreground">{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
@@ -366,11 +405,11 @@ export default function Home() {
                 {platformTiles.map((item) => (
                   <div
                     key={item.label}
-                    className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-5"
+                    className="bg-white border border-slate-200 rounded-xl p-5"
                   >
-                    <item.icon className="h-7 w-7 text-primary-light mb-3" />
-                    <div className="text-sm font-semibold text-white">{item.label}</div>
-                    <div className="text-xs text-slate-400 mt-1">{item.desc}</div>
+                    <item.icon className="h-6 w-6 text-primary mb-3" />
+                    <div className="text-sm font-semibold text-foreground">{item.label}</div>
+                    <div className="text-xs text-muted mt-1">{item.desc}</div>
                   </div>
                 ))}
               </div>
@@ -416,7 +455,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-primary-dark py-20">
+      <section className="bg-primary py-20">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">

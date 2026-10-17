@@ -86,7 +86,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-slate-50 via-white to-violet-50 py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Terms of Service</h1>
           <p className="mt-3 text-muted">Last updated: 12 June 2026</p>
