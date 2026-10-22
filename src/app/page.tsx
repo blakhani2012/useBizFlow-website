@@ -271,7 +271,7 @@ export default function Home() {
                     alt={active.alt}
                     width={1797}
                     height={874}
-                    className="block h-auto w-full"
+                    className="block aspect-[1797/874] h-auto w-full bg-surface"
                     fetchPriority="high"
                   />
                 </Link>

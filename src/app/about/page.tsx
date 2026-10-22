@@ -73,7 +73,8 @@ export default function AboutPage() {
       {/* Header */}
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <AnimatedSection>
+          {/* Above the fold — static so the LCP <h1> paints with the first HTML. */}
+          <div>
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground">
                 Enterprise-grade tools for growing Indian businesses
@@ -84,7 +85,7 @@ export default function AboutPage() {
                 or cost.
               </p>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import AnimatedSection from "@/components/AnimatedSection";
+import { readAttribution } from "@/lib/attribution";
 import { GOOGLE_ADS_LEAD_URL, googleAdsLeadBody } from "@/lib/google-ads-lead";
 import { SocialLinks } from "@/components/SiteContact";
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/social";
@@ -22,8 +23,61 @@ import {
 // Enter support@deetzo.com to receive form submissions via email
 const WEB3FORMS_ACCESS_KEY = "8fdca415-6ab8-4528-ad3d-43e89c8c7644";
 
-const fieldClass =
-  "w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-foreground placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors";
+type FieldName =
+  | "first_name"
+  | "last_name"
+  | "email"
+  | "company"
+  | "phone"
+  | "interest"
+  | "message";
+
+type FieldErrors = Partial<Record<FieldName, string>>;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Optional leading "+", then 7-15 digits (E.164), once separators are stripped.
+const PHONE_PATTERN = /^\+?\d{7,15}$/;
+
+/** Returns the message to show for a field, or "" when the value is fine. */
+function validateField(name: FieldName, rawValue: string): string {
+  const value = rawValue.trim();
+
+  switch (name) {
+    case "first_name":
+      return value ? "" : "Please enter your first name.";
+    case "last_name":
+      return value ? "" : "Please enter your last name.";
+    case "email":
+      if (!value) return "Please enter your work email.";
+      return EMAIL_PATTERN.test(value)
+        ? ""
+        : "Please enter a valid email address, like you@company.com.";
+    case "phone":
+      if (!value) return "Please enter a phone number we can reach you on.";
+      return PHONE_PATTERN.test(value.replace(/[\s().-]/g, ""))
+        ? ""
+        : "Please enter a valid phone number.";
+    case "interest":
+      return value ? "" : "Please choose what you are interested in.";
+    case "message":
+      return value ? "" : "Please tell us a little about what you need.";
+    case "company":
+      // Optional field.
+      return "";
+  }
+}
+
+// Campaign tags captured on landing (see AttributionTracker), added to the
+// enquiry email so the campaign that earned the visit is on record.
+const ATTRIBUTION_FIELDS = [
+  ["utm_source", "utmSource"],
+  ["utm_medium", "utmMedium"],
+  ["utm_campaign", "utmCampaign"],
+  ["utm_content", "utmContent"],
+  ["utm_term", "utmTerm"],
+  ["landing_path", "landingPath"],
+  ["referrer", "referrer"],
+] as const;
 
 function interestFromQuery(value: string | null) {
   if (!value) return "";
@@ -41,6 +95,7 @@ function ContactPageInner() {
   const [inAccount, setInAccount] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [interest, setInterest] = useState(searchParams.get("interest") ?? "");
   const [message, setMessage] = useState(
     modulesParam
@@ -63,6 +118,59 @@ function ContactPageInner() {
       );
     }
   }, [searchParams]);
+
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  // Move focus to the submit error so screen-reader and keyboard users land on
+  // the failure instead of being left at the (now unchanged) submit button.
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
+
+  const setFieldError = (name: FieldName, value: string) =>
+    setFieldErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+
+  // Validate as the visitor leaves each field, not only on submit.
+  const handleBlur = (
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => setFieldError(e.target.name as FieldName, e.target.value);
+
+  // Once a field is flagged, clear the flag as soon as typing fixes it.
+  const revalidateIfFlagged = (name: FieldName, value: string) => {
+    if (fieldErrors[name]) setFieldError(name, value);
+  };
+
+  /** `aria-describedby` for a field: its hint (if any) plus its error (if shown). */
+  const describedBy = (name: FieldName, hintId?: string) =>
+    [hintId, fieldErrors[name] ? `${name}-error` : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined;
+
+  const fieldClass = (name: FieldName, extra = "") =>
+    [
+      "w-full rounded-lg border px-4 py-2.5 text-sm text-foreground placeholder-slate-400 outline-none transition-colors focus-visible:ring-2",
+      fieldErrors[name]
+        ? "border-red-400 focus-visible:border-red-500 focus-visible:ring-red-200"
+        : "border-slate-300 focus-visible:border-primary focus-visible:ring-primary/40",
+      extra,
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+  const fieldErrorNode = (name: FieldName) =>
+    fieldErrors[name] ? (
+      <p id={`${name}-error`} className="mt-1.5 text-xs text-red-600">
+        {fieldErrors[name]}
+      </p>
+    ) : null;
+
+  /** Live props for a validated field: blur check, aria wiring, styling. */
+  const validated = (name: FieldName, hintId?: string) => ({
+    onBlur: handleBlur,
+    "aria-invalid": fieldErrors[name] ? true : undefined,
+    "aria-describedby": describedBy(name, hintId),
+    className: fieldClass(name),
+  });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -99,6 +207,11 @@ function ContactPageInner() {
     emailData.append("access_key", WEB3FORMS_ACCESS_KEY);
     emailData.append("subject", "New Inquiry from Deetzo Website");
     emailData.append("from_name", "Deetzo Website");
+    const attribution = readAttribution();
+    for (const [field, key] of ATTRIBUTION_FIELDS) {
+      const value = attribution[key];
+      if (value) emailData.append(field, value);
+    }
     const email = fetch("https://api.web3forms.com/submit", {
       method: "POST",
       body: emailData,
@@ -312,9 +425,11 @@ function ContactPageInner() {
                             name="first_name"
                             required
                             autoComplete="given-name"
-                            className={fieldClass}
+                            {...validated("first_name")}
+                            onChange={(e) => revalidateIfFlagged("first_name", e.target.value)}
                             placeholder="Priya"
                           />
+                          {fieldErrorNode("first_name")}
                         </div>
                         <div>
                           <label htmlFor="last_name" className="block text-sm font-medium text-foreground mb-1.5">
@@ -326,9 +441,11 @@ function ContactPageInner() {
                             name="last_name"
                             required
                             autoComplete="family-name"
-                            className={fieldClass}
+                            {...validated("last_name")}
+                            onChange={(e) => revalidateIfFlagged("last_name", e.target.value)}
                             placeholder="Mehta"
                           />
+                          {fieldErrorNode("last_name")}
                         </div>
                       </div>
 
@@ -342,9 +459,11 @@ function ContactPageInner() {
                           name="email"
                           required
                           autoComplete="email"
-                          className={fieldClass}
+                          {...validated("email")}
+                          onChange={(e) => revalidateIfFlagged("email", e.target.value)}
                           placeholder="priya@yourcompany.in"
                         />
+                        {fieldErrorNode("email")}
                       </div>
 
                       <div>
@@ -356,7 +475,7 @@ function ContactPageInner() {
                           type="text"
                           name="company"
                           autoComplete="organization"
-                          className={fieldClass}
+                          className={fieldClass("company")}
                           placeholder="Your company name"
                         />
                       </div>
@@ -372,9 +491,11 @@ function ContactPageInner() {
                           required
                           autoComplete="tel"
                           inputMode="tel"
-                          className={fieldClass}
+                          {...validated("phone")}
+                          onChange={(e) => revalidateIfFlagged("phone", e.target.value)}
                           placeholder="10-digit mobile number"
                         />
+                        {fieldErrorNode("phone")}
                       </div>
 
                       <div>
@@ -386,8 +507,11 @@ function ContactPageInner() {
                           name="interest"
                           required
                           value={interest}
-                          onChange={(e) => setInterest(e.target.value)}
-                          className={fieldClass}
+                          onChange={(e) => {
+                            setInterest(e.target.value);
+                            revalidateIfFlagged("interest", e.target.value);
+                          }}
+                          {...validated("interest")}
                         >
                           <option value="">Select an option</option>
                           <option value="Product Demo">Product Demo</option>
@@ -398,6 +522,7 @@ function ContactPageInner() {
                           <option value="Partnership">Partnership</option>
                           <option value="Other">Other</option>
                         </select>
+                        {fieldErrorNode("interest")}
                       </div>
 
                       <div>
@@ -410,14 +535,30 @@ function ContactPageInner() {
                           required
                           rows={4}
                           value={message}
-                          onChange={(e) => setMessage(e.target.value)}
-                          className={`${fieldClass} resize-none`}
+                          onChange={(e) => {
+                            setMessage(e.target.value);
+                            revalidateIfFlagged("message", e.target.value);
+                          }}
+                          {...validated("message")}
+                          className={fieldClass("message", "resize-none")}
                           placeholder="Tell us about your business and what you're looking for..."
                         />
+                        {fieldErrorNode("message")}
                       </div>
 
+                      {/*
+                        Submit failures are announced (role="alert") and focused
+                        (see the effect above). The ring uses focus:, not
+                        focus-visible:, because focus arrives programmatically
+                        and not every browser counts that as focus-visible.
+                      */}
                       {error && (
-                        <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+                        <div
+                          ref={errorRef}
+                          role="alert"
+                          tabIndex={-1}
+                          className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 outline-none focus:ring-2 focus:ring-red-300"
+                        >
                           {error}
                         </div>
                       )}
@@ -425,7 +566,7 @@ function ContactPageInner() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {loading ? (
                           <>

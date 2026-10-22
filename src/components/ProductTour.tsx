@@ -1,6 +1,10 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+} from "react";
 import {
   LayoutDashboard,
   Factory,
@@ -40,6 +44,9 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 const AUTOPLAY_MS = 6000;
+
+// Horizontal travel (px) that counts as a swipe on the stage.
+const SWIPE_THRESHOLD_PX = 40;
 
 interface Hotspot {
   left: number; // % of image width
@@ -750,18 +757,40 @@ const stops: Stop[] = [
 
 export default function ProductTour() {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  // `wantsPlay` is the visitor's intent, undecided (null) until the tour first
+  // scrolls into view. Autoplay then starts unless the visitor prefers reduced
+  // motion or has already picked a screen (a click or a deep link). It only
+  // runs while the tour is on screen.
+  const [wantsPlay, setWantsPlay] = useState<boolean | null>(null);
+  const [inView, setInView] = useState(false);
+  const playing = (wantsPlay ?? false) && inView;
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPlaying(false);
-    }
+    const node = frameRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? false;
+        setInView(visible);
+        if (visible) {
+          setWantsPlay(
+            (p) =>
+              p ??
+              !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(node);
+    return () => io.disconnect();
   }, []);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const goTo = useCallback((i: number, manual = true) => {
     setIndex(((i % stops.length) + stops.length) % stops.length);
-    if (manual) setPlaying(false);
+    if (manual) setWantsPlay(false);
   }, []);
 
   // Deep links: /demo#crm opens the tour on that screen, paused. The URL is
@@ -772,7 +801,6 @@ export default function ProductTour() {
       const i = id ? stops.findIndex((s) => s.id === id) : -1;
       if (i >= 0) goTo(i);
     };
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL on mount
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
     return () => window.removeEventListener("hashchange", syncFromHash);
@@ -796,14 +824,73 @@ export default function ProductTour() {
     };
   }, [playing]);
 
+  // Arrow keys are handled on the tour container, not on window, so they only
+  // apply when focus is actually inside the tour.
+  const onKeyDown = useCallback(
+    (e: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      goTo(index + (e.key === "ArrowRight" ? 1 : -1));
+    },
+    [goTo, index]
+  );
+
+  const swipeRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  const onPointerDown = useCallback((e: ReactPointerEvent) => {
+    if (e.pointerType === "mouse") return; // don't turn a click-drag into a jump
+    swipeRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  }, []);
+  const onPointerUp = useCallback(
+    (e: ReactPointerEvent) => {
+      const start = swipeRef.current;
+      swipeRef.current = null;
+      if (!start || start.id !== e.pointerId) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (Math.abs(dx) < SWIPE_THRESHOLD_PX) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.5) return; // a scroll, not a swipe
+      goTo(index + (dx < 0 ? 1 : -1));
+    },
+    [goTo, index]
+  );
+  const onPointerCancel = useCallback(() => {
+    swipeRef.current = null;
+  }, []);
+
+  // Keep the active chip in view in whichever rail is scrollable: the
+  // horizontal strip on mobile, the module column on desktop. Scrolls the rail
+  // itself, never the page.
+  const railColRef = useRef<HTMLDivElement | null>(null);
+  const railStripRef = useRef<HTMLDivElement | null>(null);
+  const chipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") goTo(index + 1);
-      if (e.key === "ArrowLeft") goTo(index - 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [index, goTo]);
+    const chip = chipRefs.current[stops[index].id];
+    if (!chip) return;
+    const behavior: ScrollBehavior = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+      ? "auto"
+      : "smooth";
+
+    const strip = railStripRef.current;
+    if (strip && strip.scrollWidth > strip.clientWidth + 1) {
+      const stripBox = strip.getBoundingClientRect();
+      const chipBox = chip.getBoundingClientRect();
+      const delta =
+        chipBox.left - stripBox.left - (stripBox.width - chipBox.width) / 2;
+      strip.scrollTo({ left: strip.scrollLeft + delta, behavior });
+    }
+
+    const col = railColRef.current;
+    if (col && col.scrollHeight > col.clientHeight + 1) {
+      const colBox = col.getBoundingClientRect();
+      const chipBox = chip.getBoundingClientRect();
+      const delta =
+        chipBox.top - colBox.top - (colBox.height - chipBox.height) / 2;
+      col.scrollTo({ top: col.scrollTop + delta, behavior });
+    }
+  }, [index]);
 
   const stop = stops[index];
   const hotspots: Hotspot[] = [
@@ -813,10 +900,29 @@ export default function ProductTour() {
   ];
 
   return (
-    <div className="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-8 items-start">
+    <div
+      role="region"
+      aria-label="Interactive Deetzo product tour"
+      aria-describedby="tour-keyboard-help"
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      className="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-8 items-start rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-white"
+    >
+      <p id="tour-keyboard-help" className="sr-only">
+        A guided tour of {stops.length} Deetzo screens. With the tour focused,
+        press the left and right arrow keys to move between screens; on a touch
+        device, swipe the screenshot.
+      </p>
+
       {/* Stop navigation — grouped by module on desktop, chips on mobile */}
-      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-        <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0">
+      <div
+        ref={railColRef}
+        className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+      >
+        <div
+          ref={railStripRef}
+          className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0"
+        >
           {stops.map((s, i) => (
             <Fragment key={s.id}>
               {(i === 0 || stops[i - 1].module !== s.module) && (
@@ -825,8 +931,12 @@ export default function ProductTour() {
                 </div>
               )}
               <button
+                ref={(el) => {
+                  chipRefs.current[s.id] = el;
+                }}
                 type="button"
                 onClick={() => goTo(i)}
+                aria-current={i === index ? "step" : undefined}
                 className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-left shrink-0 lg:shrink lg:w-full transition-all ${
                   i === index
                     ? "bg-primary text-white shadow-lg shadow-primary/25"
@@ -867,7 +977,7 @@ export default function ProductTour() {
           <div className="flex items-center gap-2 md:mt-1">
             <button
               type="button"
-              onClick={() => setPlaying((p) => !p)}
+              onClick={() => setWantsPlay(!playing)}
               aria-label={playing ? "Pause tour" : "Play tour"}
               className="h-10 w-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-muted hover:text-primary hover:border-primary/40 transition-colors"
             >
@@ -916,7 +1026,13 @@ export default function ProductTour() {
               </div>
             )}
           </div>
-          <div className="relative aspect-[3010/1720] bg-slate-50">
+          <div
+            ref={frameRef}
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerCancel}
+            className="relative aspect-[3010/1720] bg-slate-50 touch-pan-y"
+          >
             {/* Only the current screen and its neighbours are mounted, so the
                 page never downloads all 35 screens at once. The neighbours are
                 preloaded for the crossfade; each WebP is ~50 KB and stays in
