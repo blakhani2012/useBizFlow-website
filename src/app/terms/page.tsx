@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 
 const title = "Terms of Service | Deetzo";
 const description =
@@ -116,6 +117,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/terms"]} />
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Terms of Service</h1>

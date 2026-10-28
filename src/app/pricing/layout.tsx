@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 
 const title = "Pricing — Pay Only for the Modules You Use | Deetzo";
 const description =
@@ -41,5 +42,10 @@ export default function PricingLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/pricing"]} />
+      {children}
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 
 const title = "Privacy Policy | Deetzo";
 const description =
@@ -96,6 +97,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/privacy"]} />
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Privacy Policy</h1>

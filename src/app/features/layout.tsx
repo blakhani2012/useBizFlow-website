@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 
 const title = "Features — CRM, Sales, Inventory, Projects & More | Deetzo";
 const description =
@@ -41,5 +42,10 @@ export default function FeaturesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/features"]} />
+      {children}
+    </>
+  );
 }

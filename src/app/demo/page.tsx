@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 import ProductTour from "@/components/ProductTour";
 import { ArrowRight, MousePointerClick } from "lucide-react";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function DemoPage() {
   return (
     <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/demo"]} />
       {/* Header */}
       <section className="relative overflow-hidden bg-white py-12 sm:py-14">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
