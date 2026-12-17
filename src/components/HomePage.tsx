@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   PlayCircle,
 } from "lucide-react";
+import { addOnPlans, formatRupees } from "@/lib/pricing";
 
 const modules = [
   {
@@ -105,9 +106,10 @@ const flow = [
   },
 ];
 
-const industries = [
+const industries: { name: string; detail: string; href?: string }[] = [
   {
     name: "Manufacturing",
+    href: "/manufacturing-erp",
     detail:
       "Work orders, inspections, and traceability follow your shop floor. We set the stages, the quality gates, and how a shortage becomes a purchase.",
   },
@@ -127,7 +129,7 @@ const facts = [
   "Seven modules, switch on only what you need",
   "Web, iOS and Android from one login",
   "GST invoices, proformas and challans as PDFs",
-  "Free 30-minute demo, quote per module",
+  `Plans from ${formatRupees(addOnPlans.basic.monthly)} a month + GST`,
 ];
 
 const highlights = [
@@ -367,10 +369,15 @@ export default function HomePage() {
                 <h3 className="text-lg font-semibold text-foreground">{industry.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{industry.detail}</p>
                 <Link
-                  href={`/contact?interest=Implementation&industry=${encodeURIComponent(industry.name)}`}
+                  href={
+                    industry.href ??
+                    `/contact?interest=Implementation&industry=${encodeURIComponent(industry.name)}`
+                  }
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
                 >
-                  Discuss {industry.name.toLowerCase()}
+                  {industry.href
+                    ? `See ${industry.name.toLowerCase()} ERP`
+                    : `Discuss ${industry.name.toLowerCase()}`}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </article>

@@ -7,6 +7,7 @@ const footerLinks = {
     { name: "Features", href: "/features" },
     { name: "Product Tour", href: "/demo" },
     { name: "Pricing", href: "/pricing" },
+    { name: "Manufacturing ERP", href: "/manufacturing-erp" },
   ],
   Modules: [
     { name: "CRM & Leads", href: "/features#crm" },

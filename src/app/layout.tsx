@@ -25,7 +25,7 @@ const bricolage = Bricolage_Grotesque({
   axes: ["opsz"],
 });
 
-const title = "Deetzo — All-in-One Business Management Platform";
+const title = "Deetzo — ERP Software for Growing Indian Businesses";
 const description =
   "CRM, inventory, sales, purchases, production, books and tasks in one platform. Built for growing businesses in India.";
 const ogImageAlt = "Deetzo — all-in-one software for how your business runs";

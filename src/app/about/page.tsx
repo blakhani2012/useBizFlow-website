@@ -217,7 +217,8 @@ export default function AboutPage() {
               See Deetzo on your own workflows
             </h2>
             <p className="mt-3 text-violet-100">
-              A free 30-minute demo, then a quote for exactly the modules you need.
+              A free 30-minute demo, then pick a plan and add only the modules you
+              need.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link

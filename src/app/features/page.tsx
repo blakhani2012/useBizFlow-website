@@ -122,6 +122,7 @@ const featureSections = [
     screenshotAlt:
       "Deetzo work orders: finished goods and sub-assemblies with live progress, floor status and drafts to release",
     tourStop: "work-orders",
+    more: { href: "/manufacturing-erp", label: "See Deetzo for factories" },
     features: [
       { icon: Network, title: "Bill of Materials", desc: "Multi-level BOMs with operations and revisions, costed against live stock." },
       { icon: Factory, title: "Work Orders", desc: "Release finished goods and sub-assemblies, track floor status in table or board." },
@@ -255,7 +256,20 @@ export default function FeaturesPage() {
                       {section.title}
                     </h2>
                   </div>
-                  <p className="text-muted leading-relaxed mb-6">{section.subtitle}</p>
+                  <p className="text-muted leading-relaxed mb-6">
+                    {section.subtitle}
+                    {"more" in section && section.more && (
+                      <>
+                        {" "}
+                        <Link
+                          href={section.more.href}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          {section.more.label}
+                        </Link>
+                      </>
+                    )}
+                  </p>
 
                   <ul
                     className={`grid gap-x-6 gap-y-5 ${twoColumns ? "sm:grid-cols-2" : "grid-cols-1"}`}
@@ -336,8 +350,8 @@ export default function FeaturesPage() {
                   See it on your own workflows
                 </h2>
                 <p className="mt-3 text-muted">
-                  A free 30-minute demo on your use cases, then a quote for exactly
-                  the modules you need.
+                  A free 30-minute demo on your use cases, then pick a plan and add
+                  only the modules you need.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4 shrink-0">
@@ -351,7 +365,7 @@ export default function FeaturesPage() {
                   href="/pricing"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 px-8 py-3.5 text-base font-semibold text-foreground hover:bg-surface transition-colors"
                 >
-                  How pricing works
+                  See plans and prices
                 </Link>
               </div>
             </div>

@@ -6,9 +6,9 @@ import ProductTour from "@/components/ProductTour";
 import { ArrowRight, MousePointerClick } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Product Tour — Deetzo",
+  title: "Deetzo ERP Product Tour — 35 Real Screens",
   description:
-    "Take a self-guided tour of Deetzo: production control & quality, CRM pipeline, work orders, invoicing, purchases, books, tasks and inventory — see the real product before you book a demo.",
+    "Click through 35 real Deetzo screens: CRM, GST invoicing, purchases, inventory, work orders, quality, books and tasks. No sign-up needed.",
 };
 
 export default function DemoPage() {
@@ -54,9 +54,8 @@ export default function DemoPage() {
               Want to see it on your business?
             </h2>
             <p className="mt-3 text-violet-100 max-w-2xl mx-auto">
-              Book a free 30-minute live demo — we&apos;ll walk through your
-              workflows, answer questions, and tailor a quote to the modules you
-              need.
+              Book a free 30-minute live demo. We&apos;ll walk through your
+              workflows, answer questions, and help you pick a plan.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
@@ -69,7 +68,7 @@ export default function DemoPage() {
                 href="/pricing"
                 className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-8 py-3 text-base font-semibold text-white hover:bg-white/10 transition-colors"
               >
-                How Pricing Works
+                See Plans and Prices
               </Link>
             </div>
           </AnimatedSection>

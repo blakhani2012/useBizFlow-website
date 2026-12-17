@@ -10,26 +10,25 @@ export const dynamic = "force-static";
 
 type Route = {
   path: string;
+  lastModified: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
 };
 
 const routes: Route[] = [
-  { path: "/", changeFrequency: "weekly", priority: 1 },
-  { path: "/features", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/pricing", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/demo", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/about", changeFrequency: "yearly", priority: 0.5 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/", lastModified: "2026-12-17", changeFrequency: "weekly", priority: 1 },
+  { path: "/features", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/pricing", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/manufacturing-erp", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/demo", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/contact", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/about", lastModified: "2026-12-17", changeFrequency: "yearly", priority: 0.5 },
+  { path: "/privacy", lastModified: "2026-10-17", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", lastModified: "2026-06-12", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Resolved once at build time — the static export has no request-time clock.
-  const lastModified = new Date();
-
-  return routes.map(({ path, changeFrequency, priority }) => ({
+  return routes.map(({ path, lastModified, changeFrequency, priority }) => ({
     url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
     lastModified,
     changeFrequency,

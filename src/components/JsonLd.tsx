@@ -8,6 +8,7 @@
  * from `pageStructuredData` so search engines can tell pages apart.
  */
 
+import { addOnPlans, formatRupees, priceSummary } from "@/lib/pricing";
 import { PHONE_E164, socialLinks } from "@/lib/social";
 
 const SITE_URL = "https://deetzo.com";
@@ -154,6 +155,22 @@ export const siteStructuredData: Record<string, unknown> = {
         height: 874,
         caption: "Deetzo CRM dashboard with the pipeline and today's follow-ups",
       },
+      offers: Object.values(addOnPlans).map((plan) => ({
+        "@type": "Offer",
+        name: `${plan.name} plan`,
+        description: `Up to ${plan.users} users, billed monthly`,
+        url: `${SITE_URL}/pricing`,
+        price: plan.monthly,
+        priceCurrency: "INR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: plan.monthly,
+          priceCurrency: "INR",
+          // UN/CEFACT code for a month.
+          unitCode: "MON",
+          valueAddedTaxIncluded: false,
+        },
+      })),
       softwareHelp: {
         "@type": "CreativeWork",
         url: `${SITE_URL}/features`,
@@ -247,7 +264,7 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
   "/": pageGraph({
     type: "WebPage",
     path: "/",
-    name: "Deetzo — All-in-One Business Management Platform",
+    name: "Deetzo — ERP Software for Growing Indian Businesses",
     description:
       "CRM, inventory, sales, purchases, production, books and tasks in one platform. Built for growing businesses in India.",
     about: "software",
@@ -256,9 +273,9 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
   "/features": pageGraph({
     type: "WebPage",
     path: "/features",
-    name: "Features — CRM, Sales, Inventory, Projects & More | Deetzo",
+    name: "ERP Features — CRM, GST Invoicing, Inventory & More | Deetzo",
     description:
-      "Explore Deetzo's modules: CRM with lead scoring, GST invoicing, purchase approvals, live inventory, production control and quality, books and accounting, projects and tasks.",
+      "See the Deetzo ERP modules on real product screens: CRM, GST invoicing, purchases, inventory, production and quality, books, projects and tasks.",
     about: "software",
     image: { url: "/og/features.png", width: 1200, height: 630 },
     crumb: "Features",
@@ -266,9 +283,9 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
   "/demo": pageGraph({
     type: "WebPage",
     path: "/demo",
-    name: "Product Tour — Deetzo",
+    name: "Deetzo ERP Product Tour — 35 Real Screens",
     description:
-      "Take a self-guided tour of Deetzo: production control & quality, CRM pipeline, work orders, invoicing, purchases, books, tasks and inventory — see the real product before you book a demo.",
+      "Click through 35 real Deetzo screens: CRM, GST invoicing, purchases, inventory, work orders, quality, books and tasks. No sign-up needed.",
     about: "software",
     image: { url: "/og/demo.png", width: 1200, height: 630 },
     crumb: "Product Tour",
@@ -282,6 +299,17 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
     about: "software",
     image: { url: "/og/pricing.png", width: 1200, height: 630 },
     crumb: "Pricing",
+  }),
+  "/manufacturing-erp": pageGraph({
+    type: "WebPage",
+    path: "/manufacturing-erp",
+    name: "Manufacturing ERP Software for Indian Factories | Deetzo",
+    description: `Manufacturing ERP for small and mid-sized Indian factories: BOMs, work orders, job work, quality checks and GST invoicing. From ${formatRupees(
+      priceSummary("basic", ["manufacturing"], "month").subtotal
+    )} a month + GST.`,
+    about: "software",
+    image: { url: "/og/manufacturing-erp.png", width: 1200, height: 630 },
+    crumb: "Manufacturing ERP",
   }),
   "/about": pageGraph({
     type: "AboutPage",

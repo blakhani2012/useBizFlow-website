@@ -117,6 +117,15 @@ const ROUTES = [
     ],
   },
   {
+    file: "manufacturing-erp.png",
+    eyebrow: "MANUFACTURING ERP",
+    headline: ["ERP software for", "Indian factories"],
+    subline: [
+      "Bills of materials, work orders, job work,",
+      "quality checks and GST invoicing in one system.",
+    ],
+  },
+  {
     file: "about.png",
     eyebrow: "ABOUT US",
     headline: ["Built by Finscape", "Innovation"],
