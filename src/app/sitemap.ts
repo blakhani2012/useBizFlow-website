@@ -20,6 +20,8 @@ const routes: Route[] = [
   { path: "/features", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
   { path: "/pricing", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
   { path: "/manufacturing-erp", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/trading-erp", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/services-erp", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
   { path: "/demo", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.8 },
   { path: "/about", lastModified: "2026-12-17", changeFrequency: "yearly", priority: 0.5 },

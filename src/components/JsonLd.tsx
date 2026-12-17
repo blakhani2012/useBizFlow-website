@@ -311,6 +311,28 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
     image: { url: "/og/manufacturing-erp.png", width: 1200, height: 630 },
     crumb: "Manufacturing ERP",
   }),
+  "/trading-erp": pageGraph({
+    type: "WebPage",
+    path: "/trading-erp",
+    name: "Trading ERP Software for Wholesalers & Distributors | Deetzo",
+    description: `Trading ERP for Indian wholesalers, distributors and importers: stock, purchases, GST invoices, e-way bills and landed cost. From ${formatRupees(
+      priceSummary("basic", [], "month").subtotal
+    )} a month + GST.`,
+    about: "software",
+    image: { url: "/og/trading-erp.png", width: 1200, height: 630 },
+    crumb: "Trading ERP",
+  }),
+  "/services-erp": pageGraph({
+    type: "WebPage",
+    path: "/services-erp",
+    name: "ERP Software for Service Companies in India | Deetzo",
+    description: `ERP for Indian service companies: quotations, projects, timesheets, support requests, GST invoices and repeat AMC billing. From ${formatRupees(
+      priceSummary("basic", ["crm", "projects"], "month").subtotal
+    )} a month + GST.`,
+    about: "software",
+    image: { url: "/og/services-erp.png", width: 1200, height: 630 },
+    crumb: "Services ERP",
+  }),
   "/about": pageGraph({
     type: "AboutPage",
     path: "/about",

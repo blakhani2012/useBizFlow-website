@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, PlayCircle } from "lucide-react";
-import AnimatedSection from "@/components/AnimatedSection";
+import {
+  demoHrefFor,
+  IndustryCapabilities,
+  IndustryCta,
+  IndustryFaq,
+  IndustryHero,
+  industryMetadata,
+  IndustryPriceCard,
+  IndustrySteps,
+} from "@/components/IndustrySections";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 import {
   addOnPlans,
@@ -21,43 +29,15 @@ const fromPrice = formatRupees(
 
 const title = "Manufacturing ERP Software for Indian Factories | Deetzo";
 const description = `Manufacturing ERP for small and mid-sized Indian factories: BOMs, work orders, job work, quality checks and GST invoicing. From ${fromPrice} a month + GST.`;
-const ogImageAlt = "Deetzo manufacturing ERP software for Indian factories";
 
-// Keep the title and description in step with pageStructuredData in JsonLd.tsx.
-export const metadata: Metadata = {
+export const metadata: Metadata = industryMetadata(
+  "/manufacturing-erp",
   title,
   description,
-  alternates: {
-    canonical: "/manufacturing-erp",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Deetzo",
-    locale: "en_IN",
-    url: "/manufacturing-erp",
-    title,
-    description,
-    images: [
-      {
-        url: "/og/manufacturing-erp.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: ogImageAlt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [{ url: "/og/manufacturing-erp.png", alt: ogImageAlt }],
-  },
-};
+  "Deetzo manufacturing ERP software for Indian factories"
+);
 
-const demoHref = `/contact?interest=${encodeURIComponent(
-  "Product Demo"
-)}&modules=${encodeURIComponent(manufacturing.name)}`;
+const demoHref = demoHrefFor(manufacturing.name);
 
 const steps = [
   {
@@ -163,103 +143,28 @@ export default function ManufacturingErpPage() {
         data={pageStructuredData["/manufacturing-erp"]}
       />
 
-      {/* Hero: static, so the LCP paints with the first HTML. */}
-      <section className="bg-white py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid min-w-0 items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <div className="min-w-0">
-              <h1 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
-                Manufacturing ERP software for Indian factories
-              </h1>
-              <p className="mt-6 text-lg text-muted leading-relaxed">
-                Deetzo runs bills of materials, material planning, work orders,
-                job work, quality checks and GST invoicing in one system. The
-                sales desk, the store and the shop floor all work from the same
-                order.
-              </p>
-              <p className="mt-5 text-base font-semibold text-foreground">
-                From {fromPrice} a month + GST for up to {basic.users} users
-              </p>
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                <Link
-                  href={demoHref}
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
-                >
-                  Book a Free Demo
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/demo#bom"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-300 px-7 py-3.5 text-base font-semibold text-foreground hover:bg-surface transition-colors"
-                >
-                  <PlayCircle className="h-5 w-5 text-primary" aria-hidden="true" />
-                  See the production screens
-                </Link>
-              </div>
-            </div>
-            <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white">
-              <img
-                src="/screenshots/capture-v3/bom.webp"
-                alt="Deetzo bill of materials list with revision, cost per batch, stock shortages and approval status for each product"
-                width={1600}
-                height={914}
-                fetchPriority="high"
-                className="block h-auto w-full"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <IndustryHero
+        title="Manufacturing ERP software for Indian factories"
+        intro="Deetzo runs bills of materials, material planning, work orders, job work, quality checks and GST invoicing in one system. The sales desk, the store and the shop floor all work from the same order."
+        price={`From ${fromPrice} a month + GST for up to ${basic.users} users`}
+        demoHref={demoHref}
+        tour={{ href: "/demo#bom", label: "See the production screens" }}
+        image={{
+          src: "/screenshots/capture-v3/bom.webp",
+          alt: "Deetzo bill of materials list with revision, cost per batch, stock shortages and approval status for each product",
+        }}
+      />
 
-      {/* Order flow */}
-      <section className="border-y border-slate-200 bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <AnimatedSection>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              From sales order to dispatch
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg text-muted leading-relaxed">
-              Each step uses what the last one recorded, and every document links
-              back to the order it came from.
-            </p>
-          </AnimatedSection>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map((step, i) => (
-              <li
-                key={step.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6"
-              >
-                <span className="text-sm font-semibold text-primary">{i + 1}</span>
-                <h3 className="mt-1 text-lg font-semibold text-foreground">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  {step.detail}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <IndustrySteps
+        title="From sales order to dispatch"
+        intro="Each step uses what the last one recorded, and every document links back to the order it came from."
+        steps={steps}
+      />
 
-      {/* Capabilities */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <AnimatedSection>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Plan, build and cost every order
-            </h2>
-          </AnimatedSection>
-          <dl className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((c) => (
-              <div key={c.title} className="border-t border-slate-200 pt-5">
-                <dt className="text-base font-semibold text-foreground">{c.title}</dt>
-                <dd className="mt-2 text-sm text-muted leading-relaxed">{c.detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <IndustryCapabilities
+        title="Plan, build and cost every order"
+        items={capabilities}
+      />
 
       {/* Job work */}
       <section className="border-y border-slate-200 bg-surface py-16 sm:py-20">
@@ -355,50 +260,21 @@ export default function ManufacturingErpPage() {
       <section className="border-y border-slate-200 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-              <h2 className="text-2xl font-bold text-foreground">What it costs</h2>
-              <dl className="mt-5 space-y-3 text-sm">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-foreground">
-                    Basic plan, up to {basic.users} users
-                    <span className="mt-0.5 block text-muted">
-                      Sales and GST invoicing, inventory, purchases, tasks and
-                      documents
-                    </span>
-                  </dt>
-                  <dd className="font-medium text-foreground">
-                    {formatRupees(basic.monthly)}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-foreground">{manufacturing.name}</dt>
-                  <dd className="font-medium text-foreground">
-                    {formatRupees(manufacturing.monthly)}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 border-t border-slate-200 pt-4">
-                  <dt className="font-semibold text-foreground">
-                    Per month, before GST
-                  </dt>
-                  <dd className="text-2xl font-bold text-foreground">{fromPrice}</dd>
-                </div>
-              </dl>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Link
-                  href={enquiryHref("basic", ["manufacturing"], "month")}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
-                >
-                  Ask about this plan
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/pricing#add-modules"
-                  className="text-sm font-medium text-primary hover:underline"
-                >
-                  Change users or modules
-                </Link>
-              </div>
-            </div>
+            <IndustryPriceCard
+              rows={[
+                {
+                  label: `Basic plan, up to ${basic.users} users`,
+                  note: "Sales and GST invoicing, inventory, purchases, tasks and documents",
+                  price: formatRupees(basic.monthly),
+                },
+                {
+                  label: manufacturing.name,
+                  price: formatRupees(manufacturing.monthly),
+                },
+              ]}
+              total={fromPrice}
+              askHref={enquiryHref("basic", ["manufacturing"], "month")}
+            />
             <div>
               <h2 className="text-2xl font-bold text-foreground">Who it suits</h2>
               <p className="mt-4 text-muted leading-relaxed">
@@ -421,51 +297,13 @@ export default function ManufacturingErpPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-foreground">
-            Common questions
-          </h2>
-          <dl className="mt-10 space-y-8">
-            {faqs.map((faq) => (
-              <div key={faq.q}>
-                <dt>
-                  <h3 className="text-lg font-semibold text-foreground">{faq.q}</h3>
-                </dt>
-                <dd className="mt-2 text-muted leading-relaxed">{faq.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <IndustryFaq faqs={faqs} />
 
-      {/* CTA */}
-      <section className="bg-primary py-16">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white">
-            See an order go from the sales desk to dispatch
-          </h2>
-          <p className="mt-3 text-violet-100">
-            Tell us what you make, and we&apos;ll show you how Deetzo would run it
-            in a free 30-minute demo.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link
-              href={demoHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-violet-50 transition-colors"
-            >
-              Book a Free Demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/demo"
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-8 py-3 text-base font-semibold text-white hover:bg-white/10 transition-colors"
-            >
-              Take the Product Tour
-            </Link>
-          </div>
-        </div>
-      </section>
+      <IndustryCta
+        title="See an order go from the sales desk to dispatch"
+        detail="Tell us what you make, and we'll show you how Deetzo would run it in a free 30-minute demo."
+        demoHref={demoHref}
+      />
     </>
   );
 }

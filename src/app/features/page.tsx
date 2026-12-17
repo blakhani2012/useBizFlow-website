@@ -68,6 +68,7 @@ const featureSections = [
     screenshotAlt:
       "Deetzo inventory: product catalogue with SKUs, categories, live stock levels and low-stock highlighting",
     tourStop: "inventory",
+    more: { href: "/trading-erp", label: "See Deetzo for traders" },
     features: [
       { icon: Package, title: "Product Master", desc: "Pricing tiers, HSN codes, dimensions, material grades and images." },
       { icon: BarChart3, title: "Stock Tracking", desc: "Live stock with low-stock alerts, reorder points and safety stock." },
@@ -164,6 +165,7 @@ const featureSections = [
     screenshot: "/screenshots/capture-v3/tasks-board.webp",
     screenshotAlt: "Deetzo tasks board: team tasks by status with assignees and deadlines",
     tourStop: "tasks-board",
+    more: { href: "/services-erp", label: "See Deetzo for service companies" },
     features: [
       { icon: ClipboardCheck, title: "Task Management", desc: "Assignment, deadlines, attachments and links to CRM activities." },
       { icon: FolderOpen, title: "Document Management", desc: "Folders, upload, search and multi-format support." },

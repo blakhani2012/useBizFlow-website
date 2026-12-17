@@ -126,6 +126,24 @@ const ROUTES = [
     ],
   },
   {
+    file: "trading-erp.png",
+    eyebrow: "TRADING ERP",
+    headline: ["ERP software for", "traders and distributors"],
+    subline: [
+      "Stock, purchases, GST invoices, e-way bills",
+      "and landed cost in one system.",
+    ],
+  },
+  {
+    file: "services-erp.png",
+    eyebrow: "SERVICES ERP",
+    headline: ["ERP software for", "service companies"],
+    subline: [
+      "Quotations, projects, timesheets, support",
+      "requests and GST invoices in one system.",
+    ],
+  },
+  {
     file: "about.png",
     eyebrow: "ABOUT US",
     headline: ["Built by Finscape", "Innovation"],

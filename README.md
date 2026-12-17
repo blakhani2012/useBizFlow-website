@@ -23,6 +23,8 @@ Marketing website for **Deetzo** — the all-in-one business management platform
 | `/features` | Detailed breakdown of all 6 modules (CRM, Inventory, Sales, Purchases, Manufacturing, More) |
 | `/pricing` | Basic, Pro and Business plans with an add-on calculator and FAQ (prices in `src/lib/pricing.ts`) |
 | `/manufacturing-erp` | Manufacturing ERP landing page |
+| `/trading-erp` | Trading ERP landing page (shares `src/components/IndustrySections.tsx` with the other two) |
+| `/services-erp` | Landing page for service companies |
 | `/demo` | Self-guided product tour |
 | `/contact` | Contact form + company info |
 | `/about` | Company story, timeline, core values |

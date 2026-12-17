@@ -106,7 +106,7 @@ const flow = [
   },
 ];
 
-const industries: { name: string; detail: string; href?: string }[] = [
+const industries = [
   {
     name: "Manufacturing",
     href: "/manufacturing-erp",
@@ -115,11 +115,13 @@ const industries: { name: string; detail: string; href?: string }[] = [
   },
   {
     name: "Trading",
+    href: "/trading-erp",
     detail:
       "Purchases, stock, GST invoices, and e-way bills follow how you buy and sell. We match approvals and the document set to your desk.",
   },
   {
     name: "Services",
+    href: "/services-erp",
     detail:
       "Leads, quotes, tasks, and books follow how you sell and deliver. We set the pipeline, and what a won quote becomes.",
   },
@@ -369,15 +371,10 @@ export default function HomePage() {
                 <h3 className="text-lg font-semibold text-foreground">{industry.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{industry.detail}</p>
                 <Link
-                  href={
-                    industry.href ??
-                    `/contact?interest=Implementation&industry=${encodeURIComponent(industry.name)}`
-                  }
+                  href={industry.href}
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
                 >
-                  {industry.href
-                    ? `See ${industry.name.toLowerCase()} ERP`
-                    : `Discuss ${industry.name.toLowerCase()}`}
+                  See {industry.name.toLowerCase()} ERP
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </article>
