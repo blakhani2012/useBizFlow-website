@@ -51,6 +51,8 @@ REDACTIONS = {
     "books": [(16, 26.0, 62, 4.0), (47, 47, 10, 53), (87, 47, 11, 53)],
     # First row — a real company's name inside the product name.
     "work-orders": [(40.6, 41.7, 4.0, 2.0)],
+    # First row — a real company's name inside the project name.
+    "projects": [(32.85, 42.5, 2.55, 2.2)],
 }
 
 # Sep 2026 redesign: list rows now print the party's phone number as a muted
