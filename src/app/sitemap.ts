@@ -24,7 +24,7 @@ const routes: Route[] = [
   { path: "/contact", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.8 },
   { path: "/about", lastModified: "2026-12-17", changeFrequency: "yearly", priority: 0.5 },
   { path: "/privacy", lastModified: "2026-10-17", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/terms", lastModified: "2026-06-12", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", lastModified: "2026-12-17", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

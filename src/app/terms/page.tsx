@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
+import {
+  addOnPlans,
+  EXTRA_USER_MONTHLY,
+  formatRupees,
+  GST_PERCENT,
+} from "@/lib/pricing";
 
 const title = "Terms of Service | Deetzo";
 const description =
@@ -38,7 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
-const sections = [
+const { basic, pro } = addOnPlans;
+
+const sections: {
+  heading: string;
+  body: string[];
+  link?: { href: string; label: string };
+}[] = [
   {
     heading: "1. Agreement",
     body: [
@@ -60,8 +72,12 @@ const sections = [
   {
     heading: "4. Fees",
     body: [
-      "Deetzo is priced per engagement: after a demo, we quote based on the modules you choose and your team size. Fees, billing cycle, and any trial period are set out in your quote or order form. Quoted fees are exclusive of applicable taxes (such as GST) unless stated otherwise.",
+      `Deetzo is sold as three plans. Basic costs ${formatRupees(basic.monthly)} a month and includes up to ${basic.users} users. Pro costs ${formatRupees(pro.monthly)} a month and includes up to ${pro.users} users. Each extra user on Basic or Pro costs ${formatRupees(EXTRA_USER_MONTHLY)} a month. Business includes every module and is priced per user, by quote.`,
+      "You can add modules to Basic or Pro at the prices on our pricing page. A module added partway through a billing period is charged only for the days left in it, and then renews with your plan.",
+      "You can pay monthly, quarterly, or yearly, and you pay for the whole period at the start. Quarterly and yearly prices are on our pricing page.",
+      `All prices are in Indian rupees and exclude ${GST_PERCENT}% GST. Industry customization, integrations, and data migration are quoted separately. If you have a quote or order form from us, the fees, billing cycle, and any trial period set out in it apply.`,
     ],
+    link: { href: "/pricing", label: "See current plans and module prices" },
   },
   {
     heading: "5. Your data",
@@ -121,7 +137,7 @@ export default function TermsPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Terms of Service</h1>
-          <p className="mt-3 text-muted">Last updated: 12 June 2026</p>
+          <p className="mt-3 text-muted">Last updated: 17 December 2026</p>
         </div>
       </section>
       <section className="bg-white py-12 sm:py-16">
@@ -134,6 +150,13 @@ export default function TermsPage() {
                   {p}
                 </p>
               ))}
+              {s.link && (
+                <p className="mt-3">
+                  <Link href={s.link.href} className="text-primary font-medium">
+                    {s.link.label}
+                  </Link>
+                </p>
+              )}
             </div>
           ))}
           <div className="rounded-2xl bg-surface border border-slate-100 p-6 text-sm text-muted">
