@@ -42,6 +42,7 @@ import {
   MousePointerClick,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { screenshotSources } from "@/lib/screenshots";
 
 const AUTOPLAY_MS = 6000;
 
@@ -757,6 +758,9 @@ const stops: Stop[] = [
 
 export default function ProductTour() {
   const [index, setIndex] = useState(0);
+  // The caption fades in when the screen changes, not on first load, where the
+  // fade would only delay the first text a visitor can read.
+  const [moved, setMoved] = useState(false);
   // `wantsPlay` is the visitor's intent, undecided (null) until the tour first
   // scrolls into view. Autoplay then starts unless the visitor prefers reduced
   // motion or has already picked a screen (a click or a deep link). It only
@@ -790,6 +794,7 @@ export default function ProductTour() {
 
   const goTo = useCallback((i: number, manual = true) => {
     setIndex(((i % stops.length) + stops.length) % stops.length);
+    setMoved(true);
     if (manual) setWantsPlay(false);
   }, []);
 
@@ -818,6 +823,7 @@ export default function ProductTour() {
     if (!playing) return;
     timerRef.current = setInterval(() => {
       setIndex((i) => (i + 1) % stops.length);
+      setMoved(true);
     }, AUTOPLAY_MS);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -926,7 +932,7 @@ export default function ProductTour() {
           {stops.map((s, i) => (
             <Fragment key={s.id}>
               {(i === 0 || stops[i - 1].module !== s.module) && (
-                <div className="hidden lg:block px-1 pt-3 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted/70 first:pt-0">
+                <div className="hidden lg:block px-1 pt-3 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted first:pt-0">
                   {s.module}
                 </div>
               )}
@@ -962,13 +968,13 @@ export default function ProductTour() {
         {/* Caption + controls sit above the frame so title and screen are
             always on screen together, even on a laptop */}
         <div className="mb-5 grid md:grid-cols-[1fr_auto] gap-4 items-start">
-          <div key={stop.id} className="tour-fade-up">
+          <div key={stop.id} className={moved ? "tour-fade-up" : undefined}>
             <div className="text-xs font-semibold uppercase tracking-wider text-primary">
               {stop.module} · Step {index + 1} of {stops.length}
             </div>
-            <h3 className="mt-1 text-xl sm:text-2xl font-bold text-foreground">
+            <h2 className="mt-1 text-xl sm:text-2xl font-bold text-foreground">
               {stop.title}
-            </h3>
+            </h2>
             <p className="mt-1.5 text-muted leading-relaxed max-w-2xl">
               {stop.description}
             </p>
@@ -1035,8 +1041,8 @@ export default function ProductTour() {
           >
             {/* Only the current screen and its neighbours are mounted, so the
                 page never downloads all 35 screens at once. The neighbours are
-                preloaded for the crossfade; each WebP is ~50 KB and stays in
-                the browser cache once seen. */}
+                preloaded for the crossfade, at low priority so they never
+                hold up the visible one, and stay in the browser cache. */}
             {stops.map((s, i) => {
               const near =
                 Math.abs(i - index) <= 1 ||
@@ -1046,11 +1052,12 @@ export default function ProductTour() {
               return (
                 <img
                   key={s.id}
-                  src={s.image}
+                  {...screenshotSources(s.image)}
                   alt={`Deetzo — ${s.title}`}
                   width={1600}
                   height={914}
                   decoding="async"
+                  fetchPriority={i === index ? "high" : "low"}
                   className={`pointer-events-none absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-500 ease-out ${
                     i === index ? "opacity-100 scale-100" : "opacity-0 scale-[1.02]"
                   }`}
@@ -1109,7 +1116,7 @@ export default function ProductTour() {
         {/* What to notice on this screen */}
         <ul
           key={`${stop.id}-highlights`}
-          className="tour-fade-up mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2"
+          className={`${moved ? "tour-fade-up " : ""}mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2`}
         >
           {stop.highlights.map((h) => (
             <li key={h} className="flex items-center gap-2 text-sm text-muted">

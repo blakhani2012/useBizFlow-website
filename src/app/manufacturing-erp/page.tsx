@@ -10,6 +10,7 @@ import {
   IndustryPriceCard,
   IndustrySteps,
 } from "@/components/IndustrySections";
+import { screenshotSources } from "@/lib/screenshots";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 import {
   addOnPlans,
@@ -224,7 +225,7 @@ export default function ManufacturingErpPage() {
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-white lg:order-2">
               <img
-                src="/screenshots/capture-v3/inspections.webp"
+                {...screenshotSources("/screenshots/capture-v3/inspections.webp")}
                 alt="Deetzo inspection worklist showing each inspection's item, source purchase order, sample size and status"
                 width={1600}
                 height={914}

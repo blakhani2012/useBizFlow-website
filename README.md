@@ -129,8 +129,10 @@ where the exporter already gets the name right.
 Raw captures from `scripts/capture-app-screens.js` (3010x1720) live in
 `screenshots-src/capture-v3/`, outside `public/`, so they never ship.
 `python3 scripts/optimize-assets.py screens` builds the 1600 px WebP the site
-serves into `public/screenshots/capture-v3/`, and applies the privacy
-redactions on the way. Pages reference the `.webp`, never a `.png`.
+serves, and a 960 px copy for phones, into `public/screenshots/capture-v3/`, and
+applies the privacy redactions on the way. Pages reference the `.webp`, never a
+`.png`, and spread `screenshotSources()` from `src/lib/screenshots.ts` on the
+`<img>` so each device gets the right size.
 
 Because this is a static export, `output: "export"` forces
 `images.unoptimized`: **whatever is committed is exactly what ships**. Always

@@ -129,12 +129,12 @@ export default function AboutPage() {
                   { icon: Zap, term: "Seven modules", detail: "CRM, inventory, sales, purchases, production, tasks and books." },
                   { icon: Users, term: "Shaped with", detail: "Pilot customers in manufacturing, trading and services." },
                 ].map((item) => (
-                  <div key={item.term} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                    <item.icon className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-                    <div>
-                      <dt className="text-sm font-semibold text-foreground">{item.term}</dt>
-                      <dd className="text-sm text-muted mt-0.5">{item.detail}</dd>
-                    </div>
+                  <div key={item.term} className="relative py-4 pl-10 first:pt-0 last:pb-0">
+                    <dt className="text-sm font-semibold text-foreground">
+                      <item.icon className="absolute left-0 mt-0.5 h-6 w-6 text-primary" />
+                      {item.term}
+                    </dt>
+                    <dd className="text-sm text-muted mt-0.5">{item.detail}</dd>
                   </div>
                 ))}
               </dl>

@@ -445,11 +445,11 @@ function ContactPageInner() {
 
                       <p className="text-xs text-center text-muted">
                         By submitting this form, you agree to our{" "}
-                        <Link href="/privacy" className="text-primary hover:underline">
+                        <Link href="/privacy" className="text-primary underline hover:no-underline">
                           Privacy Policy
                         </Link>{" "}
                         and{" "}
-                        <Link href="/terms" className="text-primary hover:underline">
+                        <Link href="/terms" className="text-primary underline hover:no-underline">
                           Terms of Service
                         </Link>
                         .
