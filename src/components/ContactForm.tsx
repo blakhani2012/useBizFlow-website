@@ -87,7 +87,7 @@ function ContactPageInner() {
   const [interest, setInterest] = useState(searchParams.get("interest") ?? "");
   const [message, setMessage] = useState(
     modulesParam
-      ? `Hi, I'd like a demo of Deetzo. We're interested in these modules: ${modulesParam}.`
+      ? `Hi, I'd like a demo of Deetzo. We're interested in: ${modulesParam}.`
       : ""
   );
 
@@ -98,7 +98,7 @@ function ContactPageInner() {
     const industry = searchParams.get("industry");
     if (modules) {
       setMessage(
-        `Hi, I'd like a demo of Deetzo. We're interested in these modules: ${modules}.`
+        `Hi, I'd like a demo of Deetzo. We're interested in: ${modules}.`
       );
     } else if (industry) {
       setMessage(

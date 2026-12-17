@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 
-const title = "Pricing — Pay Only for the Modules You Use | Deetzo";
+const title = "Pricing — Basic, Pro and Business Plans | Deetzo";
 const description =
-  "No fixed plans. Pick the modules your business needs, book a free demo, and get a quote tailored to your team size and workflow.";
-const ogImageAlt = "Deetzo pricing — pay only for the modules you use";
+  "Basic is ₹2,500 a month for up to 10 users and Pro is ₹9,800 for up to 50. Add modules as you grow, or ask about Business. Prices exclude GST.";
+const ogImageAlt = "Deetzo pricing — Basic, Pro and Business plans";
 
 export const metadata: Metadata = {
   title,

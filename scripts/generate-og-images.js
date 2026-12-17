@@ -110,10 +110,10 @@ const ROUTES = [
   {
     file: "pricing.png",
     eyebrow: "PRICING",
-    headline: ["Pay only for the", "modules you use"],
+    headline: ["Simple plans, add", "what you need"],
     subline: [
-      "No fixed plans. Pick the modules your business needs",
-      "and get a quote built around your team.",
+      "Basic, Pro and Business. Add modules as you grow,",
+      "and pay monthly, quarterly or yearly.",
     ],
   },
   {
