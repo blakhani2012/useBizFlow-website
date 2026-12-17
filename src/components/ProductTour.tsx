@@ -1026,7 +1026,7 @@ export default function ProductTour() {
               </div>
             </div>
             {hotspots.length > 0 && (
-              <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-muted">
+              <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
                 <MousePointerClick className="h-3.5 w-3.5 text-primary" />
                 Pulsing dots jump to related screens
               </div>
