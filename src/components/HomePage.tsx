@@ -165,7 +165,7 @@ const testimonials = [
   },
   {
     quote:
-      "Our sales team loves the CRM pipeline view. Lead scoring and automation have improved our conversion rate.",
+      "Our sales team works the CRM pipeline every day. Lead scoring and the next follow-up sit on the same board as the quote.",
     who: "Sales head",
     where: "Services pilot · early-access customer",
   },
@@ -187,9 +187,10 @@ export default function HomePage() {
                 Run your entire business from one place
               </h1>
               <p className="mt-6 text-lg text-muted max-w-xl leading-relaxed">
-                CRM, inventory, sales, purchases, production control, books and
-                tasks, integrated in one platform built for growing Indian
-                businesses.
+                Deetzo is ERP software for growing Indian businesses. It runs
+                CRM, inventory, GST invoicing, purchases, production and
+                quality, books and tasks in one platform, on web, iOS and
+                Android.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
                 <Link
