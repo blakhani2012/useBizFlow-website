@@ -72,10 +72,10 @@ const sections: {
   {
     heading: "4. Fees",
     body: [
-      `Deetzo is sold as three plans. Basic costs ${formatRupees(basic.monthly)} a month and includes up to ${basic.users} users. Pro costs ${formatRupees(pro.monthly)} a month and includes up to ${pro.users} users. Each extra user on Basic or Pro costs ${formatRupees(EXTRA_USER_MONTHLY)} a month. Business includes every module and is priced per user, by quote.`,
+      `Deetzo is sold as three plans. Basic costs ${formatRupees(basic.monthly)} a month and includes up to ${basic.users} users. Pro costs ${formatRupees(pro.monthly)} a month and includes up to ${pro.users} users. Each extra user on Basic or Pro costs ${formatRupees(EXTRA_USER_MONTHLY)} a month. The Customize plan is priced by quote, based on your team size, the modules you choose, and the customization you need.`,
       "You can add modules to Basic or Pro at the prices on our pricing page. A module added partway through a billing period is charged only for the days left in it, and then renews with your plan.",
       "You can pay monthly, quarterly, or yearly, and you pay for the whole period at the start. Quarterly and yearly prices are on our pricing page.",
-      `All prices are in Indian rupees and exclude ${GST_PERCENT}% GST. Industry customization, integrations, and data migration are quoted separately. If you have a quote or order form from us, the fees, billing cycle, and any trial period set out in it apply.`,
+      `All prices are in Indian rupees and exclude ${GST_PERCENT}% GST. On Basic and Pro, customization, integrations, and data migration are quoted separately. If you have a quote or order form from us, the fees, billing cycle, and any trial period set out in it apply.`,
     ],
     link: { href: "/pricing", label: "See current plans and module prices" },
   },

@@ -8,7 +8,13 @@
  * from `pageStructuredData` so search engines can tell pages apart.
  */
 
-import { addOnPlans, formatRupees, priceSummary } from "@/lib/pricing";
+import {
+  addOnPlans,
+  formatRupees,
+  priceSummary,
+  pricingPageDescription,
+  pricingPageTitle,
+} from "@/lib/pricing";
 import { PHONE_E164, socialLinks } from "@/lib/social";
 
 const SITE_URL = "https://deetzo.com";
@@ -293,9 +299,8 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
   "/pricing": pageGraph({
     type: "WebPage",
     path: "/pricing",
-    name: "Pricing — Basic, Pro and Business Plans | Deetzo",
-    description:
-      "Basic is ₹2,500 a month for up to 10 users and Pro is ₹9,800 for up to 50. Add modules as you grow, or ask about Business. Prices exclude GST.",
+    name: pricingPageTitle,
+    description: pricingPageDescription,
     about: "software",
     image: { url: "/og/pricing.png", width: 1200, height: 630 },
     crumb: "Pricing",

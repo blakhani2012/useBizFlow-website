@@ -39,7 +39,7 @@ import {
 } from "@/lib/pricing";
 
 const planCards: {
-  id: AddOnPlanId | "business";
+  id: AddOnPlanId | "customize";
   name: string;
   tagline: string;
   team: string;
@@ -68,17 +68,49 @@ const planCards: {
     ],
   },
   {
-    id: "business",
-    name: "Business",
-    tagline: "Every module, priced per user",
+    id: "customize",
+    name: "Customize",
+    tagline: "Deetzo set up around how you work",
     team: "Any team size",
     bullets: [
-      "Everything in Pro",
-      "Manufacturing & Quality",
-      "HR & Payroll",
-      "Campaigns & Email Sync",
-      "AI Assistant",
+      "Everything in Pro, plus any other module",
+      "Your own fields, forms and approval steps",
+      "Quotations and invoices in your format",
+      "Integrations with your other systems",
+      "Custom screens and reports",
+      "Your data moved in for you",
     ],
+  },
+];
+
+/** What the Customize plan covers, for the section its card links to. */
+const customizations = [
+  {
+    title: "Fields and forms",
+    detail: "Add the details your team records, and hide the fields it doesn't use.",
+  },
+  {
+    title: "Approvals and alerts",
+    detail:
+      "Set who approves purchases, and which tasks and alerts Deetzo creates for you.",
+  },
+  {
+    title: "Document formats",
+    detail:
+      "Quotations, orders and invoices with your layout, wording and letterhead.",
+  },
+  {
+    title: "Integrations",
+    detail: "Connect your website, attendance machines or other software.",
+  },
+  {
+    title: "Custom screens and reports",
+    detail: "If your process needs something Deetzo doesn't have, we can build it.",
+  },
+  {
+    title: "Data migration",
+    detail:
+      "We move your items, customers and suppliers in from Excel or your current system.",
   },
 ];
 
@@ -105,7 +137,7 @@ const faqs = [
   },
   {
     q: "What if my team outgrows the plan?",
-    a: `Add extra users for ${formatRupees(EXTRA_USER_MONTHLY)} per user a month. Basic includes ${addOnPlans.basic.users} users and Pro includes ${addOnPlans.pro.users}. From ${proCheaperFrom} users, Pro costs less than Basic with extra users. Business has no user limit.`,
+    a: `Add extra users for ${formatRupees(EXTRA_USER_MONTHLY)} per user a month. Basic includes ${addOnPlans.basic.users} users and Pro includes ${addOnPlans.pro.users}. From ${proCheaperFrom} users, Pro costs less than Basic with extra users. The Customize plan has no user limit.`,
   },
   {
     q: "Do I save by paying for longer?",
@@ -120,12 +152,12 @@ const faqs = [
     a: "Quotations come with the CRM module. Add CRM to Basic for ₹1,000 a month, or choose Pro, which includes it.",
   },
   {
-    q: "How is Business priced?",
-    a: "Per user, with every module included. Tell us your team size and we will send a quote.",
+    q: "How is the Customize plan priced?",
+    a: "By quote. The price depends on your team size, the modules you need and the work to customize Deetzo. We agree it with you before we start.",
   },
   {
-    q: "Are setup work and integrations included?",
-    a: "Industry customization, integrations and data migration are quoted separately.",
+    q: "Are customization and integrations included?",
+    a: "They are part of your quote on the Customize plan. On Basic and Pro, customization, integrations and data migration are quoted separately.",
   },
 ];
 
@@ -205,7 +237,7 @@ export default function PricingPage() {
 
           <div className="mt-12 grid gap-8 lg:grid-cols-3 lg:gap-6">
             {planCards.map((card) => {
-              const addOnPlan = card.id === "business" ? null : card.id;
+              const addOnPlan = card.id === "customize" ? null : card.id;
               const monthly = addOnPlan ? addOnPlans[addOnPlan].monthly : 0;
               return (
                 <div
@@ -247,7 +279,7 @@ export default function PricingPage() {
                       <>
                         <p className="text-4xl font-bold text-foreground">Contact us</p>
                         <p className="mt-2 text-sm text-muted">
-                          Price depends on your team size
+                          Price depends on your team and your needs
                         </p>
                       </>
                     )}
@@ -283,7 +315,7 @@ export default function PricingPage() {
                               period,
                               addOnPlan === plan ? teamSize : undefined
                             )
-                          : contactHref("Business plan")
+                          : contactHref("Customize plan")
                       }
                       className={`flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors ${
                         card.tag
@@ -295,7 +327,7 @@ export default function PricingPage() {
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <p className="mt-3 min-h-5 text-center text-sm text-muted">
-                      {addOnPlan && (
+                      {addOnPlan ? (
                         <a
                           href="#add-modules"
                           onClick={() => choosePlan(addOnPlan)}
@@ -303,6 +335,13 @@ export default function PricingPage() {
                         >
                           Add any module from{" "}
                           {formatRupees(periodPrice(cheapestAddOn, period))}/{period}
+                        </a>
+                      ) : (
+                        <a
+                          href="#customize"
+                          className="underline-offset-4 hover:text-primary hover:underline"
+                        >
+                          See what we can customize
                         </a>
                       )}
                     </p>
@@ -534,8 +573,42 @@ export default function PricingPage() {
         </div>
       </section>
 
+      {/* Customize plan */}
+      <section id="customize" className="scroll-mt-16 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <div>
+              <h2 className="text-3xl font-bold text-foreground">
+                Customize Deetzo for your business
+              </h2>
+              <p className="mt-4 text-muted leading-relaxed">
+                On the Customize plan, we set up Deetzo around your process, so
+                your team doesn&apos;t have to change how it works. Tell us what
+                you need, and we agree the work and the price with you before we
+                start.
+              </p>
+              <Link
+                href={contactHref("Customize plan")}
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
+              >
+                Tell us what you need
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <dl className="grid content-start gap-x-10 gap-y-6 sm:grid-cols-2">
+              {customizations.map((c) => (
+                <div key={c.title} className="border-t border-slate-200 pt-4">
+                  <dt className="text-base font-semibold text-foreground">{c.title}</dt>
+                  <dd className="mt-1.5 text-sm text-muted leading-relaxed">{c.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* Included in every plan */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <h2 className="mb-10 text-center text-3xl font-bold text-foreground">

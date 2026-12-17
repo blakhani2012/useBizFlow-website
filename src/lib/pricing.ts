@@ -41,11 +41,11 @@ export const addOnPlans: Record<
   AddOnPlanId,
   { name: string; monthly: number; users: number; includes: ModuleId[] }
 > = {
-  basic: { name: "Basic", monthly: 2500, users: 10, includes: [] },
+  basic: { name: "Basic", monthly: 2500, users: 5, includes: [] },
   pro: {
     name: "Pro",
     monthly: 9800,
-    users: 50,
+    users: 20,
     includes: ["crm", "projects", "books", "reports"],
   },
 };
@@ -223,6 +223,10 @@ export function enquiryHref(
   ];
   return contactHref(items.join(", "));
 }
+
+/** Title and description of /pricing, shared by its metadata and structured data. */
+export const pricingPageTitle = "Pricing — Basic, Pro and Customize Plans | Deetzo";
+export const pricingPageDescription = `Basic is ${formatRupees(addOnPlans.basic.monthly)} a month for up to ${addOnPlans.basic.users} users and Pro is ${formatRupees(addOnPlans.pro.monthly)} for up to ${addOnPlans.pro.users}. Or we customize Deetzo for your business. Prices exclude GST.`;
 
 export const contactHref = (modules: string) =>
   `/contact?interest=${encodeURIComponent("Custom Pricing")}&modules=${encodeURIComponent(modules)}`;
