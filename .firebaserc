@@ -12,6 +12,13 @@
           "usebizflow-redirect"
         ]
       }
+    },
+    "deetzo-prod": {
+      "hosting": {
+        "website": [
+          "deetzo-website"
+        ]
+      }
     }
   },
   "etags": {}
