@@ -49,6 +49,8 @@ REDACTIONS = {
     # Balance sheet — headline totals, then the Assets and Liabilities amounts.
     # Structure, account names and the tab bar stay legible; the money does not.
     "books": [(16, 26.0, 62, 4.0), (47, 47, 10, 53), (87, 47, 11, 53)],
+    # First row — a real company's name inside the product name.
+    "work-orders": [(40.6, 41.7, 4.0, 2.0)],
 }
 
 # Sep 2026 redesign: list rows now print the party's phone number as a muted
