@@ -15,7 +15,7 @@ import {
   cheapestFor,
   contactHref,
   enquiryHref,
-  formatRupees,
+  formatPrice,
   moduleName,
   onlinePlans,
   periodBadge,
@@ -29,12 +29,13 @@ const list = (items: string[]) =>
 
 /** "From ₹3,700 a month + GST for up to 10 users" */
 export function LiveFrom({ modules }: { modules: string[] }) {
-  const best = cheapestFor(useLivePlans(), modules);
+  const data = useLivePlans();
+  const best = cheapestFor(data, modules);
   if (!best) return <>Priced for your team</>;
   return (
     <>
-      From {formatRupees(best.summary.subtotal)} a month + GST for up to{" "}
-      {best.plan.users} users
+      From {formatPrice(best.summary.subtotal, data.currency)} a month
+      {data.gstPercent > 0 && " + GST"} for up to {best.plan.users} users
     </>
   );
 }
@@ -45,18 +46,20 @@ export function LiveCostAnswer({ modules }: { modules: string[] }) {
   const best = cheapestFor(data, modules);
   if (!best) return <>Contact us for a price for your team.</>;
   const { plan, summary } = best;
+  const money = (n: number) => formatPrice(n, data.currency);
   const parts = [
-    `the ${plan.name} plan at ${formatRupees(summary.planPrice)}`,
-    ...summary.lines.map((l) => `${moduleName(l.id)} at ${formatRupees(l.price)}`),
+    `the ${plan.name} plan at ${money(summary.planPrice)}`,
+    ...summary.lines.map((l) => `${moduleName(l.id)} at ${money(l.price)}`),
   ];
   const extraUser = priceOf(plan.extraUser, "month");
   const yearly = periodBadge(data, "year");
   return (
     <>
-      {formatRupees(summary.subtotal)} a month plus GST for up to {plan.users} users:{" "}
+      {money(summary.subtotal)} a month{data.gstPercent > 0 && " plus GST"} for up to{" "}
+      {plan.users} users:{" "}
       {list(parts)}.
       {extraUser !== undefined &&
-        ` Extra users are ${formatRupees(extraUser)} each a month.`}
+        ` Extra users are ${money(extraUser)} each a month.`}
       {yearly && ` Pay yearly: ${yearly.replace(/^S/, "s")}.`}
     </>
   );
@@ -68,8 +71,11 @@ export function LiveModulePrice({ id, before = "", after = "" }: {
   before?: string;
   after?: string;
 }) {
-  const price = cheapestAddOn(useLivePlans(), id);
-  return price === undefined ? null : <>{before}{formatRupees(price)}{after}</>;
+  const data = useLivePlans();
+  const price = cheapestAddOn(data, id);
+  return price === undefined ? null : (
+    <>{before}{formatPrice(price, data.currency)}{after}</>
+  );
 }
 
 function cheapestAddOn(data: ReturnType<typeof useLivePlans>, id: string) {
@@ -81,11 +87,12 @@ function cheapestAddOn(data: ReturnType<typeof useLivePlans>, id: string) {
 
 /** ", which is ₹500 a month on Basic and included in Pro" */
 export function LiveModuleWhere({ id }: { id: string }) {
-  const plans = onlinePlans(useLivePlans());
+  const data = useLivePlans();
+  const plans = onlinePlans(data);
   const parts = [
     ...plans.flatMap((p) => {
       const price = priceOf(p.addOns[id], "month");
-      return price === undefined ? [] : [`${formatRupees(price)} a month on ${p.name}`];
+      return price === undefined ? [] : [`${formatPrice(price, data.currency)} a month on ${p.name}`];
     }),
     ...plans.filter((p) => p.modules.includes(id)).map((p) => `included in ${p.name}`),
   ];
@@ -113,11 +120,13 @@ export function LivePriceCard({
       <IndustryPriceCard
         rows={[{ label: list(modules.map(moduleName)), price: "" }]}
         total="Contact us"
+        beforeGst={data.gstPercent > 0}
         askHref={contactHref(list(modules.map(moduleName)))}
       />
     );
   }
   const { plan, summary } = best;
+  const money = (n: number) => formatPrice(n, data.currency);
   const next = bigger
     ? onlinePlans(data).find(
         (p) =>
@@ -135,22 +144,23 @@ export function LivePriceCard({
         {
           label: `${plan.name} plan, up to ${plan.users} users`,
           note: list([...plan.modules, ...ALWAYS_INCLUDED].map(moduleName)),
-          price: formatRupees(summary.planPrice),
+          price: money(summary.planPrice),
         },
         ...summary.lines.map((l) => ({
           label: moduleName(l.id),
           note: notes[l.id],
-          price: formatRupees(l.price),
+          price: money(l.price),
         })),
       ]}
-      total={formatRupees(summary.subtotal)}
+      total={money(summary.subtotal)}
+      beforeGst={data.gstPercent > 0}
       askHref={enquiryHref(plan, modules, "month")}
     >
       {next && (
         <p className="mt-4 text-sm text-muted leading-relaxed">
           Bigger team? {next.name} includes all of this
           {more?.length ? ` plus ${list(more.map(moduleName))}` : ""}, for up to{" "}
-          {next.users} users, at {formatRupees(priceOf(next.prices, "month")!)} a
+          {next.users} users, at {money(priceOf(next.prices, "month")!)} a
           month.
         </p>
       )}
@@ -161,11 +171,15 @@ export function LivePriceCard({
 
 /** "Plans from ₹2,500 a month + GST" */
 export function LivePlansFrom() {
-  const prices = onlinePlans(useLivePlans())
+  const data = useLivePlans();
+  const prices = onlinePlans(data)
     .map((p) => priceOf(p.prices, "month"))
     .filter((n): n is number => n !== undefined);
   return prices.length ? (
-    <>Plans from {formatRupees(Math.min(...prices))} a month + GST</>
+    <>
+      Plans from {formatPrice(Math.min(...prices), data.currency)} a month
+      {data.gstPercent > 0 && " + GST"}
+    </>
   ) : (
     <>A plan to fit your team</>
   );
@@ -173,7 +187,8 @@ export function LivePlansFrom() {
 
 /** The plans as schema.org offers, on the pricing page only, so they never disagree with it. */
 export function LiveOffers() {
-  const offers = onlinePlans(useLivePlans()).flatMap((plan) => {
+  const data = useLivePlans();
+  const offers = onlinePlans(data).flatMap((plan) => {
     const price = priceOf(plan.prices, "month");
     return price === undefined
       ? []
@@ -184,11 +199,11 @@ export function LiveOffers() {
             description: `Up to ${plan.users} users, billed monthly`,
             url: "https://deetzo.com/pricing",
             price,
-            priceCurrency: "INR",
+            priceCurrency: data.currency,
             priceSpecification: {
               "@type": "UnitPriceSpecification",
               price,
-              priceCurrency: "INR",
+              priceCurrency: data.currency,
               // UN/CEFACT code for a month.
               unitCode: "MON",
               valueAddedTaxIncluded: false,

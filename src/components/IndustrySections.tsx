@@ -185,11 +185,13 @@ export function IndustryCapabilities({
 export function IndustryPriceCard({
   rows,
   total,
+  beforeGst,
   askHref,
   children,
 }: {
   rows: { label: string; note?: string; price: string }[];
   total: string;
+  beforeGst: boolean;
   askHref: string;
   children?: React.ReactNode;
 }) {
@@ -209,7 +211,9 @@ export function IndustryPriceCard({
           </div>
         ))}
         <div className="flex items-baseline justify-between gap-4 border-t border-slate-200 pt-4">
-          <dt className="font-semibold text-foreground">Per month, before GST</dt>
+          <dt className="font-semibold text-foreground">
+            Per month{beforeGst && ", before GST"}
+          </dt>
           <dd className="text-2xl font-bold text-foreground">{total}</dd>
         </div>
       </dl>
