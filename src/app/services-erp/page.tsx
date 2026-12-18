@@ -7,29 +7,16 @@ import {
   IndustryFaq,
   IndustryHero,
   industryMetadata,
-  IndustryPriceCard,
   IndustrySteps,
 } from "@/components/IndustrySections";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
-import {
-  addOnPlans,
-  addOns,
-  enquiryHref,
-  EXTRA_USER_MONTHLY,
-  formatRupees,
-  priceSummary,
-  type ModuleId,
-} from "@/lib/pricing";
+import { LiveCostAnswer, LiveFrom, LiveModulePrice, LivePriceCard } from "@/components/LivePrices";
 
-// Prices come from src/lib/pricing.ts, so this page follows the pricing page.
-const { basic, pro } = addOnPlans;
-const modules: ModuleId[] = ["crm", "projects"];
-const fromPrice = formatRupees(priceSummary("basic", modules, "month").subtotal);
-const monthly = (id: ModuleId) =>
-  formatRupees(addOns.find((a) => a.id === id)!.monthly);
+// What this page is priced for; the prices are live (LivePrices.tsx).
+const modules = ["sales", "crm", "projects"];
 
 const title = "ERP Software for Service Companies in India | Deetzo";
-const description = `ERP for Indian service companies: quotations, projects, timesheets, support requests, GST invoices and repeat AMC billing. From ${fromPrice} a month + GST.`;
+const description = `ERP for Indian service companies: quotations, projects, timesheets, support requests, GST invoices and repeat AMC billing.`;
 
 export const metadata: Metadata = industryMetadata(
   "/services-erp",
@@ -101,7 +88,12 @@ const capabilities = [
   },
   {
     title: "Attendance and expense claims",
-    detail: `Add the HR module for attendance, leave and staff expense claims, at ${monthly("hr")} a month.`,
+    detail: (
+      <>
+        Add the HR module for attendance, leave and staff expense claims
+        <LiveModulePrice id="hr" before=", at " after=" a month" />.
+      </>
+    ),
   },
 ];
 
@@ -135,7 +127,7 @@ const caseLimits = [
 const faqs = [
   {
     q: "How much does ERP cost for a service company?",
-    a: `${fromPrice} a month plus GST for up to ${basic.users} users: the Basic plan at ${formatRupees(basic.monthly)}, CRM at ${monthly("crm")} and Projects at ${monthly("projects")}. Extra users are ${formatRupees(EXTRA_USER_MONTHLY)} each a month. Pay yearly and you get 12 months for the price of 10.`,
+    a: <LiveCostAnswer modules={modules} />,
   },
   {
     q: "Can AMC invoices go out on their own?",
@@ -151,7 +143,15 @@ const faqs = [
   },
   {
     q: "Can we run payroll and accounts in Deetzo too?",
-    a: `Yes, as add-ons. Books & Accounting is ${monthly("books")} a month. Payroll is ${monthly("payroll")} and needs the HR module, which is ${monthly("hr")}.`,
+    a: (
+      <>
+        Yes, as add-ons. Books &amp; Accounting
+        <LiveModulePrice id="books" before=" is " after=" a month" />. Payroll
+        <LiveModulePrice id="payroll" before=" is " after=" and" /> needs the HR
+        module
+        <LiveModulePrice id="hr" before=", which is " />.
+      </>
+    ),
   },
 ];
 
@@ -163,7 +163,7 @@ export default function ServicesErpPage() {
       <IndustryHero
         title="ERP software for service companies"
         intro="Deetzo takes a job from the first enquiry to the paid invoice. Quotations, projects, hours, support requests and GST billing are in one system, linked to the same customer."
-        price={`From ${fromPrice} a month + GST for up to ${basic.users} users`}
+        price={<LiveFrom modules={modules} />}
         demoHref={demoHref}
         tour={{ href: "/demo#projects", label: "See the project screen" }}
         image={{
@@ -280,33 +280,14 @@ export default function ServicesErpPage() {
       <section className="border-y border-slate-200 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-            <IndustryPriceCard
-              rows={[
-                {
-                  label: `Basic plan, up to ${basic.users} users`,
-                  note: "Sales and GST invoicing, inventory, purchases, tasks and documents",
-                  price: formatRupees(basic.monthly),
-                },
-                {
-                  label: "CRM",
-                  note: "Leads, follow-ups, quotations and support requests",
-                  price: monthly("crm"),
-                },
-                {
-                  label: "Projects",
-                  note: "Projects, milestones, timesheets and issues",
-                  price: monthly("projects"),
-                },
-              ]}
-              total={fromPrice}
-              askHref={enquiryHref("basic", modules, "month")}
-            >
-              <p className="mt-4 text-sm text-muted leading-relaxed">
-                Bigger team? Pro includes all of this plus Books &amp; Accounting and
-                Advanced Reports, for up to {pro.users} users, at{" "}
-                {formatRupees(pro.monthly)} a month.
-              </p>
-            </IndustryPriceCard>
+            <LivePriceCard
+              modules={modules}
+              notes={{
+                crm: "Leads, follow-ups, quotations and support requests",
+                projects: "Projects, milestones, timesheets and issues",
+              }}
+              bigger
+            />
             <div>
               <h2 className="text-2xl font-bold text-foreground">Who it suits</h2>
               <p className="mt-4 text-muted leading-relaxed">

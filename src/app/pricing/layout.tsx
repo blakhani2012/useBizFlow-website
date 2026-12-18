@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
+import { LiveOffers } from "@/components/LivePrices";
 
 const title = "Pricing — Basic, Pro and Business Plans | Deetzo";
 const description =
-  "Basic is ₹2,500 a month for up to 10 users and Pro is ₹9,800 for up to 50. Add modules as you grow, or ask about Business. Prices exclude GST.";
+  "See what each Deetzo plan includes and costs. Pay monthly, quarterly or yearly, and add users and modules as you grow.";
 const ogImageAlt = "Deetzo pricing — Basic, Pro and Business plans";
 
 export const metadata: Metadata = {
@@ -45,6 +46,7 @@ export default function PricingLayout({
   return (
     <>
       <JsonLd id="page-structured-data" data={pageStructuredData["/pricing"]} />
+      <LiveOffers />
       {children}
     </>
   );

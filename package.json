@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/fetch-plans.mjs",
     "build": "next build",
     "postbuild": "node scripts/fix-export-segment-paths.js",
     "start": "next start",
