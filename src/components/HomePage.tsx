@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   PlayCircle,
 } from "lucide-react";
-import { addOnPlans, formatRupees } from "@/lib/pricing";
+import { LivePlansFrom } from "@/components/LivePrices";
 
 const modules = [
   {
@@ -131,7 +131,7 @@ const facts = [
   "Seven modules, switch on only what you need",
   "Web, iOS and Android from one login",
   "GST invoices, proformas and challans as PDFs",
-  `Plans from ${formatRupees(addOnPlans.basic.monthly)} a month + GST`,
+  <LivePlansFrom key="plans-from" />,
 ];
 
 const highlights = [
@@ -296,8 +296,8 @@ export default function HomePage() {
       <section className="bg-surface border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8">
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3">
-            {facts.map((fact) => (
-              <li key={fact} className="flex items-start gap-2.5 text-sm text-foreground">
+            {facts.map((fact, i) => (
+              <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
                 <CheckCircle2 className="h-4 w-4 mt-0.5 text-primary shrink-0" />
                 {fact}
               </li>
@@ -337,7 +337,7 @@ export default function HomePage() {
 
           <p className="mt-8">
             <a
-              href="https://erp.deetzo.com/academy/flows.html"
+              href="https://app.deetzo.com/academy/flows.html"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"

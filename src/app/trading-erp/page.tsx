@@ -7,27 +7,17 @@ import {
   IndustryFaq,
   IndustryHero,
   industryMetadata,
-  IndustryPriceCard,
   IndustrySteps,
 } from "@/components/IndustrySections";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
-import {
-  addOnPlans,
-  addOns,
-  enquiryHref,
-  EXTRA_USER_MONTHLY,
-  formatRupees,
-  type ModuleId,
-} from "@/lib/pricing";
+import { LiveCostAnswer, LiveFrom, LiveModulePrice, LiveModuleWhere, LivePriceCard } from "@/components/LivePrices";
+import { formatRupees } from "@/lib/pricing";
 
-// Prices come from src/lib/pricing.ts, so this page follows the pricing page.
-const basic = addOnPlans.basic;
-const fromPrice = formatRupees(basic.monthly);
-const monthly = (id: ModuleId) =>
-  formatRupees(addOns.find((a) => a.id === id)!.monthly);
+// What this page is priced for; the prices are live (LivePrices.tsx).
+const modules = ["sales", "inventory", "purchases"];
 
 const title = "Trading ERP Software for Wholesalers & Distributors | Deetzo";
-const description = `Trading ERP for Indian wholesalers, distributors and importers: stock, purchases, GST invoices, e-way bills and landed cost. From ${fromPrice} a month + GST.`;
+const description = `Trading ERP for Indian wholesalers, distributors and importers: stock, purchases, GST invoices, e-way bills and landed cost.`;
 
 export const metadata: Metadata = industryMetadata(
   "/trading-erp",
@@ -117,8 +107,8 @@ const landedTotal = costLines.reduce((sum, line) => sum + line.total, 0);
 const landedEach = landedTotal / pumps;
 const supplierEach = costLines[0].total / pumps;
 
-const oftenAdded: { id: ModuleId; what: string }[] = [
-  { id: "reports", what: "Advanced Reports: GST return figures, gross profit, dues by age" },
+const oftenAdded: { id: string; what: string }[] = [
+  { id: "reportsAdvanced", what: "Advanced Reports: GST return figures, gross profit, dues by age" },
   { id: "crm", what: "CRM: leads, follow-ups and quotations" },
   { id: "books", what: "Books & Accounting: ledger, P&L and balance sheet" },
 ];
@@ -126,11 +116,17 @@ const oftenAdded: { id: ModuleId; what: string }[] = [
 const faqs = [
   {
     q: "How much does trading ERP cost with Deetzo?",
-    a: `${fromPrice} a month plus GST for up to ${basic.users} users. That is the Basic plan, which includes sales, GST invoicing, inventory and purchases. Extra users are ${formatRupees(EXTRA_USER_MONTHLY)} each a month. Pay yearly and you get 12 months for the price of 10.`,
+    a: <LiveCostAnswer modules={modules} />,
   },
   {
     q: "Can I see which items and customers make money?",
-    a: `Yes. The gross profit report sets your sales against the cost of the goods, by item, customer, invoice or salesperson. It is part of Advanced Reports, which is ${monthly("reports")} a month on Basic and included in Pro.`,
+    a: (
+      <>
+        Yes. The gross profit report sets your sales against the cost of the goods,
+        by item, customer, invoice or salesperson. It is part of Advanced Reports
+        <LiveModuleWhere id="reportsAdvanced" />.
+      </>
+    ),
   },
   {
     q: "Does Deetzo prepare GST returns?",
@@ -154,7 +150,7 @@ export default function TradingErpPage() {
       <IndustryHero
         title="Trading ERP software for wholesalers and distributors"
         intro="Deetzo connects your purchases, stock, GST invoices, e-way bills and payments. The buyer, the store and the sales desk all work from the same stock figures."
-        price={`From ${fromPrice} a month + GST for up to ${basic.users} users`}
+        price={<LiveFrom modules={modules} />}
         demoHref={demoHref}
         tour={{ href: "/demo#inventory", label: "See the stock screens" }}
         image={{
@@ -313,17 +309,7 @@ export default function TradingErpPage() {
       <section className="border-y border-slate-200 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-            <IndustryPriceCard
-              rows={[
-                {
-                  label: `Basic plan, up to ${basic.users} users`,
-                  note: "Sales and GST invoicing, inventory, purchases, tasks and documents",
-                  price: fromPrice,
-                },
-              ]}
-              total={fromPrice}
-              askHref={enquiryHref("basic", [], "month")}
-            >
+            <LivePriceCard modules={modules}>
               <h3 className="mt-6 text-sm font-semibold text-foreground">
                 Often added, per month
               </h3>
@@ -332,12 +318,12 @@ export default function TradingErpPage() {
                   <div key={item.id} className="flex justify-between gap-4">
                     <dt className="text-muted">{item.what}</dt>
                     <dd className="whitespace-nowrap font-medium text-foreground">
-                      + {monthly(item.id)}
+                      <LiveModulePrice id={item.id} before="+ " />
                     </dd>
                   </div>
                 ))}
               </dl>
-            </IndustryPriceCard>
+            </LivePriceCard>
             <div>
               <h2 className="text-2xl font-bold text-foreground">Who it suits</h2>
               <p className="mt-4 text-muted leading-relaxed">
