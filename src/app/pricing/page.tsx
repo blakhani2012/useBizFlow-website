@@ -19,6 +19,7 @@ import {
 import AnimatedSection from "@/components/AnimatedSection";
 import { signUpHref, useLivePlans } from "@/lib/plans";
 import {
+  ALWAYS_INCLUDED,
   chargedAddOns,
   contactHref,
   enquiryHref,
@@ -150,6 +151,9 @@ export default function PricingPage() {
   const data = useLivePlans();
   const [wantedPeriod, setPeriod] = useState<BillingPeriod>("month");
   const [wantedPlan, setPlan] = useState<string | null>(null);
+  // The plan sold by quote has nothing to add up, so choosing it only moves the
+  // highlight and leaves the calculator as it was.
+  const [quotePicked, setQuotePicked] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   // What is typed in the team size box, which can be below the plan's included
   // users mid-typing. Null shows the included number; teamSize never goes below it.
@@ -162,7 +166,8 @@ export default function PricingPage() {
     ? wantedPeriod
     : (periods[0]?.id ?? "month");
   const sold = online.filter((p) => priceOf(p.prices, period) !== undefined);
-  const plan = sold.find((p) => p.planId === wantedPlan) ?? sold[0];
+  const plan =
+    sold.find((p) => p.planId === wantedPlan) ?? sold.find((p) => p.badge) ?? sold[0];
   const includedUsers = plan?.users ?? 1;
   const extraUser = priceOf(plan?.extraUser, period);
   const teamSize =
@@ -171,11 +176,18 @@ export default function PricingPage() {
       : Math.max(includedUsers, Number(teamInput));
   const charged = plan ? chargedAddOns(picked, plan) : [];
   const summary = plan && priceSummary(data, plan, picked, period, teamSize);
-  const listed = plan ? moduleOrder([...plan.modules, ...Object.keys(plan.addOns)]) : [];
+  const inPlanIds = plan ? [...moduleOrder(plan.modules), ...ALWAYS_INCLUDED] : [];
+  const listed = plan
+    ? [
+        ...inPlanIds,
+        ...moduleOrder(Object.keys(plan.addOns)).filter((id) => !inPlanIds.includes(id)),
+      ]
+    : [];
   const changeTeam = (by: number) =>
     setTeamInput(String(Math.min(9999, Math.max(includedUsers, teamSize + by))));
   const choosePlan = (id: string) => {
-    if (id === plan?.planId) return;
+    setQuotePicked(id === contact?.planId);
+    if (id === plan?.planId || id === contact?.planId) return;
     setPlan(id);
     setTeamInput(null);
   };
@@ -251,6 +263,7 @@ export default function PricingPage() {
           >
             {data.plans.map((card) => {
               const isOnline = card.saleMode === "online";
+              const chosen = (quotePicked && contact ? contact : plan) === card;
               const price = priceOf(card.prices, period);
               const extra = priceOf(card.extraUser, period);
               const saving = periodSaving(card.prices, period);
@@ -260,10 +273,10 @@ export default function PricingPage() {
               return (
                 <div
                   key={card.planId}
-                  className={`relative flex flex-col rounded-2xl bg-white p-8 ${
-                    card.badge
+                  className={`relative flex flex-col rounded-2xl bg-white p-8 transition-shadow ${
+                    chosen
                       ? "border border-primary ring-1 ring-primary shadow-lg shadow-primary/10"
-                      : "border border-slate-200"
+                      : "border border-slate-200 hover:border-primary/40"
                   }`}
                 >
                   {card.badge && (
@@ -271,7 +284,17 @@ export default function PricingPage() {
                       {card.badge}
                     </div>
                   )}
-                  <h2 className="text-2xl font-bold text-foreground">{card.name}</h2>
+                  <h2 className="text-2xl font-bold text-foreground">
+                    {/* Covers the whole card; the links below sit above it. */}
+                    <button
+                      type="button"
+                      aria-pressed={chosen}
+                      onClick={() => choosePlan(card.planId)}
+                      className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary/50"
+                    >
+                      {card.name}
+                    </button>
+                  </h2>
                   <p className="mt-1 text-sm text-muted">{card.tagline}</p>
 
                   <div className="mt-6 min-h-20">
@@ -334,8 +357,8 @@ export default function PricingPage() {
                             )
                           : contactHref(`${card.name} plan`)
                       }
-                      className={`flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors ${
-                        card.badge
+                      className={`relative z-10 flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors ${
+                        chosen
                           ? "bg-primary text-white hover:bg-primary-dark"
                           : "border border-slate-300 text-foreground hover:border-primary hover:text-primary"
                       }`}
@@ -348,7 +371,7 @@ export default function PricingPage() {
                         <a
                           href="#add-modules"
                           onClick={() => choosePlan(card.planId)}
-                          className="underline-offset-4 hover:text-primary hover:underline"
+                          className="relative z-10 underline-offset-4 hover:text-primary hover:underline"
                         >
                           Add any module from{" "}
                           {formatRupees(Math.min(...addOnPrices))}/{period}
@@ -357,7 +380,7 @@ export default function PricingPage() {
                       {card === contact && (
                         <a
                           href="#customize"
-                          className="underline-offset-4 hover:text-primary hover:underline"
+                          className="relative z-10 underline-offset-4 hover:text-primary hover:underline"
                         >
                           See what we can customize
                         </a>
@@ -466,7 +489,7 @@ export default function PricingPage() {
               </div>
               )}
               {listed.map((id) => {
-                const inPlan = plan.modules.includes(id);
+                const inPlan = inPlanIds.includes(id);
                 const isOn = inPlan || charged.includes(id);
                 const info = moduleInfo[id];
                 const price = priceOf(plan.addOns[id], period);

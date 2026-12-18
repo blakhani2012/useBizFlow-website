@@ -72,6 +72,8 @@ export const moduleInfo: Record<string, ModuleInfo> = {
     description: "Leads, follow-ups, contacts, quotations, cases, digital cards",
   },
   projects: { name: "Projects", description: "Projects and their tasks" },
+  tasks: { name: "Tasks", description: "Task board for your team's daily work" },
+  documents: { name: "Documents", description: "Document library for your files" },
   books: {
     name: "Books & Accounting",
     description: "Chart of accounts, journal, trial balance, P&L, balance sheet",
@@ -112,6 +114,9 @@ export const moduleInfo: Record<string, ModuleInfo> = {
     requires: "crm",
   },
 };
+
+/** In every plan, so the app does not list them in a plan's own modules. */
+export const ALWAYS_INCLUDED = ["tasks", "documents"];
 
 export const moduleName = (key: string) => moduleInfo[key]?.name ?? key;
 
