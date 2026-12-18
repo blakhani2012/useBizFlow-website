@@ -5,7 +5,8 @@
  * New sign-ups live in `deetzo-prod` (app.deetzo.com), so that project's
  * super-admin console is the one that sets what this site shows.
  */
-export const APP_URL = "https://app.deetzo.com";
+export const APP_URL =
+  process.env.NEXT_PUBLIC_APP_URL || "https://app.deetzo.com";
 
 const DEFAULT_PLANS_URL =
   "https://firestore.googleapis.com/v1/projects/deetzo-prod/databases/(default)/documents/platform_settings/plans";

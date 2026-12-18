@@ -112,7 +112,8 @@ Plans), and every page that quotes a price reads them from the app's public docu
 - Module names and descriptions are this site's copy: `moduleInfo` in `src/lib/pricing.ts`.
 - The plan names in the pricing page's title and share image are fixed text; change them by hand if a
   plan is renamed (`src/app/pricing/layout.tsx`, `src/components/JsonLd.tsx`, `scripts/generate-og-images.js`).
-- `NEXT_PUBLIC_PLANS_URL` points a local run at another document, such as the Firestore emulator.
+- `NEXT_PUBLIC_PLANS_URL` points a local run at another document, such as the Firestore emulator,
+  and `NEXT_PUBLIC_APP_URL` points its sign-up links at a local app.
 
 ## Development
 
