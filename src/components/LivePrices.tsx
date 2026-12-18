@@ -11,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import { IndustryPriceCard } from "@/components/IndustrySections";
 import { useLivePlans } from "@/lib/plans";
 import {
+  ALWAYS_INCLUDED,
   cheapestFor,
   contactHref,
   enquiryHref,
@@ -133,7 +134,7 @@ export function LivePriceCard({
       rows={[
         {
           label: `${plan.name} plan, up to ${plan.users} users`,
-          note: list([...plan.modules.map(moduleName), "Tasks", "Documents"]),
+          note: list([...plan.modules, ...ALWAYS_INCLUDED].map(moduleName)),
           price: formatRupees(summary.planPrice),
         },
         ...summary.lines.map((l) => ({

@@ -3,7 +3,7 @@
   "plans": [
     {
       "planId": "basic",
-      "version": 0,
+      "version": 2,
       "name": "Basic",
       "tagline": "Sell, buy and track stock in one place",
       "badge": "",
@@ -19,23 +19,44 @@
         "sales",
         "purchases"
       ],
-      "users": 5,
+      "users": 10,
       "prices": {
         "INR": {
-          "monthly": 2500,
           "quarterly": 7125,
+          "monthly": 2500,
           "annual": 25000
         }
       },
       "extraUser": {
         "INR": {
           "monthly": 500,
-          "quarterly": 1425,
-          "annual": 5000
+          "annual": 5000,
+          "quarterly": 1425
         }
       },
       "addOns": {
         "crm": {
+          "INR": {
+            "monthly": 1000,
+            "quarterly": 2850,
+            "annual": 10000
+          }
+        },
+        "manufacturing": {
+          "INR": {
+            "quarterly": 3420,
+            "annual": 12000,
+            "monthly": 1200
+          }
+        },
+        "reportsAdvanced": {
+          "INR": {
+            "monthly": 500,
+            "quarterly": 1425,
+            "annual": 5000
+          }
+        },
+        "payroll": {
           "INR": {
             "monthly": 1000,
             "quarterly": 2850,
@@ -49,67 +70,46 @@
             "annual": 10000
           }
         },
+        "books": {
+          "INR": {
+            "quarterly": 2280,
+            "annual": 8000,
+            "monthly": 800
+          }
+        },
         "campaigns": {
           "INR": {
-            "monthly": 1500,
+            "annual": 15000,
             "quarterly": 4275,
-            "annual": 15000
-          }
-        },
-        "manufacturing": {
-          "INR": {
-            "monthly": 1200,
-            "quarterly": 3420,
-            "annual": 12000
-          }
-        },
-        "emailSync": {
-          "INR": {
-            "monthly": 200,
-            "quarterly": 570,
-            "annual": 2000
-          }
-        },
-        "reportsAdvanced": {
-          "INR": {
-            "monthly": 500,
-            "quarterly": 1425,
-            "annual": 5000
+            "monthly": 1500
           }
         },
         "hr": {
           "INR": {
-            "monthly": 1000,
             "quarterly": 2850,
-            "annual": 10000
+            "annual": 10000,
+            "monthly": 1000
           }
         },
-        "payroll": {
+        "emailSync": {
           "INR": {
-            "monthly": 1000,
-            "quarterly": 2850,
-            "annual": 10000
-          }
-        },
-        "books": {
-          "INR": {
-            "monthly": 800,
-            "quarterly": 2280,
-            "annual": 8000
+            "quarterly": 570,
+            "monthly": 200,
+            "annual": 2000
           }
         },
         "ai": {
           "INR": {
-            "monthly": 500,
             "quarterly": 1425,
-            "annual": 5000
+            "annual": 5000,
+            "monthly": 500
           }
         }
       }
     },
     {
       "planId": "pro",
-      "version": 0,
+      "version": 2,
       "name": "Pro",
       "tagline": "Add CRM, projects and accounting",
       "badge": "Most popular",
@@ -134,75 +134,74 @@
       "prices": {
         "INR": {
           "monthly": 9800,
-          "quarterly": 27930,
-          "annual": 98000
+          "annual": 98000,
+          "quarterly": 27930
         }
       },
       "extraUser": {
         "INR": {
-          "monthly": 500,
+          "annual": 5000,
           "quarterly": 1425,
-          "annual": 5000
+          "monthly": 500
         }
       },
       "addOns": {
         "campaigns": {
           "INR": {
+            "annual": 15000,
             "monthly": 1500,
-            "quarterly": 4275,
-            "annual": 15000
+            "quarterly": 4275
+          }
+        },
+        "hr": {
+          "INR": {
+            "monthly": 1000,
+            "annual": 10000,
+            "quarterly": 2850
+          }
+        },
+        "ai": {
+          "INR": {
+            "annual": 5000,
+            "quarterly": 1425,
+            "monthly": 500
           }
         },
         "manufacturing": {
           "INR": {
-            "monthly": 1200,
             "quarterly": 3420,
+            "monthly": 1200,
             "annual": 12000
           }
         },
         "emailSync": {
           "INR": {
             "monthly": 200,
-            "quarterly": 570,
-            "annual": 2000
-          }
-        },
-        "hr": {
-          "INR": {
-            "monthly": 1000,
-            "quarterly": 2850,
-            "annual": 10000
+            "annual": 2000,
+            "quarterly": 570
           }
         },
         "payroll": {
           "INR": {
-            "monthly": 1000,
             "quarterly": 2850,
+            "monthly": 1000,
             "annual": 10000
-          }
-        },
-        "ai": {
-          "INR": {
-            "monthly": 500,
-            "quarterly": 1425,
-            "annual": 5000
           }
         }
       }
     },
     {
       "planId": "business",
-      "version": 0,
-      "name": "Customize",
-      "tagline": "Deetzo set up around how you work",
+      "version": 1,
+      "name": "Business",
+      "tagline": "Every module, priced per user",
       "badge": "",
       "bullets": [
-        "Everything in Pro, plus any other module",
-        "Your own fields, forms and approval steps",
-        "Quotations and invoices in your format",
-        "Integrations with your other systems",
-        "Custom screens and reports",
-        "Your data moved in for you"
+        "Everything in Pro",
+        "Manufacturing & Quality",
+        "HR & Payroll",
+        "Campaigns & Email Sync",
+        "AI Assistant"
       ],
       "saleMode": "contact",
       "modules": [
