@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
+import { LiveOffers } from "@/components/LivePrices";
 
-const title = "Pricing — Pay Only for the Modules You Use | Deetzo";
+const title = "Pricing — Basic, Pro and Business Plans | Deetzo";
 const description =
-  "No fixed plans. Pick the modules your business needs, book a free demo, and get a quote tailored to your team size and workflow.";
-const ogImageAlt = "Deetzo pricing — pay only for the modules you use";
+  "See what each Deetzo plan includes and costs. Pay monthly, quarterly or yearly, and add users and modules as you grow.";
+const ogImageAlt = "Deetzo pricing — Basic, Pro and Business plans";
 
 export const metadata: Metadata = {
   title,
@@ -41,5 +43,11 @@ export default function PricingLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/pricing"]} />
+      <LiveOffers />
+      {children}
+    </>
+  );
 }

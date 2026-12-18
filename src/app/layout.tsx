@@ -25,7 +25,7 @@ const bricolage = Bricolage_Grotesque({
   axes: ["opsz"],
 });
 
-const title = "Deetzo — All-in-One Business Management Platform";
+const title = "Deetzo — ERP Software for Growing Indian Businesses";
 const description =
   "CRM, inventory, sales, purchases, production, books and tasks in one platform. Built for growing businesses in India.";
 const ogImageAlt = "Deetzo — all-in-one software for how your business runs";
@@ -100,8 +100,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {/*
           First focusable element on every page so keyboard and screen-reader
           users can jump past the nav. Hidden until it receives focus.

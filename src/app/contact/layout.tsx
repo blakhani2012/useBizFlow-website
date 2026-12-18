@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 
 const title = "Book a Free Demo — Contact Deetzo";
 const description =
@@ -41,5 +42,10 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/contact"]} />
+      {children}
+    </>
+  );
 }

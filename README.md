@@ -21,7 +21,10 @@ Marketing website for **Deetzo** — the all-in-one business management platform
 |-------|-------------|
 | `/` | Homepage — hero, modules showcase, highlights, testimonials, CTA |
 | `/features` | Detailed breakdown of all 6 modules (CRM, Inventory, Sales, Purchases, Manufacturing, More) |
-| `/pricing` | Modular pricing — quote after a demo, with FAQ |
+| `/pricing` | Basic, Pro and Business plans with an add-on calculator and FAQ (live, see [Plans and prices](#plans-and-prices)) |
+| `/manufacturing-erp` | Manufacturing ERP landing page |
+| `/trading-erp` | Trading ERP landing page (shares `src/components/IndustrySections.tsx` with the other two) |
+| `/services-erp` | Landing page for service companies |
 | `/demo` | Self-guided product tour |
 | `/contact` | Contact form + company info |
 | `/about` | Company story, timeline, core values |
@@ -96,6 +99,21 @@ python3 scripts/optimize-assets.py logos
 That produces `public/logo-light.png`, `public/logo-dark.png` (wordmark knocked to
 white for the footer), and `src/app/{icon,apple-icon,favicon}` — Next picks the last
 three up by filename.
+
+## Plans and prices
+
+No price is written in this repo. A super admin publishes plans at app.deetzo.com (Super admin →
+Plans), and every page that quotes a price reads them from the app's public document in
+`deetzo-prod`: on load, on returning to the tab, and once a minute (`src/lib/plans.ts`).
+
+- `npm run build` first saves the current plans to `src/lib/plans-fallback.json`. That copy is what
+  search engines and the first paint get, so rebuild and deploy after a price change; visitors see
+  the new price without it. If the plans cannot be read, the last saved copy stays.
+- Module names and descriptions are this site's copy: `moduleInfo` in `src/lib/pricing.ts`.
+- The plan names in the pricing page's title and share image are fixed text; change them by hand if a
+  plan is renamed (`src/app/pricing/layout.tsx`, `src/components/JsonLd.tsx`, `scripts/generate-og-images.js`).
+- `NEXT_PUBLIC_PLANS_URL` points a local run at another document, such as the Firestore emulator,
+  and `NEXT_PUBLIC_APP_URL` points its sign-up links at a local app.
 
 ## Development
 

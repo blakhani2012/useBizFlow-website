@@ -1,324 +1,578 @@
 "use client";
 
 import { useState } from "react";
-import AnimatedSection from "@/components/AnimatedSection";
-import {
-  Users,
-  Package,
-  FileText,
-  ShoppingCart,
-  Factory,
-  ClipboardCheck,
-  Landmark,
-  ArrowRight,
-  HelpCircle,
-  CalendarCheck,
-  Puzzle,
-  Receipt,
-  Check,
-  Smartphone,
-  ShieldCheck,
-  Bell,
-  BarChart3,
-  LifeBuoy,
-  RefreshCw,
-  PlayCircle,
-  Sparkles,
-} from "lucide-react";
 import Link from "next/link";
-
-const modules = [
-  {
-    icon: Users,
-    name: "CRM & Lead Management",
-    description: "Visual pipeline, lead scoring, email & WhatsApp, quotes",
-    gradient: "from-blue-500 to-blue-600",
-  },
-  {
-    icon: Package,
-    name: "Inventory Management",
-    description: "Product master, stock tracking, barcodes, catalogs",
-    gradient: "from-emerald-500 to-emerald-600",
-  },
-  {
-    icon: FileText,
-    name: "Sales & Invoicing",
-    description: "GST invoices, proforma, delivery challans, PDF export",
-    gradient: "from-violet-500 to-violet-600",
-  },
-  {
-    icon: ShoppingCart,
-    name: "Purchase Management",
-    description: "POs, multi-level approvals, goods receipt, supplier ledger",
-    gradient: "from-orange-500 to-orange-600",
-  },
-  {
-    icon: Factory,
-    name: "Production Control & Quality",
-    description: "BOM, work orders, inspections, NCR, control points, lot traceability",
-    gradient: "from-rose-500 to-rose-600",
-  },
-  {
-    icon: ClipboardCheck,
-    name: "Task Management",
-    description: "Team tasks, deadlines, attachments, CRM integration",
-    gradient: "from-cyan-500 to-cyan-600",
-  },
-  {
-    icon: Landmark,
-    name: "Books & Accounting",
-    description: "Balance sheet, P&L, trial balance, journal, fixed assets",
-    gradient: "from-amber-500 to-amber-600",
-  },
-];
-
-const steps = [
-  {
-    icon: CalendarCheck,
-    title: "Book a free demo",
-    description:
-      "A 30-minute walkthrough of Deetzo on your use cases — no commitment, no credit card, no sales pressure.",
-  },
-  {
-    icon: Puzzle,
-    title: "Pick your modules",
-    description:
-      "Choose only the modules your business needs today. Start small and switch on more as you grow.",
-  },
-  {
-    icon: Receipt,
-    title: "Get your tailored quote",
-    description:
-      "We price based on the modules you use and your team size — so you never pay for features you don't need.",
-  },
-];
+import {
+  ArrowRight,
+  Bell,
+  Check,
+  HelpCircle,
+  LifeBuoy,
+  Minus,
+  PlayCircle,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
+  Users,
+} from "lucide-react";
+import AnimatedSection from "@/components/AnimatedSection";
+import { signUpHref, useLivePlans } from "@/lib/plans";
+import {
+  chargedAddOns,
+  contactHref,
+  enquiryHref,
+  formatRupees,
+  moduleInfo,
+  moduleName,
+  moduleOrder,
+  onlinePlans,
+  periodBadge,
+  periodSaving,
+  periodsSold,
+  perMonth,
+  priceOf,
+  priceSummary,
+  toggleAddOn,
+  type BillingPeriod,
+  type Plan,
+  type PlansData,
+} from "@/lib/pricing";
 
 const included = [
-  { icon: Smartphone, label: "Web, iOS & Android apps" },
-  { icon: ShieldCheck, label: "Role-based access control" },
-  { icon: Bell, label: "Push & email notifications" },
-  { icon: BarChart3, label: "Analytics & reports" },
-  { icon: LifeBuoy, label: "Onboarding & support" },
-  { icon: RefreshCw, label: "Regular product updates" },
+  { icon: Smartphone, label: "Web and mobile apps" },
+  { icon: ShieldCheck, label: "Role-based access" },
+  { icon: Bell, label: "Push and email notifications" },
+  { icon: LifeBuoy, label: "Onboarding and support" },
+  { icon: RefreshCw, label: "Regular updates" },
 ];
 
-const faqs = [
-  {
-    q: "Why don't you list prices on this page?",
-    a: "Because no two businesses use Deetzo the same way. A trading business that needs Sales & Inventory shouldn't pay the same as a manufacturer using every module. After a short demo, we quote you only for the modules and seats you actually need.",
-  },
-  {
-    q: "What decides my price?",
-    a: "Two things for the product: which modules you switch on, and how many people will use Deetzo. Customization for your industry, and any integration we build, are scoped and quoted separately.",
-  },
-  {
-    q: "Is the demo really free? Is there any commitment?",
-    a: "Yes, completely free and commitment-free. It's a 30-minute session where we walk through Deetzo on scenarios from your business, answer your questions, and only then talk pricing.",
-  },
-  {
-    q: "Can I add or remove modules later?",
-    a: "Absolutely. Deetzo is modular by design — you can switch on Manufacturing or Purchases later as your business grows, and your price adjusts accordingly.",
-  },
-  {
-    q: "Do you offer annual billing discounts?",
-    a: "Yes, annual plans come at a discount over monthly billing. We'll include both options in your quote so you can compare.",
-  },
-  {
-    q: "Do you customize for an industry, or connect other systems?",
-    a: "Yes. We set Deetzo up for manufacturing, trading, or services, and we implement an integration when your process needs another system. Tell us on the demo and it goes into the quote, along with onboarding and data migration if you need them.",
-  },
-];
+/** Answers that quote prices follow the plans on sale; the rest are fixed. */
+function faqsFor(data: PlansData) {
+  const plans = onlinePlans(data);
+  const names = plans.map((p) => p.name).join(" or ");
+  const withUsers = plans.filter(
+    (p) => priceOf(p.extraUser, "month") !== undefined
+  );
+  const savings = periodsSold(data).flatMap((b) => {
+    const badge = periodBadge(data, b.id);
+    return badge ? [`${b.label}: ${badge.replace(/^S/, "s")}.`] : [];
+  });
+  const contact = data.plans.find((p) => p.saleMode === "contact");
+  return [
+    {
+      q: `Can I add modules to ${names || "a plan"}?`,
+      a: "Yes. Add any module the plan offers at any time. You pay only for the days left in your current period, and it then renews with your plan.",
+    },
+    ...(withUsers.length
+      ? [
+          {
+            q: "What if my team outgrows the plan?",
+            a: `Add extra users, or change to a bigger plan. ${withUsers
+              .map(
+                (p) =>
+                  `${p.name} includes ${p.users} users; each extra one is ${formatRupees(
+                    priceOf(p.extraUser, "month")!
+                  )} a month.`
+              )
+              .join(" ")}`,
+          },
+        ]
+      : []),
+    {
+      q: "Will my price change if you change your plans?",
+      a: "Not without notice. You keep the plan and price you bought when you renew. If that has to change, we email you at least 30 days before the renewal it applies to.",
+    },
+    ...(savings.length
+      ? [{ q: "Do I save by paying for longer?", a: `Yes. ${savings.join(" ")}` }]
+      : []),
+    {
+      q: "Is GST included?",
+      a: `No. ${data.gstPercent}% GST is added to the prices shown.`,
+    },
+    ...(contact
+      ? [
+          {
+            q: `How is ${contact.name} priced?`,
+            a: "For your team. Tell us how many people will use it and we will send a quote.",
+          },
+        ]
+      : []),
+    {
+      q: "Are setup work and integrations included?",
+      a: "Industry customization, integrations and data migration are quoted separately.",
+    },
+  ];
+}
 
 export default function PricingPage() {
-  const [selected, setSelected] = useState<string[]>([]);
+  const data = useLivePlans();
+  const [wantedPeriod, setPeriod] = useState<BillingPeriod>("month");
+  const [wantedPlan, setPlan] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  // What is typed in the team size box, which can be below the plan's included
+  // users mid-typing. Null shows the included number; teamSize never goes below it.
+  const [teamInput, setTeamInput] = useState<string | null>(null);
 
-  const toggleModule = (name: string) => {
-    setSelected((prev) =>
-      prev.includes(name) ? prev.filter((m) => m !== name) : [...prev, name]
-    );
+  // A publish can take away what was chosen, so fall back to what is sold.
+  const online = onlinePlans(data);
+  const periods = periodsSold(data);
+  const period = periods.some((b) => b.id === wantedPeriod)
+    ? wantedPeriod
+    : (periods[0]?.id ?? "month");
+  const sold = online.filter((p) => priceOf(p.prices, period) !== undefined);
+  const plan = sold.find((p) => p.planId === wantedPlan) ?? sold[0];
+  const includedUsers = plan?.users ?? 1;
+  const extraUser = priceOf(plan?.extraUser, period);
+  const teamSize =
+    extraUser === undefined
+      ? includedUsers
+      : Math.max(includedUsers, Number(teamInput));
+  const charged = plan ? chargedAddOns(picked, plan) : [];
+  const summary = plan && priceSummary(data, plan, picked, period, teamSize);
+  const listed = plan ? moduleOrder([...plan.modules, ...Object.keys(plan.addOns)]) : [];
+  const changeTeam = (by: number) =>
+    setTeamInput(String(Math.min(9999, Math.max(includedUsers, teamSize + by))));
+  const choosePlan = (id: string) => {
+    if (id === plan?.planId) return;
+    setPlan(id);
+    setTeamInput(null);
   };
-
-  const demoHref =
-    selected.length > 0
-      ? `/contact?interest=Custom Pricing&modules=${encodeURIComponent(
-          selected.join(", ")
-        )}`
-      : "/contact?interest=Product Demo";
+  /** To the app's sign-up once the plans are known to be live there, else a demo. */
+  const buyHref = (p: Plan, users?: number) =>
+    data.live
+      ? signUpHref(p, picked, period, users)
+      : enquiryHref(p, picked, period, users);
+  const buyLabel = data.live ? "Start free trial" : "Book a free demo";
+  const faqs = faqsFor(data);
 
   return (
     <>
-      {/* Header */}
-      <section className="relative overflow-hidden bg-white py-14 sm:py-16">
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          {/* Above the fold — static so the LCP <h1> paints with the first HTML. */}
-          <div>
-            <div className="text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-6">
-                <Sparkles className="h-4 w-4" />
-                Modular pricing — pay only for what you use
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
-                Pricing that fits your business, not a plan
-              </h1>
-              <p className="mt-5 text-lg text-muted leading-relaxed">
-                Every business is different — so we don&apos;t do one-size-fits-all
-                plans. Pick the modules you need, see Deetzo in a free demo, and
-                get a quote tailored to your team.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="bg-white py-16 sm:py-20">
+      {/* Header and plans */}
+      <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="text-3xl font-bold text-foreground">
-                How your price is decided
-              </h2>
-              <p className="mt-3 text-muted">
-                Three simple steps — from first look to a quote built around you.
-              </p>
-            </div>
-          </AnimatedSection>
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-            {steps.map((step, i) => (
-              <AnimatedSection key={step.title} delay={i * 0.04} className="h-full">
-                <div className="relative bg-white rounded-2xl border border-slate-200 p-8 h-full hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
-                  <div className="absolute -top-4 left-8 h-8 w-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shadow-sm">
-                    {i + 1}
-                  </div>
-                  <step.icon className="h-8 w-8 text-primary mb-4 mt-2" />
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              </AnimatedSection>
-            ))}
+          {/* Above the fold: static, so the LCP <h1> paints with the first HTML. */}
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
+              Simple plans, and you only add what you need
+            </h1>
+            <p className="mt-5 text-lg text-muted leading-relaxed">
+              Start with a plan and add users and modules as you grow.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* Module picker */}
-      <section className="bg-surface py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="text-3xl font-bold text-foreground">
-                Which modules does your business need?
-              </h2>
-              <p className="mt-3 text-muted">
-                Select the modules you&apos;re interested in — we&apos;ll shape
-                your demo and quote around them.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {modules.map((mod, i) => {
-              const isSelected = selected.includes(mod.name);
-              return (
-                <AnimatedSection key={mod.name} delay={i * 0.04} className="h-full">
-                  <button
-                    type="button"
-                    onClick={() => toggleModule(mod.name)}
-                    aria-pressed={isSelected}
-                    className={`group relative w-full text-left rounded-2xl p-6 h-full transition-all duration-200 ${
-                      isSelected
-                        ? "bg-white ring-2 ring-primary shadow-lg shadow-primary/10"
-                        : "bg-white border border-slate-200 hover:border-primary/40 hover:shadow-md"
-                    }`}
-                  >
-                    <div
-                      className={`absolute top-4 right-4 h-6 w-6 rounded-full flex items-center justify-center transition-all ${
-                        isSelected
-                          ? "bg-primary text-white"
-                          : "border-2 border-slate-300 text-transparent group-hover:border-primary/50"
+          <fieldset className="mt-10 mx-auto max-w-lg" hidden={periods.length < 2}>
+            <legend className="sr-only">Billing period</legend>
+            <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl border border-slate-200 bg-surface p-1">
+              {periods.map((b) => (
+                <label
+                  key={b.id}
+                  className={`flex cursor-pointer flex-col items-center justify-center rounded-xl px-2 py-2.5 text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/50 ${
+                    period === b.id
+                      ? "bg-primary text-white"
+                      : "text-foreground hover:bg-slate-100"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="billing-period"
+                    value={b.id}
+                    checked={period === b.id}
+                    onChange={() => setPeriod(b.id)}
+                    className="sr-only"
+                  />
+                  <span className="text-sm font-semibold">{b.label}</span>
+                  {periodBadge(data, b.id) && (
+                    <span
+                      className={`text-xs ${
+                        period === b.id ? "text-violet-100" : "text-primary"
                       }`}
                     >
-                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                      {periodBadge(data, b.id)}
+                    </span>
+                  )}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div
+            className={`mt-12 grid gap-8 lg:gap-6 ${
+              data.plans.length % 3 === 0
+                ? "lg:grid-cols-3"
+                : data.plans.length % 4 === 0
+                  ? "lg:grid-cols-4"
+                  : data.plans.length === 1
+                    ? "mx-auto max-w-md"
+                    : "lg:grid-cols-2"
+            }`}
+          >
+            {data.plans.map((card) => {
+              const isOnline = card.saleMode === "online";
+              const price = priceOf(card.prices, period);
+              const extra = priceOf(card.extraUser, period);
+              const saving = periodSaving(card.prices, period);
+              const addOnPrices = Object.values(card.addOns).flatMap(
+                (p) => priceOf(p, period) ?? []
+              );
+              return (
+                <div
+                  key={card.planId}
+                  className={`relative flex flex-col rounded-2xl bg-white p-8 ${
+                    card.badge
+                      ? "border border-primary ring-1 ring-primary shadow-lg shadow-primary/10"
+                      : "border border-slate-200"
+                  }`}
+                >
+                  {card.badge && (
+                    <div className="absolute -top-3.5 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
+                      {card.badge}
                     </div>
-                    <div
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${mod.gradient} mb-4`}
+                  )}
+                  <h2 className="text-2xl font-bold text-foreground">{card.name}</h2>
+                  <p className="mt-1 text-sm text-muted">{card.tagline}</p>
+
+                  <div className="mt-6 min-h-20">
+                    {isOnline && price !== undefined ? (
+                      <>
+                        <p className="flex flex-wrap items-baseline gap-x-2">
+                          <span className="text-4xl font-bold text-foreground">
+                            {formatRupees(price)}
+                          </span>
+                          <span className="text-sm text-muted">/{period} + GST</span>
+                        </p>
+                        <p className="mt-2 text-sm text-muted">
+                          {period === "month"
+                            ? "Billed monthly"
+                            : `Works out to ${formatRupees(perMonth(price, period))}/month.${
+                                saving > 0 ? ` You save ${formatRupees(saving)}.` : ""
+                              }`}
+                        </p>
+                      </>
+                    ) : isOnline ? (
+                      <p className="text-sm text-muted">Not sold for this period</p>
+                    ) : (
+                      <>
+                        <p className="text-4xl font-bold text-foreground">Contact us</p>
+                        <p className="mt-2 text-sm text-muted">
+                          Price depends on your team size
+                        </p>
+                      </>
+                    )}
+                  </div>
+
+                  <p className="mt-6 flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <Users className="h-4 w-4 text-primary" aria-hidden="true" />
+                    {card.users ? `Up to ${card.users} users` : "Any team size"}
+                  </p>
+                  <p className="mt-1 pl-6 text-sm text-muted lg:min-h-5">
+                    {extra !== undefined &&
+                      `Extra users ${formatRupees(extra)} each/${period}`}
+                  </p>
+                  <ul className="mt-4 space-y-3">
+                    {card.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2.5 text-sm text-foreground">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                          strokeWidth={3}
+                          aria-hidden="true"
+                        />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-8">
+                    <Link
+                      href={
+                        isOnline
+                          ? buyHref(
+                              card,
+                              card.planId === plan?.planId ? teamSize : undefined
+                            )
+                          : contactHref(`${card.name} plan`)
+                      }
+                      className={`flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors ${
+                        card.badge
+                          ? "bg-primary text-white hover:bg-primary-dark"
+                          : "border border-slate-300 text-foreground hover:border-primary hover:text-primary"
+                      }`}
                     >
-                      <mod.icon className="h-6 w-6 text-white" />
-                    </div>
-                    <h3 className="text-base font-semibold text-foreground mb-1 pr-8">
-                      {mod.name}
-                    </h3>
-                    <p className="text-sm text-muted leading-relaxed">
-                      {mod.description}
+                      {isOnline ? buyLabel : "Contact us"}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <p className="mt-3 min-h-5 text-center text-sm text-muted">
+                      {addOnPrices.length > 0 && (
+                        <a
+                          href="#add-modules"
+                          onClick={() => choosePlan(card.planId)}
+                          className="underline-offset-4 hover:text-primary hover:underline"
+                        >
+                          Add any module from{" "}
+                          {formatRupees(Math.min(...addOnPrices))}/{period}
+                        </a>
+                      )}
                     </p>
-                  </button>
-                </AnimatedSection>
+                  </div>
+                </div>
               );
             })}
           </div>
-
-          {/* Sticky-feeling summary bar */}
-          <AnimatedSection delay={0.15}>
-            <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="text-center sm:text-left">
-                <div className="text-foreground font-semibold text-lg">
-                  {selected.length === 0
-                    ? "Not sure yet? No problem."
-                    : `${selected.length} module${
-                        selected.length > 1 ? "s" : ""
-                      } selected`}
-                </div>
-                <p className="text-muted text-sm mt-1">
-                  {selected.length === 0
-                    ? "Book a demo and we'll help you figure out the right mix."
-                    : "We'll tailor your demo and quote to these modules."}
-                </p>
-              </div>
-              <Link
-                href={demoHref}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
-              >
-                Book a Free Demo
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </AnimatedSection>
+          <p className="mt-8 text-center text-sm text-muted">
+            Prices are in rupees and exclude {data.gstPercent}% GST. You pay for the
+            whole period at the start. Users include the business owner.
+          </p>
         </div>
       </section>
 
-      {/* Always included */}
+      {/* Add users and modules */}
+      {plan && summary && (
+      <section id="add-modules" className="scroll-mt-16 bg-surface py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-foreground">
+              Add users and modules to your plan
+            </h2>
+            <p className="mt-3 text-muted">
+              Pick a plan, set your team size, tick the modules you need, and see
+              the total.
+            </p>
+          </div>
+
+          <fieldset className="mt-8 flex justify-center" hidden={sold.length < 2}>
+            <legend className="sr-only">Plan to add users and modules to</legend>
+            <div className="inline-flex gap-1 rounded-full border border-slate-200 bg-white p-1">
+              {sold.map(({ planId: id, name }) => (
+                <label
+                  key={id}
+                  className={`cursor-pointer rounded-full px-8 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/50 ${
+                    plan.planId === id
+                      ? "bg-primary text-white"
+                      : "text-foreground hover:bg-slate-100"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="add-on-plan"
+                    value={id}
+                    checked={plan.planId === id}
+                    onChange={() => choosePlan(id)}
+                    className="sr-only"
+                  />
+                  {name}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-3">
+            <div className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-2">
+              {extraUser !== undefined && (
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:col-span-2">
+                <div>
+                  <label
+                    htmlFor="team-size"
+                    className="text-sm font-semibold text-foreground"
+                  >
+                    Team size
+                  </label>
+                  <p id="team-size-help" className="mt-1 text-sm text-muted">
+                    {plan.name} includes {includedUsers} users. Extra users are{" "}
+                    {formatRupees(extraUser)} each/{period}.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => changeTeam(-1)}
+                    disabled={teamSize <= includedUsers}
+                    aria-label="Remove one user"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 text-foreground transition-colors enabled:hover:border-primary enabled:hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Minus className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <input
+                    id="team-size"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    aria-describedby="team-size-help"
+                    value={teamInput ?? includedUsers}
+                    onChange={(e) =>
+                      setTeamInput(e.target.value.replace(/\D/g, "").slice(0, 4))
+                    }
+                    onBlur={() => setTeamInput(String(teamSize))}
+                    className="h-11 w-20 rounded-xl border border-slate-300 bg-white text-center text-base font-semibold text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => changeTeam(1)}
+                    aria-label="Add one user"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+              )}
+              {listed.map((id) => {
+                const inPlan = plan.modules.includes(id);
+                const isOn = inPlan || charged.includes(id);
+                const info = moduleInfo[id];
+                const price = priceOf(plan.addOns[id], period);
+                const needs =
+                  info?.requires && !inPlan && !plan.modules.includes(info.requires)
+                    ? moduleName(info.requires)
+                    : null;
+                return (
+                  <label
+                    key={id}
+                    className={`flex gap-3 rounded-2xl border p-5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/50 ${
+                      inPlan
+                        ? "border-slate-200 bg-slate-100"
+                        : isOn
+                          ? "cursor-pointer border-primary bg-white"
+                          : "cursor-pointer border-slate-200 bg-white hover:border-primary/40"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isOn}
+                      disabled={inPlan}
+                      onChange={() => setPicked((p) => toggleAddOn(p, id, plan))}
+                      className="sr-only"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded ${
+                        inPlan
+                          ? "bg-slate-400 text-white"
+                          : isOn
+                            ? "bg-primary text-white"
+                            : "border-2 border-slate-300 text-transparent"
+                      }`}
+                    >
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                    <span className="flex-1">
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="text-sm font-semibold text-foreground">
+                          {moduleName(id)}
+                        </span>
+                        <span className="shrink-0 text-right text-sm font-semibold text-foreground">
+                          {inPlan ? (
+                            "Included"
+                          ) : (
+                            <>
+                              {formatRupees(price ?? 0)}
+                              <span className="font-normal text-muted">/{period}</span>
+                            </>
+                          )}
+                        </span>
+                      </span>
+                      <span className="mt-1 block text-sm text-muted leading-relaxed">
+                        {info?.description}
+                        {!inPlan && info?.perMailbox && ". Price per mailbox"}
+                        {needs && `. Needs ${needs}`}
+                      </span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+
+            <div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
+                <h3 className="text-lg font-bold text-foreground">Your total</h3>
+                <dl className="mt-4 space-y-2.5 text-sm">
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-foreground">{plan.name} plan</dt>
+                    <dd className="font-medium text-foreground">
+                      {formatRupees(summary.planPrice)}
+                    </dd>
+                  </div>
+                  {summary.extra > 0 && (
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-muted">
+                        {summary.extra} extra {summary.extra === 1 ? "user" : "users"}
+                      </dt>
+                      <dd className="text-foreground">
+                        {formatRupees(summary.extraPrice)}
+                      </dd>
+                    </div>
+                  )}
+                  {summary.lines.map(({ id, price }) => (
+                    <div key={id} className="flex justify-between gap-4">
+                      <dt className="text-muted">
+                        {moduleName(id)}
+                        {moduleInfo[id]?.perMailbox && " (1 mailbox)"}
+                      </dt>
+                      <dd className="text-foreground">{formatRupees(price)}</dd>
+                    </div>
+                  ))}
+                  <div className="flex justify-between gap-4 border-t border-slate-200 pt-3">
+                    <dt className="text-muted">Price before GST</dt>
+                    <dd className="text-foreground">{formatRupees(summary.subtotal)}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted">GST {data.gstPercent}%</dt>
+                    <dd className="text-foreground">{formatRupees(summary.gst)}</dd>
+                  </div>
+                </dl>
+                <p
+                  aria-live="polite"
+                  className="mt-4 flex items-baseline justify-between gap-4 border-t border-slate-200 pt-4"
+                >
+                  <span className="text-sm font-semibold text-foreground">
+                    Total per {period}
+                  </span>
+                  <span className="text-2xl font-bold text-foreground">
+                    {formatRupees(summary.total)}
+                  </span>
+                </p>
+                <Link
+                  href={buyHref(plan, teamSize)}
+                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
+                >
+                  {buyLabel}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <p className="mt-3 text-center text-sm text-muted">
+                  {data.live
+                    ? "Your selection is filled in for you. No card needed."
+                    : "Your selection is added to the enquiry form."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      )}
+
+      {/* Included in every plan */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="text-3xl font-bold text-foreground">
-                Always included, whatever you choose
-              </h2>
-              <p className="mt-3 text-muted">
-                Every Deetzo setup ships with the essentials — at no extra cost.
-              </p>
-            </div>
+            <h2 className="mb-10 text-center text-3xl font-bold text-foreground">
+              Included in every plan
+            </h2>
           </AnimatedSection>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {included.map((item, i) => (
-              <AnimatedSection key={item.label} delay={i * 0.05}>
-                <div className="bg-surface rounded-xl border border-slate-100 p-5 text-center h-full">
-                  <item.icon className="h-6 w-6 text-primary mx-auto mb-3" />
-                  <div className="text-sm font-medium text-foreground">
-                    {item.label}
-                  </div>
-                </div>
-              </AnimatedSection>
+          <ul className="flex flex-wrap justify-center gap-4">
+            {included.map((item) => (
+              <li
+                key={item.label}
+                className="w-[calc(50%-0.5rem)] rounded-xl border border-slate-100 bg-surface p-5 text-center sm:w-52"
+              >
+                <item.icon className="mx-auto mb-3 h-6 w-6 text-primary" aria-hidden="true" />
+                <span className="text-sm font-medium text-foreground">{item.label}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center mb-12">
@@ -336,17 +590,16 @@ export default function PricingPage() {
 
           <div className="space-y-6">
             {faqs.map((faq, i) => (
-              <AnimatedSection key={i} delay={i * 0.05}>
+              <AnimatedSection key={faq.q} delay={i * 0.05}>
                 <div className="bg-white rounded-xl border border-slate-200 p-6">
                   <div className="flex items-start gap-3">
-                    <HelpCircle className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                    <HelpCircle
+                      className="h-5 w-5 text-primary mt-0.5 shrink-0"
+                      aria-hidden="true"
+                    />
                     <div>
-                      <h3 className="text-sm font-semibold text-foreground">
-                        {faq.q}
-                      </h3>
-                      <p className="mt-2 text-sm text-muted leading-relaxed">
-                        {faq.a}
-                      </p>
+                      <h3 className="text-sm font-semibold text-foreground">{faq.q}</h3>
+                      <p className="mt-2 text-sm text-muted leading-relaxed">{faq.a}</p>
                     </div>
                   </div>
                 </div>

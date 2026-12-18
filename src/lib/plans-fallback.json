@@ -1,0 +1,228 @@
+{
+  "gstPercent": 18,
+  "plans": [
+    {
+      "planId": "basic",
+      "version": 0,
+      "name": "Basic",
+      "tagline": "Sell, buy and track stock in one place",
+      "badge": "",
+      "bullets": [
+        "Sales & GST invoicing",
+        "Inventory",
+        "Purchases",
+        "Tasks & Documents"
+      ],
+      "saleMode": "online",
+      "modules": [
+        "inventory",
+        "sales",
+        "purchases"
+      ],
+      "users": 10,
+      "prices": {
+        "INR": {
+          "monthly": 2500,
+          "quarterly": 7125,
+          "annual": 25000
+        }
+      },
+      "extraUser": {
+        "INR": {
+          "monthly": 500,
+          "quarterly": 1425,
+          "annual": 5000
+        }
+      },
+      "addOns": {
+        "crm": {
+          "INR": {
+            "monthly": 1000,
+            "quarterly": 2850,
+            "annual": 10000
+          }
+        },
+        "projects": {
+          "INR": {
+            "monthly": 1000,
+            "quarterly": 2850,
+            "annual": 10000
+          }
+        },
+        "campaigns": {
+          "INR": {
+            "monthly": 1500,
+            "quarterly": 4275,
+            "annual": 15000
+          }
+        },
+        "manufacturing": {
+          "INR": {
+            "monthly": 1200,
+            "quarterly": 3420,
+            "annual": 12000
+          }
+        },
+        "emailSync": {
+          "INR": {
+            "monthly": 200,
+            "quarterly": 570,
+            "annual": 2000
+          }
+        },
+        "reportsAdvanced": {
+          "INR": {
+            "monthly": 500,
+            "quarterly": 1425,
+            "annual": 5000
+          }
+        },
+        "hr": {
+          "INR": {
+            "monthly": 1000,
+            "quarterly": 2850,
+            "annual": 10000
+          }
+        },
+        "payroll": {
+          "INR": {
+            "monthly": 1000,
+            "quarterly": 2850,
+            "annual": 10000
+          }
+        },
+        "books": {
+          "INR": {
+            "monthly": 800,
+            "quarterly": 2280,
+            "annual": 8000
+          }
+        },
+        "ai": {
+          "INR": {
+            "monthly": 500,
+            "quarterly": 1425,
+            "annual": 5000
+          }
+        }
+      }
+    },
+    {
+      "planId": "pro",
+      "version": 0,
+      "name": "Pro",
+      "tagline": "Add CRM, projects and accounting",
+      "badge": "Most popular",
+      "bullets": [
+        "Everything in Basic",
+        "CRM & quotations",
+        "Projects",
+        "Books & Accounting",
+        "Advanced Reports"
+      ],
+      "saleMode": "online",
+      "modules": [
+        "inventory",
+        "sales",
+        "purchases",
+        "crm",
+        "projects",
+        "reportsAdvanced",
+        "books"
+      ],
+      "users": 50,
+      "prices": {
+        "INR": {
+          "monthly": 9800,
+          "quarterly": 27930,
+          "annual": 98000
+        }
+      },
+      "extraUser": {
+        "INR": {
+          "monthly": 500,
+          "quarterly": 1425,
+          "annual": 5000
+        }
+      },
+      "addOns": {
+        "campaigns": {
+          "INR": {
+            "monthly": 1500,
+            "quarterly": 4275,
+            "annual": 15000
+          }
+        },
+        "manufacturing": {
+          "INR": {
+            "monthly": 1200,
+            "quarterly": 3420,
+            "annual": 12000
+          }
+        },
+        "emailSync": {
+          "INR": {
+            "monthly": 200,
+            "quarterly": 570,
+            "annual": 2000
+          }
+        },
+        "hr": {
+          "INR": {
+            "monthly": 1000,
+            "quarterly": 2850,
+            "annual": 10000
+          }
+        },
+        "payroll": {
+          "INR": {
+            "monthly": 1000,
+            "quarterly": 2850,
+            "annual": 10000
+          }
+        },
+        "ai": {
+          "INR": {
+            "monthly": 500,
+            "quarterly": 1425,
+            "annual": 5000
+          }
+        }
+      }
+    },
+    {
+      "planId": "business",
+      "version": 0,
+      "name": "Business",
+      "tagline": "Every module, priced per user",
+      "badge": "",
+      "bullets": [
+        "Everything in Pro",
+        "Manufacturing & Quality",
+        "HR & Payroll",
+        "Campaigns & Email Sync",
+        "AI Assistant"
+      ],
+      "saleMode": "contact",
+      "modules": [
+        "inventory",
+        "sales",
+        "purchases",
+        "crm",
+        "projects",
+        "campaigns",
+        "manufacturing",
+        "emailSync",
+        "reportsAdvanced",
+        "hr",
+        "payroll",
+        "books",
+        "ai"
+      ],
+      "users": null,
+      "prices": {},
+      "extraUser": {},
+      "addOns": {}
+    }
+  ]
+}

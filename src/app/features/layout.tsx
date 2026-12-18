@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 
-const title = "Features — CRM, Sales, Inventory, Projects & More | Deetzo";
+const title = "ERP Features — CRM, GST Invoicing, Inventory & More | Deetzo";
 const description =
-  "Explore Deetzo's modules: CRM with lead scoring, GST invoicing, purchase approvals, live inventory, production control and quality, books and accounting, projects and tasks.";
+  "See the Deetzo ERP modules on real product screens: CRM, GST invoicing, purchases, inventory, production and quality, books, projects and tasks.";
 const ogImageAlt = "Deetzo features — every module your business runs on";
 
 export const metadata: Metadata = {
@@ -41,5 +42,10 @@ export default function FeaturesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <JsonLd id="page-structured-data" data={pageStructuredData["/features"]} />
+      {children}
+    </>
+  );
 }

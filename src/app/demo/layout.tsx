@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const title = "Product Tour — Deetzo";
+const title = "Deetzo ERP Product Tour — 35 Real Screens";
 const description =
-  "Take a self-guided tour of Deetzo: production control & quality, CRM pipeline, work orders, invoicing, purchases, books, tasks and inventory — see the real product before you book a demo.";
+  "Click through 35 real Deetzo screens: CRM, GST invoicing, purchases, inventory, work orders, quality, books and tasks. No sign-up needed.";
 const ogImageAlt = "See Deetzo in action — self-guided product tour";
 
 /**
