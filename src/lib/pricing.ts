@@ -1,199 +1,227 @@
 /**
- * Plans, module prices and the maths behind the pricing page.
+ * The maths behind the plans and prices shown on this site.
  *
- * Only monthly prices are written down; quarterly and yearly are worked out
- * from them. Module prices mirror the app's own price list
- * (functions/billing_settings_logic.js, DEFAULT_CATALOG), so change both.
+ * No price is written here: they come from the plans published in the app's
+ * super-admin console (src/lib/plans.ts). The names and descriptions of the
+ * modules are this site's own copy; the keys are the app's module keys.
  */
 
 export type BillingPeriod = "month" | "quarter" | "year";
-export type AddOnPlanId = "basic" | "pro";
-export type ModuleId =
-  | "crm"
-  | "projects"
-  | "books"
-  | "reports"
-  | "manufacturing"
-  | "hr"
-  | "payroll"
-  | "campaigns"
-  | "emailSync"
-  | "ai";
 
-export const GST_PERCENT = 18;
+/** INR prices by the app's cycle names. A missing one is not sold. */
+export type Prices = {
+  INR?: { monthly?: number; quarterly?: number; annual?: number };
+};
 
-/** Monthly price of each user above the number a plan includes. */
-export const EXTRA_USER_MONTHLY = 500;
+export type Plan = {
+  planId: string;
+  version: number;
+  name: string;
+  tagline: string;
+  badge: string;
+  bullets: string[];
+  saleMode: "online" | "contact";
+  modules: string[];
+  users: number | null;
+  prices: Prices;
+  extraUser: Prices;
+  addOns: Record<string, Prices>;
+};
 
-export const billingPeriods: {
-  id: BillingPeriod;
-  label: string;
-  saving?: string;
-}[] = [
+export type PlansData = { gstPercent: number; plans: Plan[] };
+
+export const billingPeriods: { id: BillingPeriod; label: string }[] = [
   { id: "month", label: "Monthly" },
-  { id: "quarter", label: "Quarterly", saving: "Save 5%" },
-  { id: "year", label: "Yearly", saving: "2 months free" },
+  { id: "quarter", label: "Quarterly" },
+  { id: "year", label: "Yearly" },
 ];
+
+/** What the app calls each period. */
+export const CYCLE = {
+  month: "monthly",
+  quarter: "quarterly",
+  year: "annual",
+} as const;
 
 const MONTHS: Record<BillingPeriod, number> = { month: 1, quarter: 3, year: 12 };
 
-export const addOnPlans: Record<
-  AddOnPlanId,
-  { name: string; monthly: number; users: number; includes: ModuleId[] }
-> = {
-  basic: { name: "Basic", monthly: 2500, users: 5, includes: [] },
-  pro: {
-    name: "Pro",
-    monthly: 9800,
-    users: 20,
-    includes: ["crm", "projects", "books", "reports"],
-  },
-};
-
-export type AddOn = {
-  id: ModuleId;
+type ModuleInfo = {
   name: string;
   description: string;
-  monthly: number;
   /** A module this one only works on top of. Picking this picks that too. */
-  requires?: ModuleId;
+  requires?: string;
   perMailbox?: boolean;
 };
 
-export const addOns: AddOn[] = [
-  {
-    id: "crm",
+/** In the order they are listed. */
+export const moduleInfo: Record<string, ModuleInfo> = {
+  sales: {
+    name: "Sales & Invoicing",
+    description: "Sales orders, deliveries, GST invoices and payments",
+  },
+  inventory: {
+    name: "Inventory",
+    description: "Items, live stock, warehouses and transfers",
+  },
+  purchases: {
+    name: "Purchases",
+    description: "Purchase orders, goods receipts and vendor bills",
+  },
+  crm: {
     name: "CRM",
     description: "Leads, follow-ups, contacts, quotations, cases, digital cards",
-    monthly: 1000,
   },
-  {
-    id: "projects",
-    name: "Projects",
-    description: "Projects and their tasks",
-    monthly: 1000,
-  },
-  {
-    id: "books",
+  projects: { name: "Projects", description: "Projects and their tasks" },
+  books: {
     name: "Books & Accounting",
     description: "Chart of accounts, journal, trial balance, P&L, balance sheet",
-    monthly: 800,
   },
-  {
-    id: "reports",
+  reportsAdvanced: {
     name: "Advanced Reports",
     description: "The full reports library",
-    monthly: 500,
   },
-  {
-    id: "manufacturing",
+  manufacturing: {
     name: "Manufacturing & Quality",
     description:
       "BOMs, work orders, production planning, inspections, NCR, lot traceability",
-    monthly: 1200,
+    requires: "inventory",
   },
-  {
-    id: "hr",
+  hr: {
     name: "HR",
     description:
       "Employees, attendance, leave, expense claims, recruitment, performance",
-    monthly: 1000,
   },
-  {
-    id: "payroll",
+  payroll: {
     name: "Payroll",
     description: "Salary structures, pay runs, payslips, PF/ESI/PT/TDS",
-    monthly: 1000,
     requires: "hr",
   },
-  {
-    id: "campaigns",
+  campaigns: {
     name: "Campaigns",
     description: "Bulk email campaigns, 5,000 emails a month",
-    monthly: 1500,
     requires: "crm",
   },
-  {
-    id: "emailSync",
+  emailSync: {
     name: "Email Sync",
     description: "Mailbox sync and shared inbox",
-    monthly: 200,
     perMailbox: true,
   },
-  {
-    id: "ai",
+  ai: {
     name: "AI Assistant",
     description: "Deal review, meeting prep, reply drafts",
-    monthly: 500,
     requires: "crm",
   },
-];
+};
 
-export const addOnName = (id: ModuleId) =>
-  addOns.find((a) => a.id === id)?.name ?? id;
+export const moduleName = (key: string) => moduleInfo[key]?.name ?? key;
 
-/** Price for one whole period: a quarter is 5% off, a year is 10 months. */
-export function periodPrice(monthly: number, period: BillingPeriod): number {
-  if (period === "quarter") return Math.round(monthly * 285) / 100;
-  if (period === "year") return monthly * 10;
-  return monthly;
-}
+/** Price for one whole period, or undefined when it is not sold. */
+export const priceOf = (p: Prices | undefined, period: BillingPeriod) =>
+  p?.INR?.[CYCLE[period]];
+
+/** Plans sold online in rupees. */
+export const onlinePlans = (d: PlansData) =>
+  d.plans.filter(
+    (p) =>
+      p.saleMode === "online" &&
+      billingPeriods.some((b) => priceOf(p.prices, b.id) !== undefined)
+  );
+
+/** The periods at least one plan is sold for. */
+export const periodsSold = (d: PlansData) =>
+  billingPeriods.filter((b) =>
+    onlinePlans(d).some((p) => priceOf(p.prices, b.id) !== undefined)
+  );
 
 /** What a period price works out to per month, to the nearest rupee. */
-export const perMonth = (monthly: number, period: BillingPeriod) =>
-  Math.round(periodPrice(monthly, period) / MONTHS[period]);
+export const perMonth = (price: number, period: BillingPeriod) =>
+  Math.round(price / MONTHS[period]);
 
-/** Saved over the period against paying monthly. */
-export const periodSaving = (monthly: number, period: BillingPeriod) =>
-  monthly * MONTHS[period] - periodPrice(monthly, period);
+/** Saved over the period against paying monthly; 0 when there is nothing to compare. */
+export function periodSaving(p: Prices, period: BillingPeriod): number {
+  const month = priceOf(p, "month");
+  const price = priceOf(p, period);
+  if (month === undefined || price === undefined) return 0;
+  return Math.max(0, month * MONTHS[period] - price);
+}
 
-/**
- * The add-ons a plan is charged for: what was ticked, plus anything those
- * need, less what the plan already includes. In price-list order.
- */
-export function chargedAddOns(picked: ModuleId[], plan: AddOnPlanId): AddOn[] {
-  const needed = new Set<ModuleId>(picked);
-  for (const a of addOns) {
-    if (needed.has(a.id) && a.requires) needed.add(a.requires);
+/** "2 months free" or "Save 5%", when every online plan saves at least that. */
+export function periodBadge(d: PlansData, period: BillingPeriod): string | null {
+  const shares = onlinePlans(d)
+    .filter((p) => priceOf(p.prices, period) !== undefined)
+    .map(
+      (p) =>
+        periodSaving(p.prices, period) /
+        ((priceOf(p.prices, "month") ?? 0) * MONTHS[period] || Infinity)
+    );
+  // The smallest saving, so no plan is promised more than it gives.
+  const least = shares.length ? Math.min(...shares) : 0;
+  const months = least * MONTHS[period];
+  if (months >= 1 && Math.abs(months - Math.round(months)) < 0.001) {
+    const n = Math.round(months);
+    return `${n} month${n === 1 ? "" : "s"} free`;
   }
-  return addOns.filter(
-    (a) => needed.has(a.id) && !addOnPlans[plan].includes.includes(a.id)
-  );
+  const percent = Math.floor(least * 100 + 1e-6);
+  return percent > 0 ? `Save ${percent}%` : null;
+}
+
+/** The picked add-ons with what they need, less what the plan has or does not sell. */
+export function chargedAddOns(picked: string[], plan: Plan): string[] {
+  const needed = new Set<string>();
+  const add = (k: string) => {
+    if (needed.has(k) || !plan.addOns[k]) return;
+    needed.add(k);
+    const on = moduleInfo[k]?.requires;
+    if (on) add(on);
+  };
+  picked.forEach(add);
+  return moduleOrder([...needed]).filter((k) => !plan.modules.includes(k));
+}
+
+/** [keys] in the order this site lists modules; ones it does not know go last. */
+export function moduleOrder(keys: string[]): string[] {
+  const order = Object.keys(moduleInfo);
+  const at = (k: string) => (order.includes(k) ? order.indexOf(k) : order.length);
+  return [...keys].sort((a, b) => at(a) - at(b));
 }
 
 /** Ticks or unticks a module. Unticking one drops whatever depends on it. */
-export function toggleAddOn(
-  picked: ModuleId[],
-  id: ModuleId,
-  plan: AddOnPlanId
-): ModuleId[] {
-  const on = chargedAddOns(picked, plan).some((a) => a.id === id);
-  if (!on) return [...picked, id];
-  return picked.filter(
-    (p) => p !== id && addOns.find((a) => a.id === p)?.requires !== id
-  );
+export function toggleAddOn(picked: string[], id: string, plan: Plan): string[] {
+  if (!chargedAddOns(picked, plan).includes(id)) return [...picked, id];
+  return picked.filter((p) => p !== id && moduleInfo[p]?.requires !== id);
 }
 
-/** Users above what the plan includes; these are charged one by one. */
-export const extraUsers = (plan: AddOnPlanId, teamSize: number) =>
-  Math.max(0, teamSize - addOnPlans[plan].users);
-
+/** Null when the plan is not sold for this period. */
 export function priceSummary(
-  plan: AddOnPlanId,
-  picked: ModuleId[],
+  d: PlansData,
+  plan: Plan,
+  picked: string[],
   period: BillingPeriod,
-  teamSize: number = addOnPlans[plan].users
+  teamSize: number = plan.users ?? 1
 ) {
-  const lines = chargedAddOns(picked, plan).map((addOn) => ({
-    addOn,
-    price: periodPrice(addOn.monthly, period),
+  const planPrice = priceOf(plan.prices, period);
+  if (planPrice === undefined) return null;
+  const lines = chargedAddOns(picked, plan).map((id) => ({
+    id,
+    price: priceOf(plan.addOns[id], period) ?? 0,
   }));
-  const planPrice = periodPrice(addOnPlans[plan].monthly, period);
-  const extra = extraUsers(plan, teamSize);
-  const extraPrice = extra * periodPrice(EXTRA_USER_MONTHLY, period);
+  const extra = Math.max(0, teamSize - (plan.users ?? teamSize));
+  const extraPrice = extra * (priceOf(plan.extraUser, period) ?? 0);
   const subtotal = lines.reduce((sum, l) => sum + l.price, planPrice + extraPrice);
-  const gst = Math.round(subtotal * GST_PERCENT) / 100;
+  const gst = Math.round(subtotal * d.gstPercent) / 100;
   return { planPrice, extra, extraPrice, lines, subtotal, gst, total: subtotal + gst };
+}
+
+/** The cheapest way to buy [modules] by the month, or null when no plan sells them all. */
+export function cheapestFor(d: PlansData, modules: string[]) {
+  const options = onlinePlans(d)
+    .filter((p) => modules.every((m) => p.modules.includes(m) || p.addOns[m]))
+    .flatMap((plan) => {
+      const summary = priceSummary(d, plan, modules, "month");
+      return summary ? [{ plan, summary }] : [];
+    });
+  options.sort((a, b) => a.summary.subtotal - b.summary.subtotal);
+  return options[0] ?? null;
 }
 
 /** ₹1,30,000, or ₹2,308.50 when there are paise. */
@@ -205,28 +233,22 @@ export function formatRupees(amount: number): string {
   })}`;
 }
 
-/**
- * Contact link that carries the plan, billing period and add-ons, plus the
- * team size when it is above what the plan includes.
- */
-export function enquiryHref(
-  plan: AddOnPlanId,
-  picked: ModuleId[],
-  period: BillingPeriod,
-  teamSize: number = addOnPlans[plan].users
-): string {
-  const billing = billingPeriods.find((p) => p.id === period)!.label.toLowerCase();
-  const items = [
-    `${addOnPlans[plan].name} plan (${billing})`,
-    ...(extraUsers(plan, teamSize) > 0 ? [`${teamSize} users`] : []),
-    ...chargedAddOns(picked, plan).map((a) => a.name),
-  ];
-  return contactHref(items.join(", "));
-}
-
-/** Title and description of /pricing, shared by its metadata and structured data. */
-export const pricingPageTitle = "Pricing — Basic, Pro and Customize Plans | Deetzo";
-export const pricingPageDescription = `Basic is ${formatRupees(addOnPlans.basic.monthly)} a month for up to ${addOnPlans.basic.users} users and Pro is ${formatRupees(addOnPlans.pro.monthly)} for up to ${addOnPlans.pro.users}. Or we customize Deetzo for your business. Prices exclude GST.`;
-
 export const contactHref = (modules: string) =>
   `/contact?interest=${encodeURIComponent("Custom Pricing")}&modules=${encodeURIComponent(modules)}`;
+
+/** The contact form, filled in with the selection. */
+export function enquiryHref(
+  plan: Plan,
+  picked: string[],
+  period: BillingPeriod,
+  teamSize?: number
+): string {
+  const label = billingPeriods.find((p) => p.id === period)!.label.toLowerCase();
+  return contactHref(
+    [
+      `${plan.name} plan (${label})`,
+      ...(teamSize && teamSize > (plan.users ?? 0) ? [`${teamSize} users`] : []),
+      ...chargedAddOns(picked, plan).map(moduleName),
+    ].join(", ")
+  );
+}

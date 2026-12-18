@@ -7,29 +7,17 @@ import {
   IndustryFaq,
   IndustryHero,
   industryMetadata,
-  IndustryPriceCard,
   IndustrySteps,
 } from "@/components/IndustrySections";
 import { screenshotSources } from "@/lib/screenshots";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
-import {
-  addOnPlans,
-  addOns,
-  enquiryHref,
-  EXTRA_USER_MONTHLY,
-  formatRupees,
-  priceSummary,
-} from "@/lib/pricing";
+import { LiveCostAnswer, LiveFrom, LivePriceCard } from "@/components/LivePrices";
 
-// Prices come from src/lib/pricing.ts, so this page follows the pricing page.
-const basic = addOnPlans.basic;
-const manufacturing = addOns.find((a) => a.id === "manufacturing")!;
-const fromPrice = formatRupees(
-  priceSummary("basic", ["manufacturing"], "month").subtotal
-);
+// What this page is priced for; the prices are live (LivePrices.tsx).
+const modules = ["inventory", "purchases", "sales", "manufacturing"];
 
 const title = "Manufacturing ERP Software for Indian Factories | Deetzo";
-const description = `Manufacturing ERP for small and mid-sized Indian factories: BOMs, work orders, job work, quality checks and GST invoicing. From ${fromPrice} a month + GST.`;
+const description = `Manufacturing ERP for small and mid-sized Indian factories: BOMs, work orders, job work, quality checks and GST invoicing.`;
 
 export const metadata: Metadata = industryMetadata(
   "/manufacturing-erp",
@@ -38,7 +26,7 @@ export const metadata: Metadata = industryMetadata(
   "Deetzo manufacturing ERP software for Indian factories"
 );
 
-const demoHref = demoHrefFor(manufacturing.name);
+const demoHref = demoHrefFor("Manufacturing & Quality");
 
 const steps = [
   {
@@ -116,7 +104,7 @@ const gates = [
 const faqs = [
   {
     q: "How much does manufacturing ERP cost with Deetzo?",
-    a: `${fromPrice} a month plus GST for up to ${basic.users} users: the Basic plan at ${formatRupees(basic.monthly)} and ${manufacturing.name} at ${formatRupees(manufacturing.monthly)}. Extra users are ${formatRupees(EXTRA_USER_MONTHLY)} each a month. Pay yearly and you get 12 months for the price of 10.`,
+    a: <LiveCostAnswer modules={modules} />,
   },
   {
     q: "Can I see material shortages before production starts?",
@@ -147,7 +135,7 @@ export default function ManufacturingErpPage() {
       <IndustryHero
         title="Manufacturing ERP software for Indian factories"
         intro="Deetzo runs bills of materials, material planning, work orders, job work, quality checks and GST invoicing in one system. The sales desk, the store and the shop floor all work from the same order."
-        price={`From ${fromPrice} a month + GST for up to ${basic.users} users`}
+        price={<LiveFrom modules={modules} />}
         demoHref={demoHref}
         tour={{ href: "/demo#bom", label: "See the production screens" }}
         image={{
@@ -261,21 +249,7 @@ export default function ManufacturingErpPage() {
       <section className="border-y border-slate-200 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-            <IndustryPriceCard
-              rows={[
-                {
-                  label: `Basic plan, up to ${basic.users} users`,
-                  note: "Sales and GST invoicing, inventory, purchases, tasks and documents",
-                  price: formatRupees(basic.monthly),
-                },
-                {
-                  label: manufacturing.name,
-                  price: formatRupees(manufacturing.monthly),
-                },
-              ]}
-              total={fromPrice}
-              askHref={enquiryHref("basic", ["manufacturing"], "month")}
-            />
+            <LivePriceCard modules={modules} />
             <div>
               <h2 className="text-2xl font-bold text-foreground">Who it suits</h2>
               <p className="mt-4 text-muted leading-relaxed">

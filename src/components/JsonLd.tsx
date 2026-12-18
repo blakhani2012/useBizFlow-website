@@ -8,13 +8,6 @@
  * from `pageStructuredData` so search engines can tell pages apart.
  */
 
-import {
-  addOnPlans,
-  formatRupees,
-  priceSummary,
-  pricingPageDescription,
-  pricingPageTitle,
-} from "@/lib/pricing";
 import { PHONE_E164, socialLinks } from "@/lib/social";
 
 const SITE_URL = "https://deetzo.com";
@@ -161,22 +154,7 @@ export const siteStructuredData: Record<string, unknown> = {
         height: 874,
         caption: "Deetzo CRM dashboard with the pipeline and today's follow-ups",
       },
-      offers: Object.values(addOnPlans).map((plan) => ({
-        "@type": "Offer",
-        name: `${plan.name} plan`,
-        description: `Up to ${plan.users} users, billed monthly`,
-        url: `${SITE_URL}/pricing`,
-        price: plan.monthly,
-        priceCurrency: "INR",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: plan.monthly,
-          priceCurrency: "INR",
-          // UN/CEFACT code for a month.
-          unitCode: "MON",
-          valueAddedTaxIncluded: false,
-        },
-      })),
+      // Offers are on /pricing (LiveOffers), where the prices are.
       softwareHelp: {
         "@type": "CreativeWork",
         url: `${SITE_URL}/features`,
@@ -299,8 +277,9 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
   "/pricing": pageGraph({
     type: "WebPage",
     path: "/pricing",
-    name: pricingPageTitle,
-    description: pricingPageDescription,
+    name: "Pricing — Basic, Pro and Customize Plans | Deetzo",
+    description:
+      "See what each Deetzo plan includes and costs. Add users and modules as you grow, or have us customize Deetzo for your business.",
     about: "software",
     image: { url: "/og/pricing.png", width: 1200, height: 630 },
     crumb: "Pricing",
@@ -309,9 +288,7 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
     type: "WebPage",
     path: "/manufacturing-erp",
     name: "Manufacturing ERP Software for Indian Factories | Deetzo",
-    description: `Manufacturing ERP for small and mid-sized Indian factories: BOMs, work orders, job work, quality checks and GST invoicing. From ${formatRupees(
-      priceSummary("basic", ["manufacturing"], "month").subtotal
-    )} a month + GST.`,
+    description: `Manufacturing ERP for small and mid-sized Indian factories: BOMs, work orders, job work, quality checks and GST invoicing.`,
     about: "software",
     image: { url: "/og/manufacturing-erp.png", width: 1200, height: 630 },
     crumb: "Manufacturing ERP",
@@ -320,9 +297,7 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
     type: "WebPage",
     path: "/trading-erp",
     name: "Trading ERP Software for Wholesalers & Distributors | Deetzo",
-    description: `Trading ERP for Indian wholesalers, distributors and importers: stock, purchases, GST invoices, e-way bills and landed cost. From ${formatRupees(
-      priceSummary("basic", [], "month").subtotal
-    )} a month + GST.`,
+    description: `Trading ERP for Indian wholesalers, distributors and importers: stock, purchases, GST invoices, e-way bills and landed cost.`,
     about: "software",
     image: { url: "/og/trading-erp.png", width: 1200, height: 630 },
     crumb: "Trading ERP",
@@ -331,9 +306,7 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
     type: "WebPage",
     path: "/services-erp",
     name: "ERP Software for Service Companies in India | Deetzo",
-    description: `ERP for Indian service companies: quotations, projects, timesheets, support requests, GST invoices and repeat AMC billing. From ${formatRupees(
-      priceSummary("basic", ["crm", "projects"], "month").subtotal
-    )} a month + GST.`,
+    description: `ERP for Indian service companies: quotations, projects, timesheets, support requests, GST invoices and repeat AMC billing.`,
     about: "software",
     image: { url: "/og/services-erp.png", width: 1200, height: 630 },
     crumb: "Services ERP",

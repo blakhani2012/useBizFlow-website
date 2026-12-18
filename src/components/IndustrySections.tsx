@@ -63,7 +63,7 @@ export function IndustryHero({
 }: {
   title: string;
   intro: string;
-  price: string;
+  price: React.ReactNode;
   demoHref: string;
   tour: { href: string; label: string };
   image: { src: string; alt: string };
@@ -159,7 +159,7 @@ export function IndustryCapabilities({
   items,
 }: {
   title: string;
-  items: { title: string; detail: string }[];
+  items: { title: string; detail: React.ReactNode }[];
 }) {
   return (
     <section className="bg-white py-16 sm:py-20">
@@ -233,7 +233,7 @@ export function IndustryPriceCard({
   );
 }
 
-export function IndustryFaq({ faqs }: { faqs: { q: string; a: string }[] }) {
+export function IndustryFaq({ faqs }: { faqs: { q: string; a: React.ReactNode }[] }) {
   return (
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-6 lg:px-8">

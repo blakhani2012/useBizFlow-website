@@ -17,73 +17,37 @@ import {
   Users,
 } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
+import { signUpHref, useLivePlans } from "@/lib/plans";
 import {
-  addOnName,
-  addOnPlans,
-  addOns,
-  billingPeriods,
   chargedAddOns,
   contactHref,
   enquiryHref,
-  EXTRA_USER_MONTHLY,
   formatRupees,
-  GST_PERCENT,
-  periodPrice,
+  moduleInfo,
+  moduleName,
+  moduleOrder,
+  onlinePlans,
+  periodBadge,
   periodSaving,
+  periodsSold,
   perMonth,
+  priceOf,
   priceSummary,
   toggleAddOn,
-  type AddOnPlanId,
   type BillingPeriod,
-  type ModuleId,
+  type Plan,
+  type PlansData,
 } from "@/lib/pricing";
 
-const planCards: {
-  id: AddOnPlanId | "customize";
-  name: string;
-  tagline: string;
-  team: string;
-  bullets: string[];
-  tag?: string;
-}[] = [
-  {
-    id: "basic",
-    name: "Basic",
-    tagline: "Sell, buy and track stock in one place",
-    team: `Up to ${addOnPlans.basic.users} users`,
-    bullets: ["Sales & GST invoicing", "Inventory", "Purchases", "Tasks & Documents"],
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    tagline: "Add CRM, projects and accounting",
-    team: `Up to ${addOnPlans.pro.users} users`,
-    tag: "Most popular",
-    bullets: [
-      "Everything in Basic",
-      "CRM & quotations",
-      "Projects",
-      "Books & Accounting",
-      "Advanced Reports",
-    ],
-  },
-  {
-    id: "customize",
-    name: "Customize",
-    tagline: "Deetzo set up around how you work",
-    team: "Any team size",
-    bullets: [
-      "Everything in Pro, plus any other module",
-      "Your own fields, forms and approval steps",
-      "Quotations and invoices in your format",
-      "Integrations with your other systems",
-      "Custom screens and reports",
-      "Your data moved in for you",
-    ],
-  },
+const included = [
+  { icon: Smartphone, label: "Web and mobile apps" },
+  { icon: ShieldCheck, label: "Role-based access" },
+  { icon: Bell, label: "Push and email notifications" },
+  { icon: LifeBuoy, label: "Onboarding and support" },
+  { icon: RefreshCw, label: "Regular updates" },
 ];
 
-/** What the Customize plan covers, for the section its card links to. */
+/** What can be customized, for the section the contact plan's card links to. */
 const customizations = [
   {
     title: "Fields and forms",
@@ -114,75 +78,115 @@ const customizations = [
   },
 ];
 
-const included = [
-  { icon: Smartphone, label: "Web and mobile apps" },
-  { icon: ShieldCheck, label: "Role-based access" },
-  { icon: Bell, label: "Push and email notifications" },
-  { icon: LifeBuoy, label: "Onboarding and support" },
-  { icon: RefreshCw, label: "Regular updates" },
-];
+/** The plan sold by quote, which the customization copy is about. */
+const contactPlan = (data: PlansData) =>
+  data.plans.find((p) => p.saleMode === "contact");
 
-/** Team size from which Pro costs less than Basic plus extra users. */
-const proCheaperFrom =
-  addOnPlans.basic.users +
-  Math.floor(
-    (addOnPlans.pro.monthly - addOnPlans.basic.monthly) / EXTRA_USER_MONTHLY
-  ) +
-  1;
-
-const faqs = [
-  {
-    q: "Can I add modules to Basic or Pro?",
-    a: "Yes. Add any module at any time. You pay only for the days left in your current period, and it then renews with your plan.",
-  },
-  {
-    q: "What if my team outgrows the plan?",
-    a: `Add extra users for ${formatRupees(EXTRA_USER_MONTHLY)} per user a month. Basic includes ${addOnPlans.basic.users} users and Pro includes ${addOnPlans.pro.users}. From ${proCheaperFrom} users, Pro costs less than Basic with extra users. The Customize plan has no user limit.`,
-  },
-  {
-    q: "Do I save by paying for longer?",
-    a: "Yes. Quarterly is 5% less than paying monthly. Yearly gives you 12 months for the price of 10.",
-  },
-  {
-    q: "Is GST included?",
-    a: `No. ${GST_PERCENT}% GST is added to the prices shown.`,
-  },
-  {
-    q: "Can I send quotations on Basic?",
-    a: "Quotations come with the CRM module. Add CRM to Basic for ₹1,000 a month, or choose Pro, which includes it.",
-  },
-  {
-    q: "How is the Customize plan priced?",
-    a: "By quote. The price depends on your team size, the modules you need and the work to customize Deetzo. We agree it with you before we start.",
-  },
-  {
-    q: "Are customization and integrations included?",
-    a: "They are part of your quote on the Customize plan. On Basic and Pro, customization, integrations and data migration are quoted separately.",
-  },
-];
-
-const cheapestAddOn = Math.min(...addOns.map((a) => a.monthly));
+/** Answers that quote prices follow the plans on sale; the rest are fixed. */
+function faqsFor(data: PlansData) {
+  const plans = onlinePlans(data);
+  const names = plans.map((p) => p.name).join(" or ");
+  const withUsers = plans.filter(
+    (p) => priceOf(p.extraUser, "month") !== undefined
+  );
+  const savings = periodsSold(data).flatMap((b) => {
+    const badge = periodBadge(data, b.id);
+    return badge ? [`${b.label}: ${badge.replace(/^S/, "s")}.`] : [];
+  });
+  const contact = contactPlan(data);
+  return [
+    {
+      q: `Can I add modules to ${names || "a plan"}?`,
+      a: "Yes. Add any module the plan offers at any time. You pay only for the days left in your current period, and it then renews with your plan.",
+    },
+    ...(withUsers.length
+      ? [
+          {
+            q: "What if my team outgrows the plan?",
+            a: `Add extra users, or change to a bigger plan. ${withUsers
+              .map(
+                (p) =>
+                  `${p.name} includes ${p.users} users; each extra one is ${formatRupees(
+                    priceOf(p.extraUser, "month")!
+                  )} a month.`
+              )
+              .join(" ")}${
+              contact && !contact.users
+                ? ` The ${contact.name} plan has no user limit.`
+                : ""
+            }`,
+          },
+        ]
+      : []),
+    {
+      q: "Will my price change if you change your plans?",
+      a: "Not without notice. You keep the plan and price you bought when you renew. If that has to change, we email you at least 30 days before the renewal it applies to.",
+    },
+    ...(savings.length
+      ? [{ q: "Do I save by paying for longer?", a: `Yes. ${savings.join(" ")}` }]
+      : []),
+    {
+      q: "Is GST included?",
+      a: `No. ${data.gstPercent}% GST is added to the prices shown.`,
+    },
+    ...(contact
+      ? [
+          {
+            q: `How is the ${contact.name} plan priced?`,
+            a: "By quote. The price depends on your team size, the modules you need and the work to customize Deetzo. We agree it with you before we start.",
+          },
+        ]
+      : []),
+    {
+      q: "Are customization and integrations included?",
+      a: contact
+        ? `They are part of your quote on the ${contact.name} plan. On other plans, customization, integrations and data migration are quoted separately.`
+        : "Customization, integrations and data migration are quoted separately.",
+    },
+  ];
+}
 
 export default function PricingPage() {
-  const [period, setPeriod] = useState<BillingPeriod>("month");
-  const [plan, setPlan] = useState<AddOnPlanId>("basic");
-  const [picked, setPicked] = useState<ModuleId[]>([]);
+  const data = useLivePlans();
+  const [wantedPeriod, setPeriod] = useState<BillingPeriod>("month");
+  const [wantedPlan, setPlan] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
   // What is typed in the team size box, which can be below the plan's included
   // users mid-typing. Null shows the included number; teamSize never goes below it.
   const [teamInput, setTeamInput] = useState<string | null>(null);
 
-  const { name: planName, users: includedUsers } = addOnPlans[plan];
-  const teamSize = Math.max(includedUsers, Number(teamInput));
-  const charged = chargedAddOns(picked, plan).map((a) => a.id);
-  const summary = priceSummary(plan, picked, period, teamSize);
-  const extraUserPrice = formatRupees(periodPrice(EXTRA_USER_MONTHLY, period));
+  // A publish can take away what was chosen, so fall back to what is sold.
+  const online = onlinePlans(data);
+  const periods = periodsSold(data);
+  const period = periods.some((b) => b.id === wantedPeriod)
+    ? wantedPeriod
+    : (periods[0]?.id ?? "month");
+  const sold = online.filter((p) => priceOf(p.prices, period) !== undefined);
+  const plan = sold.find((p) => p.planId === wantedPlan) ?? sold[0];
+  const includedUsers = plan?.users ?? 1;
+  const extraUser = priceOf(plan?.extraUser, period);
+  const teamSize =
+    extraUser === undefined
+      ? includedUsers
+      : Math.max(includedUsers, Number(teamInput));
+  const charged = plan ? chargedAddOns(picked, plan) : [];
+  const summary = plan && priceSummary(data, plan, picked, period, teamSize);
+  const listed = plan ? moduleOrder([...plan.modules, ...Object.keys(plan.addOns)]) : [];
   const changeTeam = (by: number) =>
     setTeamInput(String(Math.min(9999, Math.max(includedUsers, teamSize + by))));
-  const choosePlan = (id: AddOnPlanId) => {
-    if (id === plan) return;
+  const choosePlan = (id: string) => {
+    if (id === plan?.planId) return;
     setPlan(id);
     setTeamInput(null);
   };
+  /** To the app's sign-up once the plans are known to be live there, else a demo. */
+  const buyHref = (p: Plan, users?: number) =>
+    data.live
+      ? signUpHref(p, picked, period, users)
+      : enquiryHref(p, picked, period, users);
+  const buyLabel = data.live ? "Start free trial" : "Book a free demo";
+  const faqs = faqsFor(data);
+  const contact = contactPlan(data);
 
   return (
     <>
@@ -195,15 +199,14 @@ export default function PricingPage() {
               Simple plans, and you only add what you need
             </h1>
             <p className="mt-5 text-lg text-muted leading-relaxed">
-              Start with Basic or Pro and add users and modules as you grow. Pay
-              monthly, quarterly or yearly.
+              Start with a plan and add users and modules as you grow.
             </p>
           </div>
 
-          <fieldset className="mt-10 mx-auto max-w-lg">
+          <fieldset className="mt-10 mx-auto max-w-lg" hidden={periods.length < 2}>
             <legend className="sr-only">Billing period</legend>
-            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200 bg-surface p-1">
-              {billingPeriods.map((b) => (
+            <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl border border-slate-200 bg-surface p-1">
+              {periods.map((b) => (
                 <label
                   key={b.id}
                   className={`flex cursor-pointer flex-col items-center justify-center rounded-xl px-2 py-2.5 text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/50 ${
@@ -221,13 +224,13 @@ export default function PricingPage() {
                     className="sr-only"
                   />
                   <span className="text-sm font-semibold">{b.label}</span>
-                  {b.saving && (
+                  {periodBadge(data, b.id) && (
                     <span
                       className={`text-xs ${
                         period === b.id ? "text-violet-100" : "text-primary"
                       }`}
                     >
-                      {b.saving}
+                      {periodBadge(data, b.id)}
                     </span>
                   )}
                 </label>
@@ -235,46 +238,61 @@ export default function PricingPage() {
             </div>
           </fieldset>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-3 lg:gap-6">
-            {planCards.map((card) => {
-              const addOnPlan = card.id === "customize" ? null : card.id;
-              const monthly = addOnPlan ? addOnPlans[addOnPlan].monthly : 0;
+          <div
+            className={`mt-12 grid gap-8 lg:gap-6 ${
+              data.plans.length % 3 === 0
+                ? "lg:grid-cols-3"
+                : data.plans.length % 4 === 0
+                  ? "lg:grid-cols-4"
+                  : data.plans.length === 1
+                    ? "mx-auto max-w-md"
+                    : "lg:grid-cols-2"
+            }`}
+          >
+            {data.plans.map((card) => {
+              const isOnline = card.saleMode === "online";
+              const price = priceOf(card.prices, period);
+              const extra = priceOf(card.extraUser, period);
+              const saving = periodSaving(card.prices, period);
+              const addOnPrices = Object.values(card.addOns).flatMap(
+                (p) => priceOf(p, period) ?? []
+              );
               return (
                 <div
-                  key={card.id}
+                  key={card.planId}
                   className={`relative flex flex-col rounded-2xl bg-white p-8 ${
-                    card.tag
+                    card.badge
                       ? "border border-primary ring-1 ring-primary shadow-lg shadow-primary/10"
                       : "border border-slate-200"
                   }`}
                 >
-                  {card.tag && (
+                  {card.badge && (
                     <div className="absolute -top-3.5 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
-                      {card.tag}
+                      {card.badge}
                     </div>
                   )}
                   <h2 className="text-2xl font-bold text-foreground">{card.name}</h2>
                   <p className="mt-1 text-sm text-muted">{card.tagline}</p>
 
                   <div className="mt-6 min-h-20">
-                    {addOnPlan ? (
+                    {isOnline && price !== undefined ? (
                       <>
                         <p className="flex flex-wrap items-baseline gap-x-2">
                           <span className="text-4xl font-bold text-foreground">
-                            {formatRupees(periodPrice(monthly, period))}
+                            {formatRupees(price)}
                           </span>
                           <span className="text-sm text-muted">/{period} + GST</span>
                         </p>
                         <p className="mt-2 text-sm text-muted">
                           {period === "month"
                             ? "Billed monthly"
-                            : `Works out to ${formatRupees(
-                                perMonth(monthly, period)
-                              )}/month. You save ${formatRupees(
-                                periodSaving(monthly, period)
-                              )}.`}
+                            : `Works out to ${formatRupees(perMonth(price, period))}/month.${
+                                saving > 0 ? ` You save ${formatRupees(saving)}.` : ""
+                              }`}
                         </p>
                       </>
+                    ) : isOnline ? (
+                      <p className="text-sm text-muted">Not sold for this period</p>
                     ) : (
                       <>
                         <p className="text-4xl font-bold text-foreground">Contact us</p>
@@ -287,10 +305,11 @@ export default function PricingPage() {
 
                   <p className="mt-6 flex items-center gap-2 text-sm font-semibold text-foreground">
                     <Users className="h-4 w-4 text-primary" aria-hidden="true" />
-                    {card.team}
+                    {card.users ? `Up to ${card.users} users` : "Any team size"}
                   </p>
                   <p className="mt-1 pl-6 text-sm text-muted lg:min-h-5">
-                    {addOnPlan && `Extra users ${extraUserPrice} each/${period}`}
+                    {extra !== undefined &&
+                      `Extra users ${formatRupees(extra)} each/${period}`}
                   </p>
                   <ul className="mt-4 space-y-3">
                     {card.bullets.map((b) => (
@@ -308,35 +327,34 @@ export default function PricingPage() {
                   <div className="mt-auto pt-8">
                     <Link
                       href={
-                        addOnPlan
-                          ? enquiryHref(
-                              addOnPlan,
-                              picked,
-                              period,
-                              addOnPlan === plan ? teamSize : undefined
+                        isOnline
+                          ? buyHref(
+                              card,
+                              card.planId === plan?.planId ? teamSize : undefined
                             )
-                          : contactHref("Customize plan")
+                          : contactHref(`${card.name} plan`)
                       }
                       className={`flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors ${
-                        card.tag
+                        card.badge
                           ? "bg-primary text-white hover:bg-primary-dark"
                           : "border border-slate-300 text-foreground hover:border-primary hover:text-primary"
                       }`}
                     >
-                      {addOnPlan ? "Book a free demo" : "Contact us"}
+                      {isOnline ? buyLabel : "Contact us"}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <p className="mt-3 min-h-5 text-center text-sm text-muted">
-                      {addOnPlan ? (
+                      {addOnPrices.length > 0 && (
                         <a
                           href="#add-modules"
-                          onClick={() => choosePlan(addOnPlan)}
+                          onClick={() => choosePlan(card.planId)}
                           className="underline-offset-4 hover:text-primary hover:underline"
                         >
                           Add any module from{" "}
-                          {formatRupees(periodPrice(cheapestAddOn, period))}/{period}
+                          {formatRupees(Math.min(...addOnPrices))}/{period}
                         </a>
-                      ) : (
+                      )}
+                      {card === contact && (
                         <a
                           href="#customize"
                           className="underline-offset-4 hover:text-primary hover:underline"
@@ -351,18 +369,19 @@ export default function PricingPage() {
             })}
           </div>
           <p className="mt-8 text-center text-sm text-muted">
-            Prices are in rupees and exclude {GST_PERCENT}% GST. You pay for the
+            Prices are in rupees and exclude {data.gstPercent}% GST. You pay for the
             whole period at the start. Users include the business owner.
           </p>
         </div>
       </section>
 
       {/* Add users and modules */}
+      {plan && summary && (
       <section id="add-modules" className="scroll-mt-16 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-3xl font-bold text-foreground">
-              Add users and modules to Basic or Pro
+              Add users and modules to your plan
             </h2>
             <p className="mt-3 text-muted">
               Pick a plan, set your team size, tick the modules you need, and see
@@ -370,14 +389,14 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <fieldset className="mt-8 flex justify-center">
+          <fieldset className="mt-8 flex justify-center" hidden={sold.length < 2}>
             <legend className="sr-only">Plan to add users and modules to</legend>
             <div className="inline-flex gap-1 rounded-full border border-slate-200 bg-white p-1">
-              {(Object.keys(addOnPlans) as AddOnPlanId[]).map((id) => (
+              {sold.map(({ planId: id, name }) => (
                 <label
                   key={id}
                   className={`cursor-pointer rounded-full px-8 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/50 ${
-                    plan === id
+                    plan.planId === id
                       ? "bg-primary text-white"
                       : "text-foreground hover:bg-slate-100"
                   }`}
@@ -386,11 +405,11 @@ export default function PricingPage() {
                     type="radio"
                     name="add-on-plan"
                     value={id}
-                    checked={plan === id}
+                    checked={plan.planId === id}
                     onChange={() => choosePlan(id)}
                     className="sr-only"
                   />
-                  {addOnPlans[id].name}
+                  {name}
                 </label>
               ))}
             </div>
@@ -398,6 +417,7 @@ export default function PricingPage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             <div className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-2">
+              {extraUser !== undefined && (
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:col-span-2">
                 <div>
                   <label
@@ -407,8 +427,8 @@ export default function PricingPage() {
                     Team size
                   </label>
                   <p id="team-size-help" className="mt-1 text-sm text-muted">
-                    {planName} includes {includedUsers} users. Extra users are{" "}
-                    {extraUserPrice} each/{period}.
+                    {plan.name} includes {includedUsers} users. Extra users are{" "}
+                    {formatRupees(extraUser)} each/{period}.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -444,16 +464,19 @@ export default function PricingPage() {
                   </button>
                 </div>
               </div>
-              {addOns.map((a) => {
-                const inPlan = addOnPlans[plan].includes.includes(a.id);
-                const isOn = inPlan || charged.includes(a.id);
+              )}
+              {listed.map((id) => {
+                const inPlan = plan.modules.includes(id);
+                const isOn = inPlan || charged.includes(id);
+                const info = moduleInfo[id];
+                const price = priceOf(plan.addOns[id], period);
                 const needs =
-                  a.requires && !addOnPlans[plan].includes.includes(a.requires)
-                    ? addOnName(a.requires)
+                  info?.requires && !inPlan && !plan.modules.includes(info.requires)
+                    ? moduleName(info.requires)
                     : null;
                 return (
                   <label
-                    key={a.id}
+                    key={id}
                     className={`flex gap-3 rounded-2xl border p-5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/50 ${
                       inPlan
                         ? "border-slate-200 bg-slate-100"
@@ -466,7 +489,7 @@ export default function PricingPage() {
                       type="checkbox"
                       checked={isOn}
                       disabled={inPlan}
-                      onChange={() => setPicked((p) => toggleAddOn(p, a.id, plan))}
+                      onChange={() => setPicked((p) => toggleAddOn(p, id, plan))}
                       className="sr-only"
                     />
                     <span
@@ -484,22 +507,22 @@ export default function PricingPage() {
                     <span className="flex-1">
                       <span className="flex items-start justify-between gap-3">
                         <span className="text-sm font-semibold text-foreground">
-                          {a.name}
+                          {moduleName(id)}
                         </span>
                         <span className="shrink-0 text-right text-sm font-semibold text-foreground">
                           {inPlan ? (
                             "Included"
                           ) : (
                             <>
-                              {formatRupees(periodPrice(a.monthly, period))}
+                              {formatRupees(price ?? 0)}
                               <span className="font-normal text-muted">/{period}</span>
                             </>
                           )}
                         </span>
                       </span>
                       <span className="mt-1 block text-sm text-muted leading-relaxed">
-                        {a.description}
-                        {a.perMailbox && ". Price per mailbox"}
+                        {info?.description}
+                        {!inPlan && info?.perMailbox && ". Price per mailbox"}
                         {needs && `. Needs ${needs}`}
                       </span>
                     </span>
@@ -513,7 +536,7 @@ export default function PricingPage() {
                 <h3 className="text-lg font-bold text-foreground">Your total</h3>
                 <dl className="mt-4 space-y-2.5 text-sm">
                   <div className="flex justify-between gap-4">
-                    <dt className="text-foreground">{planName} plan</dt>
+                    <dt className="text-foreground">{plan.name} plan</dt>
                     <dd className="font-medium text-foreground">
                       {formatRupees(summary.planPrice)}
                     </dd>
@@ -528,11 +551,11 @@ export default function PricingPage() {
                       </dd>
                     </div>
                   )}
-                  {summary.lines.map(({ addOn, price }) => (
-                    <div key={addOn.id} className="flex justify-between gap-4">
+                  {summary.lines.map(({ id, price }) => (
+                    <div key={id} className="flex justify-between gap-4">
                       <dt className="text-muted">
-                        {addOn.name}
-                        {addOn.perMailbox && " (1 mailbox)"}
+                        {moduleName(id)}
+                        {moduleInfo[id]?.perMailbox && " (1 mailbox)"}
                       </dt>
                       <dd className="text-foreground">{formatRupees(price)}</dd>
                     </div>
@@ -542,7 +565,7 @@ export default function PricingPage() {
                     <dd className="text-foreground">{formatRupees(summary.subtotal)}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-muted">GST {GST_PERCENT}%</dt>
+                    <dt className="text-muted">GST {data.gstPercent}%</dt>
                     <dd className="text-foreground">{formatRupees(summary.gst)}</dd>
                   </div>
                 </dl>
@@ -558,22 +581,26 @@ export default function PricingPage() {
                   </span>
                 </p>
                 <Link
-                  href={enquiryHref(plan, picked, period, teamSize)}
+                  href={buyHref(plan, teamSize)}
                   className="mt-6 flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
                 >
-                  Book a free demo
+                  {buyLabel}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <p className="mt-3 text-center text-sm text-muted">
-                  Your selection is added to the enquiry form.
+                  {data.live
+                    ? "Your selection is filled in for you. No card needed."
+                    : "Your selection is added to the enquiry form."}
                 </p>
               </div>
             </div>
           </div>
         </div>
       </section>
+      )}
 
-      {/* Customize plan */}
+      {/* What the plan sold by quote covers */}
+      {contact && (
       <section id="customize" className="scroll-mt-16 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
@@ -582,13 +609,10 @@ export default function PricingPage() {
                 Customize Deetzo for your business
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
-                On the Customize plan, we set up Deetzo around your process, so
-                your team doesn&apos;t have to change how it works. Tell us what
-                you need, and we agree the work and the price with you before we
-                start.
+                {`On the ${contact.name} plan, we set up Deetzo around your process, so your team doesn't have to change how it works. Tell us what you need, and we agree the work and the price with you before we start.`}
               </p>
               <Link
-                href={contactHref("Customize plan")}
+                href={contactHref(`${contact.name} plan`)}
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
               >
                 Tell us what you need
@@ -606,6 +630,7 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Included in every plan */}
       <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
