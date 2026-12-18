@@ -32,11 +32,13 @@ Marketing website for **Deetzo** — the all-in-one business management platform
 
 ## Domain Architecture
 
-Everything runs on Firebase Hosting in project `bizflow-9983e`, across three sites:
+The website runs on Firebase Hosting in project `bizflow-9983e`. The production app runs in a
+separate project, `deetzo-prod`.
 
 ```
 deetzo.com              → Marketing website (this repo)      site: usebizflow-website
-erp.deetzo.com          → Deetzo Flutter app                 site: bizflow-9983e
+app.deetzo.com          → Deetzo app, production             project: deetzo-prod
+erp.deetzo.com          → Deetzo app, older project          site: bizflow-9983e
 usebizflow.com          → 301 to deetzo.com                  site: usebizflow-redirect
 *.deetzo.com (email)    → Google Workspace
 ```
@@ -46,7 +48,8 @@ usebizflow.com          → 301 to deetzo.com                  site: usebizflow-
 | Type | Host | Value | Purpose |
 |------|------|-------|---------|
 | A | `@` | `199.36.158.100` | Marketing site on Firebase Hosting |
-| CNAME | `erp` | `bizflow-9983e.web.app` | Flutter app on Firebase Hosting |
+| CNAME | `app` | `deetzo-prod.web.app` | Production app on Firebase Hosting |
+| CNAME | `erp` | `bizflow-9983e.web.app` | Older app project |
 | MX | `@` | *(Google Workspace)* | Email |
 | CNAME | *(Google-issued host)* | *(Google-issued value)* | Google Workspace domain verification |
 
@@ -59,7 +62,8 @@ usebizflow.com          → 301 to deetzo.com                  site: usebizflow-
 |------|--------|---------------|
 | `usebizflow-website` | this repo's `out/`, target `website` | `deetzo.com` |
 | `usebizflow-redirect` | `redirect/`, target `redirect` | `usebizflow.com` |
-| `bizflow-9983e` | the Flutter app (other repo) | `erp.deetzo.com` |
+| `bizflow-9983e` | the Flutter app, older project (other repo) | `erp.deetzo.com` |
+| `deetzo-prod` (own project) | the Flutter app, production (other repo) | `app.deetzo.com` |
 
 Project ID and the first two site IDs cannot be renamed, so they still read
 `bizflow`/`usebizflow`. Only the domains they answer on matter.
@@ -214,4 +218,4 @@ These are outside the code and still need doing:
 
 ## Related Repositories
 
-- **Deetzo App** (Flutter + Firebase): Main SaaS application deployed at `erp.deetzo.com`
+- **Deetzo App** (Flutter + Firebase): Main SaaS application deployed at `app.deetzo.com`

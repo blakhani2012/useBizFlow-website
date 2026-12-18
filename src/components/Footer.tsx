@@ -25,7 +25,7 @@ const footerLinks = {
     { name: "Contact", href: "/contact" },
     { name: "Book a Free Demo", href: "/contact?interest=Product Demo" },
     { name: "Help & Support", href: "/contact?interest=Technical Support" },
-    { name: "Sign In", href: "https://erp.deetzo.com" },
+    { name: "Sign In", href: "https://app.deetzo.com" },
   ],
   Legal: [
     { name: "Privacy Policy", href: "/privacy" },
