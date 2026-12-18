@@ -47,6 +47,41 @@ const included = [
   { icon: RefreshCw, label: "Regular updates" },
 ];
 
+/** What can be customized, for the section the contact plan's card links to. */
+const customizations = [
+  {
+    title: "Fields and forms",
+    detail: "Add the details your team records, and hide the fields it doesn't use.",
+  },
+  {
+    title: "Approvals and alerts",
+    detail:
+      "Set who approves purchases, and which tasks and alerts Deetzo creates for you.",
+  },
+  {
+    title: "Document formats",
+    detail:
+      "Quotations, orders and invoices with your layout, wording and letterhead.",
+  },
+  {
+    title: "Integrations",
+    detail: "Connect your website, attendance machines or other software.",
+  },
+  {
+    title: "Custom screens and reports",
+    detail: "If your process needs something Deetzo doesn't have, we can build it.",
+  },
+  {
+    title: "Data migration",
+    detail:
+      "We move your items, customers and suppliers in from Excel or your current system.",
+  },
+];
+
+/** The plan sold by quote, which the customization copy is about. */
+const contactPlan = (data: PlansData) =>
+  data.plans.find((p) => p.saleMode === "contact");
+
 /** Answers that quote prices follow the plans on sale; the rest are fixed. */
 function faqsFor(data: PlansData) {
   const plans = onlinePlans(data);
@@ -58,7 +93,7 @@ function faqsFor(data: PlansData) {
     const badge = periodBadge(data, b.id);
     return badge ? [`${b.label}: ${badge.replace(/^S/, "s")}.`] : [];
   });
-  const contact = data.plans.find((p) => p.saleMode === "contact");
+  const contact = contactPlan(data);
   return [
     {
       q: `Can I add modules to ${names || "a plan"}?`,
@@ -75,7 +110,11 @@ function faqsFor(data: PlansData) {
                     priceOf(p.extraUser, "month")!
                   )} a month.`
               )
-              .join(" ")}`,
+              .join(" ")}${
+              contact && !contact.users
+                ? ` The ${contact.name} plan has no user limit.`
+                : ""
+            }`,
           },
         ]
       : []),
@@ -93,14 +132,16 @@ function faqsFor(data: PlansData) {
     ...(contact
       ? [
           {
-            q: `How is ${contact.name} priced?`,
-            a: "For your team. Tell us how many people will use it and we will send a quote.",
+            q: `How is the ${contact.name} plan priced?`,
+            a: "By quote. The price depends on your team size, the modules you need and the work to customize Deetzo. We agree it with you before we start.",
           },
         ]
       : []),
     {
-      q: "Are setup work and integrations included?",
-      a: "Industry customization, integrations and data migration are quoted separately.",
+      q: "Are customization and integrations included?",
+      a: contact
+        ? `They are part of your quote on the ${contact.name} plan. On other plans, customization, integrations and data migration are quoted separately.`
+        : "Customization, integrations and data migration are quoted separately.",
     },
   ];
 }
@@ -145,6 +186,7 @@ export default function PricingPage() {
       : enquiryHref(p, picked, period, users);
   const buyLabel = data.live ? "Start free trial" : "Book a free demo";
   const faqs = faqsFor(data);
+  const contact = contactPlan(data);
 
   return (
     <>
@@ -255,7 +297,7 @@ export default function PricingPage() {
                       <>
                         <p className="text-4xl font-bold text-foreground">Contact us</p>
                         <p className="mt-2 text-sm text-muted">
-                          Price depends on your team size
+                          Price depends on your team and your needs
                         </p>
                       </>
                     )}
@@ -310,6 +352,14 @@ export default function PricingPage() {
                         >
                           Add any module from{" "}
                           {formatRupees(Math.min(...addOnPrices))}/{period}
+                        </a>
+                      )}
+                      {card === contact && (
+                        <a
+                          href="#customize"
+                          className="underline-offset-4 hover:text-primary hover:underline"
+                        >
+                          See what we can customize
                         </a>
                       )}
                     </p>
@@ -549,8 +599,41 @@ export default function PricingPage() {
       </section>
       )}
 
+      {/* What the plan sold by quote covers */}
+      {contact && (
+      <section id="customize" className="scroll-mt-16 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <div>
+              <h2 className="text-3xl font-bold text-foreground">
+                Customize Deetzo for your business
+              </h2>
+              <p className="mt-4 text-muted leading-relaxed">
+                {`On the ${contact.name} plan, we set up Deetzo around your process, so your team doesn't have to change how it works. Tell us what you need, and we agree the work and the price with you before we start.`}
+              </p>
+              <Link
+                href={contactHref(`${contact.name} plan`)}
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
+              >
+                Tell us what you need
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <dl className="grid content-start gap-x-10 gap-y-6 sm:grid-cols-2">
+              {customizations.map((c) => (
+                <div key={c.title} className="border-t border-slate-200 pt-4">
+                  <dt className="text-base font-semibold text-foreground">{c.title}</dt>
+                  <dd className="mt-1.5 text-sm text-muted leading-relaxed">{c.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+      )}
+
       {/* Included in every plan */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <h2 className="mb-10 text-center text-3xl font-bold text-foreground">

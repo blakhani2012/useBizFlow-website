@@ -112,7 +112,7 @@ const ROUTES = [
     eyebrow: "PRICING",
     headline: ["Simple plans, add", "what you need"],
     subline: [
-      "Basic, Pro and Business. Add modules as you grow,",
+      "Basic, Pro and Customize. Add modules as you grow,",
       "and pay monthly, quarterly or yearly.",
     ],
   },

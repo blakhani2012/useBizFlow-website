@@ -277,9 +277,9 @@ export const pageStructuredData: Record<string, Record<string, unknown>> = {
   "/pricing": pageGraph({
     type: "WebPage",
     path: "/pricing",
-    name: "Pricing — Basic, Pro and Business Plans | Deetzo",
+    name: "Pricing — Basic, Pro and Customize Plans | Deetzo",
     description:
-      "See what each Deetzo plan includes and costs. Pay monthly, quarterly or yearly, and add users and modules as you grow.",
+      "See what each Deetzo plan includes and costs. Add users and modules as you grow, or have us customize Deetzo for your business.",
     about: "software",
     image: { url: "/og/pricing.png", width: 1200, height: 630 },
     crumb: "Pricing",

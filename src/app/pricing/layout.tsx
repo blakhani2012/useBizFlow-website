@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import JsonLd, { pageStructuredData } from "@/components/JsonLd";
 import { LiveOffers } from "@/components/LivePrices";
 
-const title = "Pricing — Basic, Pro and Business Plans | Deetzo";
+const title = "Pricing — Basic, Pro and Customize Plans | Deetzo";
 const description =
-  "See what each Deetzo plan includes and costs. Pay monthly, quarterly or yearly, and add users and modules as you grow.";
-const ogImageAlt = "Deetzo pricing — Basic, Pro and Business plans";
+  "See what each Deetzo plan includes and costs. Add users and modules as you grow, or have us customize Deetzo for your business.";
+const ogImageAlt = "Deetzo pricing — Basic, Pro and Customize plans";
 
 export const metadata: Metadata = {
   title,

@@ -1,6 +1,7 @@
 "use client";
 
 import AnimatedSection from "@/components/AnimatedSection";
+import { screenshotSources } from "@/lib/screenshots";
 import {
   Users,
   Package,
@@ -229,11 +230,12 @@ export default function FeaturesPage() {
                 <AnimatedSection className={flip ? "lg:order-2" : ""}>
                   <div className="rounded-xl overflow-hidden border border-slate-200 bg-white">
                     <img
-                      src={section.screenshot}
+                      {...screenshotSources(section.screenshot)}
                       alt={section.screenshotAlt}
                       width={1600}
                       height={914}
                       loading={sectionIndex === 0 ? "eager" : "lazy"}
+                      fetchPriority={sectionIndex === 0 ? "high" : undefined}
                       decoding="async"
                       className="w-full h-auto block"
                     />

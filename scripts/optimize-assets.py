@@ -13,6 +13,7 @@ Sources live outside `public/` so only optimised files ship in the export:
 Outputs:
 
   public/screenshots/capture-v3/*.webp     1600px wide, q82 (~8x smaller than PNG)
+  public/screenshots/capture-v3/*-960.webp the same screens for phones
   public/screenshots/capture-v3/crm-hero.webp   readable crop for the home hero
   public/logo-light.png                    master, trimmed, 180px tall
   public/logo-dark.png                     wordmark knocked to white for dark grounds
@@ -28,6 +29,7 @@ SRC = ROOT / "screenshots-src"
 OUT = ROOT / "public" / "screenshots" / "capture-v3"
 
 SCREEN_WIDTH = 1600
+PHONE_WIDTH = 960  # served through src/lib/screenshots.ts
 SCREEN_QUALITY = 82
 LOGO_HEIGHT = 180
 ICON_SIZE = 512
@@ -248,6 +250,9 @@ def build_screens() -> None:
         total_in += src.stat().st_size
         total_out += dest.stat().st_size
         print(f"{dest.name:32s} {src.stat().st_size // 1024:5d} KB -> {dest.stat().st_size // 1024:4d} KB")
+        # From `im`, not the PNG on disk, so the copy carries the same redactions.
+        phone = im.resize((PHONE_WIDTH, round(im.height * PHONE_WIDTH / im.width)), Image.LANCZOS)
+        phone.save(OUT / f"{src.stem}-{PHONE_WIDTH}.webp", "WEBP", quality=SCREEN_QUALITY, method=6)
 
         if src.stem == "crm":
             l, t, r, b = HERO_CROP

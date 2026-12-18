@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
+import { screenshotSources } from "@/lib/screenshots";
 
 // Sections shared by the industry pages: /manufacturing-erp, /trading-erp and
 // /services-erp. What is particular to one industry stays in that page.
@@ -98,7 +99,7 @@ export function IndustryHero({
           </div>
           <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white">
             <img
-              src={image.src}
+              {...screenshotSources(image.src)}
               alt={image.alt}
               width={1600}
               height={914}

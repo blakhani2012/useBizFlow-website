@@ -19,7 +19,7 @@
         "sales",
         "purchases"
       ],
-      "users": 10,
+      "users": 5,
       "prices": {
         "INR": {
           "monthly": 2500,
@@ -130,7 +130,7 @@
         "reportsAdvanced",
         "books"
       ],
-      "users": 50,
+      "users": 20,
       "prices": {
         "INR": {
           "monthly": 9800,
@@ -193,15 +193,16 @@
     {
       "planId": "business",
       "version": 0,
-      "name": "Business",
-      "tagline": "Every module, priced per user",
+      "name": "Customize",
+      "tagline": "Deetzo set up around how you work",
       "badge": "",
       "bullets": [
-        "Everything in Pro",
-        "Manufacturing & Quality",
-        "HR & Payroll",
-        "Campaigns & Email Sync",
-        "AI Assistant"
+        "Everything in Pro, plus any other module",
+        "Your own fields, forms and approval steps",
+        "Quotations and invoices in your format",
+        "Integrations with your other systems",
+        "Custom screens and reports",
+        "Your data moved in for you"
       ],
       "saleMode": "contact",
       "modules": [
