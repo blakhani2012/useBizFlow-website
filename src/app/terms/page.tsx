@@ -69,7 +69,7 @@ const sections: {
       "The Customize plan is priced by quote, based on your team size, the modules you choose, and the customization you need.",
       "A module added partway through a billing period is charged only for the days left in it, and then renews with your plan.",
       "You pay for the whole billing period at the start. The billing periods each plan is sold for are on our pricing page.",
-      "All prices are in Indian rupees and exclude GST. On other plans, customization, integrations, and data migration are quoted separately. If you have a quote or order form from us, the fees, billing cycle, and any trial period set out in it apply.",
+      "Prices are in Indian rupees for customers in India, and in US dollars for customers in other countries. The country of your business, chosen at sign-up, decides which applies. Prices exclude taxes: GST is added for customers in India. On other plans, customization, integrations, and data migration are quoted separately. If you have a quote or order form from us, the fees, billing cycle, and any trial period set out in it apply.",
     ],
     link: { href: "/pricing", label: "See current plans and module prices" },
   },
@@ -131,7 +131,7 @@ export default function TermsPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Terms of Service</h1>
-          <p className="mt-3 text-muted">Last updated: 17 December 2026</p>
+          <p className="mt-3 text-muted">Last updated: 18 December 2026</p>
         </div>
       </section>
       <section className="bg-white py-12 sm:py-16">

@@ -17,6 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
+import CountrySelect from "@/components/CountrySelect";
 import { signUpHref, useLivePlans } from "@/lib/plans";
 import {
   ALWAYS_INCLUDED,
@@ -24,7 +25,8 @@ import {
   chargedAddOns,
   contactHref,
   enquiryHref,
-  formatRupees,
+  formatPrice,
+  isByQuote,
   moduleInfo,
   moduleName,
   moduleOrder,
@@ -87,6 +89,7 @@ const contactPlan = (data: PlansData) =>
 
 /** Answers that quote prices follow the plans on sale; the rest are fixed. */
 function faqsFor(data: PlansData) {
+  const money = (n: number) => formatPrice(n, data.currency);
   const plans = onlinePlans(data);
   const names = plans.map((p) => p.name).join(" or ");
   const withUsers = plans.filter(
@@ -109,7 +112,7 @@ function faqsFor(data: PlansData) {
             a: `Add extra users, or change to a bigger plan. ${withUsers
               .map(
                 (p) =>
-                  `${p.name} includes ${p.users} users; each extra one is ${formatRupees(
+                  `${p.name} includes ${p.users} users; each extra one is ${money(
                     priceOf(p.extraUser, "month")!
                   )} a month.`
               )
@@ -130,7 +133,10 @@ function faqsFor(data: PlansData) {
       : []),
     {
       q: "Is GST included?",
-      a: `No. ${data.gstPercent}% GST is added to the prices shown.`,
+      a:
+        data.gstPercent > 0
+          ? `No. ${data.gstPercent}% GST is added to the prices shown.`
+          : "We charge GST only to customers in India. Any taxes in your own country are not included in the prices shown.",
     },
     ...(contact
       ? [
@@ -153,28 +159,35 @@ export default function PricingPage() {
   const data = useLivePlans();
   const [wantedPeriod, setPeriod] = useState<BillingPeriod>("month");
   const [wantedPlan, setPlan] = useState<string | null>(null);
-  // The plan sold by quote is chosen. It keeps its own ticks, so it always
-  // starts with none, whatever was added to another plan.
-  const [quoteChosen, setQuoteChosen] = useState(false);
+  // The plan sold by quote keeps its own ticks, so it always starts with none,
+  // whatever was added to another plan.
   const [addOnPicks, setAddOnPicks] = useState<string[]>([]);
   const [quotePicks, setQuotePicks] = useState<string[]>([]);
   // What is typed in the team size box, which can be below the plan's included
   // users mid-typing. Null shows the included number; teamSize never goes below it.
   const [teamInput, setTeamInput] = useState<string | null>(null);
 
-  // A publish can take away what was chosen, so fall back to what is sold.
-  const online = onlinePlans(data);
+  const money = (n: number) => formatPrice(n, data.currency);
   const contact = contactPlan(data);
   const periods = periodsSold(data);
   const period = periods.some((b) => b.id === wantedPeriod)
     ? wantedPeriod
     : (periods[0]?.id ?? "month");
-  const sold = online.filter((p) => priceOf(p.prices, period) !== undefined);
-  const forQuote = quoteChosen && contact !== undefined;
-  const plan = forQuote
-    ? asPickable(contact)
-    : (sold.find((p) => p.planId === wantedPlan) ?? sold.find((p) => p.badge) ?? sold[0]);
-  const [picked, setPicked] = forQuote
+  // A publish or another country can take away what was chosen, so fall back to
+  // what is sold, and where nothing is, to what can be asked for.
+  const choices = data.plans.filter(
+    (p) => isByQuote(p) || priceOf(p.prices, period) !== undefined
+  );
+  const sold = choices.filter((p) => !isByQuote(p));
+  const first = sold.length ? sold : choices;
+  const chosenPlan =
+    choices.find((p) => p.planId === wantedPlan) ??
+    first.find((p) => p.badge) ??
+    first[0];
+  const forQuote = chosenPlan !== undefined && isByQuote(chosenPlan);
+  const pickable = chosenPlan?.saleMode === "contact";
+  const plan = pickable ? asPickable(chosenPlan) : chosenPlan;
+  const [picked, setPicked] = pickable
     ? [quotePicks, setQuotePicks]
     : [addOnPicks, setAddOnPicks];
   const includedUsers = plan?.users ?? 1;
@@ -186,29 +199,27 @@ export default function PricingPage() {
   const charged = plan ? chargedAddOns(picked, plan) : [];
   const summary = plan && priceSummary(data, plan, picked, period, teamSize);
   const inPlanIds =
-    plan && !forQuote ? [...moduleOrder(plan.modules), ...ALWAYS_INCLUDED] : [];
+    plan && !pickable ? [...moduleOrder(plan.modules), ...ALWAYS_INCLUDED] : [];
   const listed = plan
     ? [
         ...inPlanIds,
         ...moduleOrder(Object.keys(plan.addOns)).filter((id) => !inPlanIds.includes(id)),
       ]
     : [];
-  const choices = contact ? [...sold, contact] : sold;
   const changeTeam = (by: number) =>
     setTeamInput(String(Math.min(9999, Math.max(includedUsers, teamSize + by))));
   const choosePlan = (id: string) => {
     if (id === plan?.planId) return;
-    setQuoteChosen(id === contact?.planId);
-    if (id !== contact?.planId) setPlan(id);
+    setPlan(id);
     setTeamInput(null);
   };
   /** To the app's sign-up once the plans are known to be live there, else a demo. */
   const buyHref = (p: Plan, users?: number) =>
     data.live
-      ? signUpHref(p, picked, period, users)
+      ? signUpHref(p, picked, period, data.country, users)
       : enquiryHref(p, picked, period, users);
   const quoteLink = (p: Plan) =>
-    forQuote
+    p.planId === plan?.planId
       ? quoteHref(plan, picked, teamInput ? teamSize : undefined)
       : contactHref(`${p.name} plan`);
   const buyLabel = data.live ? "Start free trial" : "Book a free demo";
@@ -229,7 +240,12 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <fieldset className="mt-10 mx-auto max-w-lg" hidden={periods.length < 2}>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            <span className="text-sm text-muted">Prices for</span>
+            <CountrySelect className="w-64" />
+          </div>
+
+          <fieldset className="mt-8 mx-auto max-w-lg" hidden={periods.length < 2}>
             <legend className="sr-only">Billing period</legend>
             <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl border border-slate-200 bg-surface p-1">
               {periods.map((b) => (
@@ -276,7 +292,7 @@ export default function PricingPage() {
             }`}
           >
             {data.plans.map((card) => {
-              const isOnline = card.saleMode === "online";
+              const isOnline = !isByQuote(card);
               const chosen = card.planId === plan?.planId;
               const price = priceOf(card.prices, period);
               const extra = priceOf(card.extraUser, period);
@@ -316,15 +332,18 @@ export default function PricingPage() {
                       <>
                         <p className="flex flex-wrap items-baseline gap-x-2">
                           <span className="text-4xl font-bold text-foreground">
-                            {formatRupees(price)}
+                            {money(price)}
                           </span>
-                          <span className="text-sm text-muted">/{period} + GST</span>
+                          <span className="text-sm text-muted">
+                            /{period}
+                            {data.gstPercent > 0 && " + GST"}
+                          </span>
                         </p>
                         <p className="mt-2 text-sm text-muted">
                           {period === "month"
                             ? "Billed monthly"
-                            : `Works out to ${formatRupees(perMonth(price, period))}/month.${
-                                saving > 0 ? ` You save ${formatRupees(saving)}.` : ""
+                            : `Works out to ${money(perMonth(data, price, period))}/month.${
+                                saving > 0 ? ` You save ${money(saving)}.` : ""
                               }`}
                         </p>
                       </>
@@ -346,7 +365,7 @@ export default function PricingPage() {
                   </p>
                   <p className="mt-1 pl-6 text-sm text-muted lg:min-h-5">
                     {extra !== undefined &&
-                      `Extra users ${formatRupees(extra)} each/${period}`}
+                      `Extra users ${money(extra)} each/${period}`}
                   </p>
                   <ul className="mt-4 space-y-3">
                     {card.bullets.map((b) => (
@@ -388,7 +407,7 @@ export default function PricingPage() {
                           className="relative z-10 underline-offset-4 hover:text-primary hover:underline"
                         >
                           Add any module from{" "}
-                          {formatRupees(Math.min(...addOnPrices))}/{period}
+                          {money(Math.min(...addOnPrices))}/{period}
                         </a>
                       )}
                       {card === contact && (
@@ -406,8 +425,13 @@ export default function PricingPage() {
             })}
           </div>
           <p className="mt-8 text-center text-sm text-muted">
-            Prices are in rupees and exclude {data.gstPercent}% GST. You pay for the
-            whole period at the start. Users include the business owner.
+            {sold.length > 0 &&
+              `${
+                data.gstPercent > 0
+                  ? `Prices are in rupees and exclude ${data.gstPercent}% GST.`
+                  : "Prices are in US dollars."
+              } You pay for the whole period at the start. `}
+            Users include the business owner.
           </p>
         </div>
       </section>
@@ -421,7 +445,9 @@ export default function PricingPage() {
               Add users and modules to your plan
             </h2>
             <p className="mt-3 text-muted">
-              {contact
+              {sold.length === 0
+                ? "Pick a plan, set your team size, tick the modules you need, and ask us for a quote."
+                : contact
                 ? `Pick a plan, set your team size, and tick the modules you need. See the total, or ask for a quote on ${contact.name}.`
                 : "Pick a plan, set your team size, tick the modules you need, and see the total."}
             </p>
@@ -466,7 +492,7 @@ export default function PricingPage() {
                   </label>
                   <p id="team-size-help" className="mt-1 text-sm text-muted">
                     {extraUser !== undefined
-                      ? `${plan.name} includes ${includedUsers} users. Extra users are ${formatRupees(extraUser)} each/${period}.`
+                      ? `${plan.name} includes ${includedUsers} users. Extra users are ${money(extraUser)} each/${period}.`
                       : "How many people will use Deetzo?"}
                   </p>
                 </div>
@@ -553,7 +579,7 @@ export default function PricingPage() {
                             "Included"
                           ) : price === undefined ? null : (
                             <>
-                              {formatRupees(price)}
+                              {money(price)}
                               <span className="font-normal text-muted">/{period}</span>
                             </>
                           )}
@@ -578,7 +604,7 @@ export default function PricingPage() {
                   <div className="flex justify-between gap-4">
                     <dt className="text-foreground">{plan.name} plan</dt>
                     <dd className="font-medium text-foreground">
-                      {formatRupees(summary.planPrice)}
+                      {money(summary.planPrice)}
                     </dd>
                   </div>
                   {summary.extra > 0 && (
@@ -587,7 +613,7 @@ export default function PricingPage() {
                         {summary.extra} extra {summary.extra === 1 ? "user" : "users"}
                       </dt>
                       <dd className="text-foreground">
-                        {formatRupees(summary.extraPrice)}
+                        {money(summary.extraPrice)}
                       </dd>
                     </div>
                   )}
@@ -597,17 +623,21 @@ export default function PricingPage() {
                         {moduleName(id)}
                         {moduleInfo[id]?.perMailbox && " (1 mailbox)"}
                       </dt>
-                      <dd className="text-foreground">{formatRupees(price)}</dd>
+                      <dd className="text-foreground">{money(price)}</dd>
                     </div>
                   ))}
-                  <div className="flex justify-between gap-4 border-t border-slate-200 pt-3">
-                    <dt className="text-muted">Price before GST</dt>
-                    <dd className="text-foreground">{formatRupees(summary.subtotal)}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted">GST {data.gstPercent}%</dt>
-                    <dd className="text-foreground">{formatRupees(summary.gst)}</dd>
-                  </div>
+                  {data.gstPercent > 0 && (
+                    <>
+                      <div className="flex justify-between gap-4 border-t border-slate-200 pt-3">
+                        <dt className="text-muted">Price before GST</dt>
+                        <dd className="text-foreground">{money(summary.subtotal)}</dd>
+                      </div>
+                      <div className="flex justify-between gap-4">
+                        <dt className="text-muted">GST {data.gstPercent}%</dt>
+                        <dd className="text-foreground">{money(summary.gst)}</dd>
+                      </div>
+                    </>
+                  )}
                 </dl>
                 <p
                   aria-live="polite"
@@ -617,7 +647,7 @@ export default function PricingPage() {
                     Total per {period}
                   </span>
                   <span className="text-2xl font-bold text-foreground">
-                    {formatRupees(summary.total)}
+                    {money(summary.total)}
                   </span>
                 </p>
                 <Link

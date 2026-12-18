@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import CountrySelect from "@/components/CountrySelect";
 
 const navigation = [
   { name: "Features", href: "/features" },
@@ -50,6 +51,7 @@ export default function Navbar() {
           </div>
 
           <div className="hidden lg:flex lg:items-center lg:gap-x-4">
+            <CountrySelect className="w-44" />
             <a
               href="https://app.deetzo.com"
               className="text-sm font-medium text-muted hover:text-foreground transition-colors"
@@ -96,6 +98,7 @@ export default function Navbar() {
                   </Link>
                 );
               })}
+              <CountrySelect className="my-1" />
               <a
                 href="https://app.deetzo.com"
                 className="block px-3 py-2 text-base font-medium text-muted hover:text-foreground hover:bg-surface rounded-lg transition-colors"

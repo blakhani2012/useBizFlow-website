@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import AttributionTracker from "@/components/AttributionTracker";
+import { LocationPrompt } from "@/components/CountrySelect";
 import JsonLd, { siteStructuredData } from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -116,6 +117,7 @@ export default function RootLayout({
         <JsonLd id="site-structured-data" data={siteStructuredData} />
         <Analytics />
         <AttributionTracker />
+        <LocationPrompt />
         <Navbar />
         <main id="main-content" tabIndex={-1} className="flex-1 pt-16">
           {children}

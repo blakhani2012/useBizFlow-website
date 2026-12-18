@@ -8,12 +8,15 @@
 
 export type BillingPeriod = "month" | "quarter" | "year";
 
-/** INR prices by the app's cycle names. A missing one is not sold. */
-export type Prices = {
-  INR?: { monthly?: number; quarterly?: number; annual?: number };
-};
+export type Currency = "INR" | "USD";
 
-export type Plan = {
+/** Prices by the app's cycle names. A missing one is not sold. */
+export type Prices = { monthly?: number; quarterly?: number; annual?: number };
+
+/** A price as published, or as shown to a visitor in their currency. */
+type Published = Partial<Record<Currency, Prices>>;
+
+export type Plan<P = Prices> = {
   planId: string;
   version: number;
   name: string;
@@ -23,12 +26,38 @@ export type Plan = {
   saleMode: "online" | "contact";
   modules: string[];
   users: number | null;
-  prices: Prices;
-  extraUser: Prices;
-  addOns: Record<string, Prices>;
+  prices: P;
+  extraUser: P;
+  addOns: Record<string, P>;
 };
 
-export type PlansData = { gstPercent: number; plans: Plan[] };
+/** What the super-admin console publishes: every plan in every currency. */
+export type PublishedPlans = { gstPercent: number; plans: Plan<Published>[] };
+
+/** The same for one visitor: prices in their currency, and GST only in rupees. */
+export type PlansData = {
+  currency: Currency;
+  gstPercent: number;
+  plans: Plan[];
+};
+
+/** Rupees in India, US dollars elsewhere, as the app charges. */
+export const currencyFor = (country: string): Currency =>
+  country === "IN" ? "INR" : "USD";
+
+export function plansIn(d: PublishedPlans, currency: Currency): PlansData {
+  const of = (p: Published | undefined) => p?.[currency] ?? {};
+  return {
+    currency,
+    gstPercent: currency === "INR" ? d.gstPercent : 0,
+    plans: d.plans.map((p) => ({
+      ...p,
+      prices: of(p.prices),
+      extraUser: of(p.extraUser),
+      addOns: Object.fromEntries(Object.entries(p.addOns).map(([k, v]) => [k, of(v)])),
+    })),
+  };
+}
 
 export const billingPeriods: { id: BillingPeriod; label: string }[] = [
   { id: "month", label: "Monthly" },
@@ -122,9 +151,9 @@ export const moduleName = (key: string) => moduleInfo[key]?.name ?? key;
 
 /** Price for one whole period, or undefined when it is not sold. */
 export const priceOf = (p: Prices | undefined, period: BillingPeriod) =>
-  p?.INR?.[CYCLE[period]];
+  p?.[CYCLE[period]];
 
-/** Plans sold online in rupees. */
+/** Plans sold online in the visitor's currency. */
 export const onlinePlans = (d: PlansData) =>
   d.plans.filter(
     (p) =>
@@ -132,15 +161,22 @@ export const onlinePlans = (d: PlansData) =>
       billingPeriods.some((b) => priceOf(p.prices, b.id) !== undefined)
   );
 
+/** Priced on request: sold that way, or not priced in the visitor's currency. */
+export const isByQuote = (p: Plan) =>
+  p.saleMode === "contact" ||
+  billingPeriods.every((b) => priceOf(p.prices, b.id) === undefined);
+
 /** The periods at least one plan is sold for. */
 export const periodsSold = (d: PlansData) =>
   billingPeriods.filter((b) =>
     onlinePlans(d).some((p) => priceOf(p.prices, b.id) !== undefined)
   );
 
-/** What a period price works out to per month, to the nearest rupee. */
-export const perMonth = (price: number, period: BillingPeriod) =>
-  Math.round(price / MONTHS[period]);
+/** What a period price works out to per month, to the nearest rupee or cent. */
+export function perMonth(d: PlansData, price: number, period: BillingPeriod) {
+  const parts = d.currency === "INR" ? 1 : 100;
+  return Math.round((price / MONTHS[period]) * parts) / parts;
+}
 
 /** Saved over the period against paying monthly; 0 when there is nothing to compare. */
 export function periodSaving(p: Prices, period: BillingPeriod): number {
@@ -230,9 +266,13 @@ export function cheapestFor(d: PlansData, modules: string[]) {
 }
 
 /** ₹1,30,000, or ₹2,308.50 when there are paise. */
-export function formatRupees(amount: number): string {
+export const formatRupees = (amount: number) => formatPrice(amount, "INR");
+
+/** formatRupees, or $1,200 and $8.50 in dollars. */
+export function formatPrice(amount: number, currency: Currency): string {
   const digits = Number.isInteger(amount) ? 0 : 2;
-  return `₹${amount.toLocaleString("en-IN", {
+  const [symbol, locale] = currency === "INR" ? ["₹", "en-IN"] : ["$", "en-US"];
+  return `${symbol}${amount.toLocaleString(locale, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   })}`;

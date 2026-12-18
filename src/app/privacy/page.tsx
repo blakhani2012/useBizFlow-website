@@ -50,6 +50,7 @@ const sections = [
     body: [
       "Demo and contact requests: when you submit our contact form we collect the details you provide — your name, work email, company name, phone number, what you are interested in, and your message. The enquiry is saved as a lead in our Deetzo account so we can reply, and a copy is emailed to support@deetzo.com.",
       "Technical data: like most websites, our hosting provider records basic server logs (IP address, browser type, pages requested) for security and performance. We do not run advertising trackers on this site.",
+      "Location: on your first visit your browser asks whether to share your location, so we can show prices for your country. If you allow it, your browser works out the country itself. We do not receive or store your position. If you refuse, we use your time zone, and you can choose your country yourself at any time. Your browser remembers the country, and we pass it to the sign-up page if you start a trial.",
       "Cookies: the website uses only essential cookies needed for it to function. We do not use third-party advertising or cross-site tracking cookies.",
     ],
   },
@@ -101,7 +102,7 @@ export default function PrivacyPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-foreground">Privacy Policy</h1>
-          <p className="mt-3 text-muted">Last updated: 17 October 2026</p>
+          <p className="mt-3 text-muted">Last updated: 18 December 2026</p>
         </div>
       </section>
       <section className="bg-white py-12 sm:py-16">
