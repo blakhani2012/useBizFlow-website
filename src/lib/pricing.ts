@@ -241,6 +241,29 @@ export function formatRupees(amount: number): string {
 export const contactHref = (modules: string) =>
   `/contact?interest=${encodeURIComponent("Custom Pricing")}&modules=${encodeURIComponent(modules)}`;
 
+/**
+ * The plan sold by quote with nothing ticked: every module it can have is one
+ * to pick, so a visitor asks for just the ones they want.
+ */
+export const asPickable = (plan: Plan): Plan => ({
+  ...plan,
+  modules: [],
+  addOns: {
+    ...Object.fromEntries(plan.modules.map((m) => [m, {}])),
+    ...plan.addOns,
+  },
+});
+
+/** The contact form, filled in with what a quote is wanted for. */
+export const quoteHref = (plan: Plan, picked: string[], teamSize?: number) =>
+  contactHref(
+    [
+      `${plan.name} plan`,
+      ...(teamSize ? [`${teamSize} ${teamSize === 1 ? "user" : "users"}`] : []),
+      ...chargedAddOns(picked, plan).map(moduleName),
+    ].join(", ")
+  );
+
 /** The contact form, filled in with the selection. */
 export function enquiryHref(
   plan: Plan,
