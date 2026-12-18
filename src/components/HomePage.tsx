@@ -337,7 +337,7 @@ export default function HomePage() {
 
           <p className="mt-8">
             <a
-              href="https://erp.deetzo.com/academy/flows.html"
+              href="https://app.deetzo.com/academy/flows.html"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"

@@ -51,7 +51,7 @@ export default function Navbar() {
 
           <div className="hidden lg:flex lg:items-center lg:gap-x-4">
             <a
-              href="https://erp.deetzo.com"
+              href="https://app.deetzo.com"
               className="text-sm font-medium text-muted hover:text-foreground transition-colors"
             >
               Sign In
@@ -97,7 +97,7 @@ export default function Navbar() {
                 );
               })}
               <a
-                href="https://erp.deetzo.com"
+                href="https://app.deetzo.com"
                 className="block px-3 py-2 text-base font-medium text-muted hover:text-foreground hover:bg-surface rounded-lg transition-colors"
               >
                 Sign In
