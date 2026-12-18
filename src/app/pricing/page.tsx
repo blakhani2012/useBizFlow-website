@@ -185,7 +185,8 @@ export default function PricingPage() {
       : Math.max(includedUsers, Number(teamInput));
   const charged = plan ? chargedAddOns(picked, plan) : [];
   const summary = plan && priceSummary(data, plan, picked, period, teamSize);
-  const inPlanIds = plan ? [...moduleOrder(plan.modules), ...ALWAYS_INCLUDED] : [];
+  const inPlanIds =
+    plan && !forQuote ? [...moduleOrder(plan.modules), ...ALWAYS_INCLUDED] : [];
   const listed = plan
     ? [
         ...inPlanIds,

@@ -243,13 +243,13 @@ export const contactHref = (modules: string) =>
 
 /**
  * The plan sold by quote with nothing ticked: every module it can have is one
- * to pick, so a visitor asks for just the ones they want.
+ * to pick, the always included ones too, so a visitor asks for just what they want.
  */
 export const asPickable = (plan: Plan): Plan => ({
   ...plan,
   modules: [],
   addOns: {
-    ...Object.fromEntries(plan.modules.map((m) => [m, {}])),
+    ...Object.fromEntries([...plan.modules, ...ALWAYS_INCLUDED].map((m) => [m, {}])),
     ...plan.addOns,
   },
 });
