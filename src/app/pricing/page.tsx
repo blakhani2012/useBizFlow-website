@@ -20,6 +20,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { signUpHref, useLivePlans } from "@/lib/plans";
 import {
   ALWAYS_INCLUDED,
+  asPickable,
   chargedAddOns,
   contactHref,
   enquiryHref,
@@ -34,6 +35,7 @@ import {
   perMonth,
   priceOf,
   priceSummary,
+  quoteHref,
   toggleAddOn,
   type BillingPeriod,
   type Plan,
@@ -151,44 +153,53 @@ export default function PricingPage() {
   const data = useLivePlans();
   const [wantedPeriod, setPeriod] = useState<BillingPeriod>("month");
   const [wantedPlan, setPlan] = useState<string | null>(null);
-  // The plan sold by quote has nothing to add up, so choosing it only moves the
-  // highlight and leaves the calculator as it was.
-  const [quotePicked, setQuotePicked] = useState(false);
-  const [picked, setPicked] = useState<string[]>([]);
+  // The plan sold by quote is chosen. It keeps its own ticks, so it always
+  // starts with none, whatever was added to another plan.
+  const [quoteChosen, setQuoteChosen] = useState(false);
+  const [addOnPicks, setAddOnPicks] = useState<string[]>([]);
+  const [quotePicks, setQuotePicks] = useState<string[]>([]);
   // What is typed in the team size box, which can be below the plan's included
   // users mid-typing. Null shows the included number; teamSize never goes below it.
   const [teamInput, setTeamInput] = useState<string | null>(null);
 
   // A publish can take away what was chosen, so fall back to what is sold.
   const online = onlinePlans(data);
+  const contact = contactPlan(data);
   const periods = periodsSold(data);
   const period = periods.some((b) => b.id === wantedPeriod)
     ? wantedPeriod
     : (periods[0]?.id ?? "month");
   const sold = online.filter((p) => priceOf(p.prices, period) !== undefined);
-  const plan =
-    sold.find((p) => p.planId === wantedPlan) ?? sold.find((p) => p.badge) ?? sold[0];
+  const forQuote = quoteChosen && contact !== undefined;
+  const plan = forQuote
+    ? asPickable(contact)
+    : (sold.find((p) => p.planId === wantedPlan) ?? sold.find((p) => p.badge) ?? sold[0]);
+  const [picked, setPicked] = forQuote
+    ? [quotePicks, setQuotePicks]
+    : [addOnPicks, setAddOnPicks];
   const includedUsers = plan?.users ?? 1;
   const extraUser = priceOf(plan?.extraUser, period);
   const teamSize =
-    extraUser === undefined
+    extraUser === undefined && !forQuote
       ? includedUsers
       : Math.max(includedUsers, Number(teamInput));
   const charged = plan ? chargedAddOns(picked, plan) : [];
   const summary = plan && priceSummary(data, plan, picked, period, teamSize);
-  const inPlanIds = plan ? [...moduleOrder(plan.modules), ...ALWAYS_INCLUDED] : [];
+  const inPlanIds =
+    plan && !forQuote ? [...moduleOrder(plan.modules), ...ALWAYS_INCLUDED] : [];
   const listed = plan
     ? [
         ...inPlanIds,
         ...moduleOrder(Object.keys(plan.addOns)).filter((id) => !inPlanIds.includes(id)),
       ]
     : [];
+  const choices = contact ? [...sold, contact] : sold;
   const changeTeam = (by: number) =>
     setTeamInput(String(Math.min(9999, Math.max(includedUsers, teamSize + by))));
   const choosePlan = (id: string) => {
-    setQuotePicked(id === contact?.planId);
-    if (id === plan?.planId || id === contact?.planId) return;
-    setPlan(id);
+    if (id === plan?.planId) return;
+    setQuoteChosen(id === contact?.planId);
+    if (id !== contact?.planId) setPlan(id);
     setTeamInput(null);
   };
   /** To the app's sign-up once the plans are known to be live there, else a demo. */
@@ -196,9 +207,12 @@ export default function PricingPage() {
     data.live
       ? signUpHref(p, picked, period, users)
       : enquiryHref(p, picked, period, users);
+  const quoteLink = (p: Plan) =>
+    forQuote
+      ? quoteHref(plan, picked, teamInput ? teamSize : undefined)
+      : contactHref(`${p.name} plan`);
   const buyLabel = data.live ? "Start free trial" : "Book a free demo";
   const faqs = faqsFor(data);
-  const contact = contactPlan(data);
 
   return (
     <>
@@ -263,7 +277,7 @@ export default function PricingPage() {
           >
             {data.plans.map((card) => {
               const isOnline = card.saleMode === "online";
-              const chosen = (quotePicked && contact ? contact : plan) === card;
+              const chosen = card.planId === plan?.planId;
               const price = priceOf(card.prices, period);
               const extra = priceOf(card.extraUser, period);
               const saving = periodSaving(card.prices, period);
@@ -355,7 +369,7 @@ export default function PricingPage() {
                               card,
                               card.planId === plan?.planId ? teamSize : undefined
                             )
-                          : contactHref(`${card.name} plan`)
+                          : quoteLink(card)
                       }
                       className={`relative z-10 flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors ${
                         chosen
@@ -399,7 +413,7 @@ export default function PricingPage() {
       </section>
 
       {/* Add users and modules */}
-      {plan && summary && (
+      {plan && (summary || forQuote) && (
       <section id="add-modules" className="scroll-mt-16 bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
@@ -407,15 +421,16 @@ export default function PricingPage() {
               Add users and modules to your plan
             </h2>
             <p className="mt-3 text-muted">
-              Pick a plan, set your team size, tick the modules you need, and see
-              the total.
+              {contact
+                ? `Pick a plan, set your team size, and tick the modules you need. See the total, or ask for a quote on ${contact.name}.`
+                : "Pick a plan, set your team size, tick the modules you need, and see the total."}
             </p>
           </div>
 
-          <fieldset className="mt-8 flex justify-center" hidden={sold.length < 2}>
+          <fieldset className="mt-8 flex justify-center" hidden={choices.length < 2}>
             <legend className="sr-only">Plan to add users and modules to</legend>
             <div className="inline-flex gap-1 rounded-full border border-slate-200 bg-white p-1">
-              {sold.map(({ planId: id, name }) => (
+              {choices.map(({ planId: id, name }) => (
                 <label
                   key={id}
                   className={`cursor-pointer rounded-full px-8 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/50 ${
@@ -440,7 +455,7 @@ export default function PricingPage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             <div className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-2">
-              {extraUser !== undefined && (
+              {(forQuote || extraUser !== undefined) && (
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:col-span-2">
                 <div>
                   <label
@@ -450,8 +465,9 @@ export default function PricingPage() {
                     Team size
                   </label>
                   <p id="team-size-help" className="mt-1 text-sm text-muted">
-                    {plan.name} includes {includedUsers} users. Extra users are{" "}
-                    {formatRupees(extraUser)} each/{period}.
+                    {extraUser !== undefined
+                      ? `${plan.name} includes ${includedUsers} users. Extra users are ${formatRupees(extraUser)} each/${period}.`
+                      : "How many people will use Deetzo?"}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -535,9 +551,9 @@ export default function PricingPage() {
                         <span className="shrink-0 text-right text-sm font-semibold text-foreground">
                           {inPlan ? (
                             "Included"
-                          ) : (
+                          ) : price === undefined ? null : (
                             <>
-                              {formatRupees(price ?? 0)}
+                              {formatRupees(price)}
                               <span className="font-normal text-muted">/{period}</span>
                             </>
                           )}
@@ -545,7 +561,7 @@ export default function PricingPage() {
                       </span>
                       <span className="mt-1 block text-sm text-muted leading-relaxed">
                         {info?.description}
-                        {!inPlan && info?.perMailbox && ". Price per mailbox"}
+                        {!inPlan && price !== undefined && info?.perMailbox && ". Price per mailbox"}
                         {needs && `. Needs ${needs}`}
                       </span>
                     </span>
@@ -555,6 +571,7 @@ export default function PricingPage() {
             </div>
 
             <div>
+              {summary ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
                 <h3 className="text-lg font-bold text-foreground">Your total</h3>
                 <dl className="mt-4 space-y-2.5 text-sm">
@@ -616,6 +633,42 @@ export default function PricingPage() {
                     : "Your selection is added to the enquiry form."}
                 </p>
               </div>
+              ) : (
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
+                <h3 className="text-lg font-bold text-foreground">Your selection</h3>
+                <p className="mt-4 text-sm text-foreground">
+                  {plan.name} plan
+                  {teamInput &&
+                    `, ${teamSize} ${teamSize === 1 ? "user" : "users"}`}
+                </p>
+                <ul aria-live="polite" className="mt-3 space-y-2 text-sm text-muted">
+                  {charged.length === 0 && <li>Tick the modules you want.</li>}
+                  {charged.map((id) => (
+                    <li key={id} className="flex items-center gap-2">
+                      <Check
+                        className="h-4 w-4 shrink-0 text-primary"
+                        strokeWidth={3}
+                        aria-hidden="true"
+                      />
+                      {moduleName(id)}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 border-t border-slate-200 pt-4 text-sm text-muted">
+                  Priced by quote, for the team and modules you choose.
+                </p>
+                <Link
+                  href={quoteLink(plan)}
+                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
+                >
+                  Ask for a quote
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <p className="mt-3 text-center text-sm text-muted">
+                  Your selection is added to the enquiry form.
+                </p>
+              </div>
+              )}
             </div>
           </div>
         </div>
