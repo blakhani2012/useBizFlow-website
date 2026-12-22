@@ -1,15 +1,28 @@
 @import "tailwindcss";
 
 :root {
+  /* The Deetzo app's palette (lib/core/design/tokens.dart in the app repo),
+     so the site and the app look like one product. */
+  --deetzo-navy: #0F2A43;
+  --deetzo-navy-dark: #081B2E;
+  --deetzo-navy-light: #1C3B59;
+  --deetzo-sky: #9CCBF2;
+  --deetzo-sky-pale: #DCE9F6;
+  --deetzo-teal: #14B8A6;
+
   --background: #ffffff;
   --foreground: #0f172a;
-  /* Brand purple, sampled from the logo tile, with a darker press/hover step,
-     a lighter step for icons on tinted panels, and a magenta accent a short
-     hop round the wheel for the gradient sweeps. */
-  --primary: #4814a9;
-  --primary-dark: #370f82;
-  --primary-light: #6d3bd4;
-  --accent: #c026d3;
+  /* Navy for buttons, links and icons, a darker step for hover, and a lighter
+     one for icons on tinted panels. Teal is the accent, for soft washes only:
+     it is too light to read as text on white. */
+  --primary: var(--deetzo-navy);
+  --primary-dark: var(--deetzo-navy-dark);
+  --primary-light: var(--deetzo-navy-light);
+  --accent: var(--deetzo-teal);
+  /* On the navy panel: sky for a highlighted word, pale sky for body text and
+     the white button's hover. Pale sky also fills icon wells on white. */
+  --highlight: var(--deetzo-sky);
+  --tint: var(--deetzo-sky-pale);
   --surface: #f8fafc;
   --muted: #64748b;
 }
@@ -21,6 +34,8 @@
   --color-primary-dark: var(--primary-dark);
   --color-primary-light: var(--primary-light);
   --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+  --color-tint: var(--tint);
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
@@ -41,6 +56,19 @@ html {
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+/* The navy panel from the app's sign-in screen, for the home hero and the
+   closing bands. Navy focus rings would vanish on it, so they turn sky. */
+@layer components {
+  .navy-panel {
+    background-image: linear-gradient(135deg, var(--deetzo-navy-light), var(--deetzo-navy));
+  }
+}
+
+/* Unlayered, like the global :focus-visible rule, or that rule would win. */
+.navy-panel :focus-visible {
+  outline-color: var(--deetzo-sky);
 }
 
 /* Headings use the display face; body and UI stay on Geist. */
