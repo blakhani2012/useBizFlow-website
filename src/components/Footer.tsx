@@ -42,7 +42,7 @@ export default function Footer() {
             <img
               src="/logo-light.png"
               alt="Deetzo"
-              width={499}
+              width={682}
               height={180}
               className="h-8 w-auto mb-4"
             />

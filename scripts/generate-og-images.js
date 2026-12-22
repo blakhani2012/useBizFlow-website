@@ -2,9 +2,10 @@
  * Generates 1200x630 Open Graph images into public/og/.
  * Run from the repo root:  node <this file>
  *
- * Design: white ground with a soft brand-purple glow (the site's own palette,
- * src/app/globals.css), the Deetzo lockup from screenshots-src/logo.png, a
- * route eyebrow, headline, subline and a footer rule.
+ * Design: white ground with a soft sky and teal glow (the site's own palette,
+ * src/app/globals.css, which is the app's), the full-colour Deetzo lockup from
+ * public/logo-light.png, a route eyebrow, headline, subline and a footer rule.
+ * Run `python3 scripts/optimize-assets.py logos` first if the logo changed.
  */
 const path = require("path");
 const fs = require("fs");
@@ -16,18 +17,18 @@ const W = 1200;
 const H = 630;
 
 // src/app/globals.css
-const PRIMARY = "#4814a9";
-const PRIMARY_LIGHT = "#6d3bd4";
-const ACCENT = "#c026d3";
+const PRIMARY = "#0F2A43"; // --deetzo-navy
+const SKY = "#9CCBF2"; // --deetzo-sky
+const ACCENT = "#14B8A6"; // --deetzo-teal
 const FOREGROUND = "#0f172a";
 const MUTED = "#64748b";
 
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** The master lockup (dark wordmark, transparent), trimmed and sized. */
+/** The full-colour lockup (transparent), trimmed and sized. */
 async function logoImage() {
-  const src = path.join(ROOT, "screenshots-src", "logo.png");
+  const src = path.join(ROOT, "public", "logo-light.png");
   return sharp(src).trim().resize({ height: 84 }).png().toBuffer();
 }
 
@@ -35,8 +36,8 @@ function backgroundSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
     <radialGradient id="glowA" cx="0.86" cy="0.12" r="0.7">
-      <stop offset="0%" stop-color="${PRIMARY_LIGHT}" stop-opacity="0.18"/>
-      <stop offset="60%" stop-color="${PRIMARY_LIGHT}" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="${SKY}" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="${SKY}" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowB" cx="0.04" cy="0.98" r="0.6">

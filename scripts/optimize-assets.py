@@ -8,7 +8,8 @@
 Sources live outside `public/` so only optimised files ship in the export:
 
   screenshots-src/capture-v3/*.png   3010x1720 captures (capture-app-screens.js)
-  screenshots-src/logo.png           master Deetzo lockup, dark wordmark
+  screenshots-src/logo.png           master Deetzo lockup: navy wordmark, navy and blue mark
+  screenshots-src/logo-white.png     the same lockup in solid white, for dark grounds
 
 Outputs:
 
@@ -16,8 +17,8 @@ Outputs:
   public/screenshots/capture-v3/*-960.webp the same screens for phones
   public/screenshots/capture-v3/crm-hero.webp   readable crop for the home hero
   public/logo-light.png                    master, trimmed, 180px tall
-  public/logo-dark.png                     wordmark knocked to white for dark grounds
-  src/app/icon.png, apple-icon.png, favicon.ico   the monogram tile on its own
+  public/logo-dark.png                     white master, trimmed, 180px tall
+  src/app/icon.png, apple-icon.png, favicon.ico   the "d" mark on its own, on white
 """
 import sys
 from pathlib import Path
@@ -34,7 +35,15 @@ SCREEN_QUALITY = 82
 LOGO_HEIGHT = 180
 ICON_SIZE = 512
 APPLE_ICON_SIZE = 180
-BRAND_PURPLE = (72, 20, 169, 255)  # sampled from the logo tile
+# A faint haze around exported artwork (alpha under 8 of 255), left in, widens
+# the crop and pushes the mark off-centre in the favicon.
+HAZE_ALPHA = 8
+# The mark sits on a white rounded tile in the tab icon. Half the mark is navy,
+# which all but vanishes on a dark tab strip; the white tile keeps it visible.
+TILE_RADIUS = 0.22  # of the side
+TILE_PADDING = 0.12  # of the side, on each edge
+# iOS rounds the touch icon itself and wants the artwork inside a safe area.
+APPLE_PADDING = 0.16
 
 # Regions pixelated on their way into public/, as (left, top, width, height)
 # percentages of the capture. The app screens are shot from a live tenant, so
@@ -105,56 +114,70 @@ def trim(im: Image.Image) -> Image.Image:
     im = im.convert("RGBA")
     if im.getextrema()[3][0] == 255:  # fully opaque export — flood-fill the background
         im = knock_out_background(im)
+    im.putalpha(im.getchannel("A").point(lambda v: 0 if v < HAZE_ALPHA else v))
     return im.crop(im.getbbox())
 
 
-def whiten_wordmark(im: Image.Image) -> Image.Image:
-    """Recolour the near-black wordmark to white, leaving the purple tile alone.
+def mark_of(lockup: Image.Image) -> Image.Image:
+    """The "d" mark at the left of the lockup: up to the first empty column."""
+    columns, _ = lockup.getchannel("A").getprojection()
+    mark = lockup.crop((0, 0, columns.index(0), lockup.height))
+    return mark.crop(mark.getbbox())
 
-    Only neutral dark pixels are touched, so the tile (saturated purple) and the
-    white monogram inside it survive. Alpha is untouched, which keeps the glyph
-    edges anti-aliased against whatever the logo sits on.
-    """
-    im = im.convert("RGBA")
-    px = im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            r, g, b, a = px[x, y]
-            if a and max(r, g, b) - min(r, g, b) < 25 and (r + g + b) / 3 < 120:
-                px[x, y] = (255, 255, 255, a)
-    return im
+
+def on_ground(mark: Image.Image, side: int, padding: float, radius: float) -> Image.Image:
+    """[mark] centred on a white square [side] px across, [padding] of the side
+    clear on every edge. [radius] rounds the corners; 0 leaves it full-bleed.
+    Drawn at four times the size and scaled down, so the corners are smooth."""
+    big = side * 4
+    ground = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    ImageDraw.Draw(ground).rounded_rectangle(
+        (0, 0, big - 1, big - 1), radius=round(big * radius), fill=(255, 255, 255, 255)
+    )
+    room = round(big * (1 - 2 * padding))
+    scale = room / max(mark.size)
+    art = mark.resize((round(mark.width * scale), round(mark.height * scale)), Image.LANCZOS)
+    ground.alpha_composite(art, ((big - art.width) // 2, (big - art.height) // 2))
+    return ground.resize((side, side), Image.LANCZOS)
 
 
 def resize_to_height(im: Image.Image, height: int) -> Image.Image:
     return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
 
 
-def save(im: Image.Image, dest: Path) -> None:
+def save(im: Image.Image, dest: Path, palette: bool = False) -> None:
+    """[palette]: 256 colours, no dithering. The logo is three flat colours and
+    their blends, so this looks the same at about a seventh of the size."""
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if palette:
+        im = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
     im.save(dest, optimize=True)
     print(f"{dest.relative_to(ROOT)}  {im.width}x{im.height}  {dest.stat().st_size // 1024} KB")
 
 
 def build_logos() -> None:
-    master = trim(Image.open(SRC / "logo.png"))
+    lockup = trim(Image.open(SRC / "logo.png"))
+    public = ROOT / "public"
+    save(resize_to_height(lockup, LOGO_HEIGHT), public / "logo-light.png", palette=True)
+    save(
+        resize_to_height(trim(Image.open(SRC / "logo-white.png")), LOGO_HEIGHT),
+        public / "logo-dark.png",
+        palette=True,
+    )
 
-    save(resize_to_height(master, LOGO_HEIGHT), ROOT / "public" / "logo-light.png")
-    save(resize_to_height(whiten_wordmark(master), LOGO_HEIGHT), ROOT / "public" / "logo-dark.png")
-
-    # The monogram tile is the square at the left of the lockup; it stands alone
-    # as the favicon and the touch icon. Next picks these up from app/ by name.
+    # The mark stands alone as the tab icon and the touch icon. Next picks
+    # these up from app/ by name.
     app = ROOT / "src" / "app"
-    tile = master.crop((0, 0, master.height, master.height))
-    save(tile.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS), app / "icon.png")
+    mark = mark_of(lockup)
+    tab = on_ground(mark, ICON_SIZE, TILE_PADDING, TILE_RADIUS)
+    save(tab, app / "icon.png", palette=True)
 
-    # iOS applies its own rounded mask, so the touch icon is full-bleed: the
-    # tile's own rounded corners are filled in with the brand purple.
-    apple = Image.new("RGBA", (APPLE_ICON_SIZE, APPLE_ICON_SIZE), BRAND_PURPLE)
-    apple.alpha_composite(tile.resize((APPLE_ICON_SIZE, APPLE_ICON_SIZE), Image.LANCZOS))
+    apple = on_ground(mark, APPLE_ICON_SIZE, APPLE_PADDING, 0)
     save(apple.convert("RGB"), app / "apple-icon.png")
 
+    # Small sizes only: browsers that want a big icon take icon.png.
     ico = app / "favicon.ico"
-    tile.save(ico, sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    tab.save(ico, sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
     print(f"{ico.relative_to(ROOT)}  multi-size  {ico.stat().st_size // 1024} KB")
 
 

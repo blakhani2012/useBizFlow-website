@@ -26,7 +26,7 @@ export default function Navbar() {
             <img
               src="/logo-light.png"
               alt="Deetzo"
-              width={499}
+              width={682}
               height={180}
               className="h-9 w-auto"
             />

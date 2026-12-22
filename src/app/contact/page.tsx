@@ -88,7 +88,7 @@ export default function ContactPage() {
               <div className="space-y-6">
                 {details.map(({ label, icon: Icon, content }) => (
                   <div key={label} className="flex items-start gap-4">
-                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-lg bg-tint flex items-center justify-center shrink-0">
                       <Icon
                         className={`h-5 w-5 ${label === "WhatsApp" ? "text-[#128C7E]" : "text-primary"}`}
                       />

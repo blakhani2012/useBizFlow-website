@@ -20,7 +20,7 @@ export default function DemoPage() {
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-5">
+              <div className="inline-flex items-center gap-2 rounded-full bg-tint px-4 py-1.5 text-sm font-medium text-primary mb-5">
                 <MousePointerClick className="h-4 w-4" />
                 Self-guided tour · 35 product screens
               </div>
@@ -47,20 +47,20 @@ export default function DemoPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-primary py-16">
+      <section className="navy-panel py-16">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl font-bold text-white">
               Want to see it on your business?
             </h2>
-            <p className="mt-3 text-violet-100 max-w-2xl mx-auto">
+            <p className="mt-3 text-tint max-w-2xl mx-auto">
               Book a free 30-minute live demo. We&apos;ll walk through your
               workflows, answer questions, and help you pick a plan.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact?interest=Product Demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-violet-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-primary hover:bg-tint transition-colors"
               >
                 Book a Free Demo <ArrowRight className="h-4 w-4" />
               </Link>

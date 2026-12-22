@@ -181,16 +181,17 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-white">
+      {/* Hero, on the navy panel of the app's sign-in screen */}
+      <section className="navy-panel">
         <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid min-w-0 lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-center">
             <AnimatedSection className="min-w-0">
-              <p className="text-sm font-semibold text-primary mb-4">All-in-one business platform</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-[1.05]">
-                Run your entire business from one place
+              <p className="text-sm font-semibold text-highlight mb-4">All-in-one business platform</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05]">
+                Run your entire business{" "}
+                <span className="text-highlight">from one place</span>
               </h1>
-              <p className="mt-6 text-lg text-muted max-w-xl leading-relaxed">
+              <p className="mt-6 text-lg text-tint max-w-xl leading-relaxed">
                 Deetzo is ERP software for growing Indian businesses. It runs
                 CRM, inventory, GST invoicing, purchases, production and
                 quality, books and tasks in one platform, on web, iOS and
@@ -199,26 +200,26 @@ export default function HomePage() {
               <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
                 <Link
                   href="/contact?interest=Product Demo"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white hover:bg-primary-dark transition-colors"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-7 py-3.5 text-base font-semibold text-primary hover:bg-tint transition-colors"
                 >
                   Book a Free Demo
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/demo"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-300 px-7 py-3.5 text-base font-semibold text-foreground hover:bg-surface transition-colors"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 px-7 py-3.5 text-base font-semibold text-white hover:bg-white/10 transition-colors"
                 >
-                  <PlayCircle className="h-5 w-5 text-primary" />
+                  <PlayCircle className="h-5 w-5 text-highlight" />
                   See the product tour
                 </Link>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-tint">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
                   Modular, pay only for what you use
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
                   Free 30-min demo
                 </span>
               </div>
@@ -259,8 +260,8 @@ export default function HomePage() {
                       onClick={() => setActiveId(mod.id)}
                       className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                         selected
-                          ? "bg-primary text-white"
-                          : "bg-white text-muted ring-1 ring-slate-200 hover:text-foreground"
+                          ? "bg-white text-primary"
+                          : "bg-white/10 text-tint ring-1 ring-white/15 hover:bg-white/15 hover:text-white"
                       }`}
                     >
                       {mod.label}
@@ -269,7 +270,7 @@ export default function HomePage() {
                 })}
               </div>
               <div id="module-panel" role="tabpanel" aria-labelledby={`module-tab-${active.id}`}>
-                <Link href={active.href} className="block max-w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <Link href={active.href} className="block max-w-full overflow-hidden rounded-xl border border-white/10 bg-white shadow-2xl shadow-black/30">
                   <img
                     key={active.id}
                     src={active.image}
@@ -280,9 +281,9 @@ export default function HomePage() {
                     fetchPriority="high"
                   />
                 </Link>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
+                <p className="mt-3 text-sm leading-relaxed text-tint">
                   {active.description}{" "}
-                  <Link href={active.href} className="font-medium text-primary hover:text-primary-dark">
+                  <Link href={active.href} className="font-medium text-highlight hover:text-white">
                     See {active.label}
                   </Link>
                 </p>
@@ -460,20 +461,20 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-primary py-20">
+      <section className="navy-panel py-20">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">
               Ready to streamline your business?
             </h2>
-            <p className="mt-4 text-lg text-violet-100 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-tint max-w-2xl mx-auto">
               Run CRM, sales, purchases, inventory, production and books in one place.
               Book a free demo and we&apos;ll tailor it to the modules you need.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact?interest=Product Demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-semibold text-primary shadow-lg hover:bg-violet-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-semibold text-primary shadow-lg hover:bg-tint transition-colors"
               >
                 Book a Free Demo
                 <ArrowRight className="h-4 w-4" />
