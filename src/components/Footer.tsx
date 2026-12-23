@@ -40,10 +40,10 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2">
             <img
-              src="/logo-light.png"
+              src="/deetzo_wordmark_navy.svg"
               alt="Deetzo"
-              width={682}
-              height={180}
+              width={666}
+              height={200}
               className="h-8 w-auto mb-4"
             />
             <p className="text-sm text-muted max-w-xs">

@@ -3,9 +3,9 @@
  * Run from the repo root:  node <this file>
  *
  * Design: white ground with a soft sky and teal glow (the site's own palette,
- * src/app/globals.css, which is the app's), the full-colour Deetzo lockup from
- * public/logo-light.png, a route eyebrow, headline, subline and a footer rule.
- * Run `python3 scripts/optimize-assets.py logos` first if the logo changed.
+ * src/app/globals.css, which is the app's), the Deetzo wordmark from
+ * public/deetzo_wordmark_navy.svg, a route eyebrow, headline, subline and a
+ * footer rule.
  */
 const path = require("path");
 const fs = require("fs");
@@ -26,10 +26,10 @@ const MUTED = "#64748b";
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** The full-colour lockup (transparent), trimmed and sized. */
+/** The wordmark (transparent), rasterised from its SVG and sized. */
 async function logoImage() {
-  const src = path.join(ROOT, "public", "logo-light.png");
-  return sharp(src).trim().resize({ height: 84 }).png().toBuffer();
+  const src = path.join(ROOT, "public", "deetzo_wordmark_navy.svg");
+  return sharp(src, { density: 300 }).resize({ height: 84 }).png().toBuffer();
 }
 
 function backgroundSvg() {

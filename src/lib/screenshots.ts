@@ -5,7 +5,7 @@
  * stated size is deliberately the full 1600px, so laptops keep the sharp file:
  * the app's small text goes soft if the 960px copy is stretched there.
  *
- * Both files come from `scripts/optimize-assets.py screens`. `src` stays last:
+ * Both files come from `scripts/optimize-assets.py`. `src` stays last:
  * a browser that sees it before `srcSet` can start fetching the wrong file.
  */
 export function screenshotSources(src: string) {
