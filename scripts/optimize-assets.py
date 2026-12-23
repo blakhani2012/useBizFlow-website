@@ -1,29 +1,23 @@
 #!/usr/bin/env python3
-"""Build the web-ready image assets for the marketing site.
+"""Build the web-ready screenshots for the marketing site.
 
-  python3 scripts/optimize-assets.py            # everything
-  python3 scripts/optimize-assets.py logos      # just the logos
-  python3 scripts/optimize-assets.py screens    # just the screenshots
+  python3 scripts/optimize-assets.py
 
 Sources live outside `public/` so only optimised files ship in the export:
 
   screenshots-src/capture-v3/*.png   3010x1720 captures (capture-app-screens.js)
-  screenshots-src/logo.png           master Deetzo lockup: navy wordmark, navy and blue mark
-  screenshots-src/logo-white.png     the same lockup in solid white, for dark grounds
 
 Outputs:
 
   public/screenshots/capture-v3/*.webp     1600px wide, q82 (~8x smaller than PNG)
   public/screenshots/capture-v3/*-960.webp the same screens for phones
   public/screenshots/capture-v3/crm-hero.webp   readable crop for the home hero
-  public/logo-light.png                    master, trimmed, 180px tall
-  public/logo-dark.png                     white master, trimmed, 180px tall
-  src/app/icon.png, apple-icon.png, favicon.ico   the "d" mark on its own, on white
+
+The logo and icons are built from SVG by scripts/build-logos.js.
 """
-import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "screenshots-src"
@@ -32,18 +26,6 @@ OUT = ROOT / "public" / "screenshots" / "capture-v3"
 SCREEN_WIDTH = 1600
 PHONE_WIDTH = 960  # served through src/lib/screenshots.ts
 SCREEN_QUALITY = 82
-LOGO_HEIGHT = 180
-ICON_SIZE = 512
-APPLE_ICON_SIZE = 180
-# A faint haze around exported artwork (alpha under 8 of 255), left in, widens
-# the crop and pushes the mark off-centre in the favicon.
-HAZE_ALPHA = 8
-# The mark sits on a white rounded tile in the tab icon. Half the mark is navy,
-# which all but vanishes on a dark tab strip; the white tile keeps it visible.
-TILE_RADIUS = 0.22  # of the side
-TILE_PADDING = 0.12  # of the side, on each edge
-# iOS rounds the touch icon itself and wants the artwork inside a safe area.
-APPLE_PADDING = 0.16
 
 # Regions pixelated on their way into public/, as (left, top, width, height)
 # percentages of the capture. The app screens are shot from a live tenant, so
@@ -90,95 +72,6 @@ MUTED_LINE_COLUMNS = {
 # KPI row + today's follow-ups + the start of "This Week". Skips the sidebar,
 # the greeting line and the rows further down.
 HERO_CROP = (0.155, 0.175, 0.752, 0.683)  # left, top, right, bottom
-
-
-def knock_out_background(im: Image.Image) -> Image.Image:
-    """Flood-fill the background from the corners to transparent, then crop."""
-    im = im.convert("RGBA")
-    rgb = im.convert("RGB")
-    # Fill the background with a sentinel colour we can turn into a mask.
-    sentinel = (255, 0, 255)
-    for corner in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
-        ImageDraw.floodfill(rgb, corner, sentinel, thresh=28)
-    # Sentinel pixels are exactly (255, 0, 255); nothing in the logo artwork is.
-    alpha = Image.eval(rgb.split()[1], lambda v: 0 if v == 0 else 255)
-    im.putalpha(alpha)
-    bbox = im.getbbox()
-    pad = int(im.height * 0.03)
-    bbox = (max(0, bbox[0] - pad), max(0, bbox[1] - pad), min(im.width, bbox[2] + pad), min(im.height, bbox[3] + pad))
-    return im.crop(bbox)
-
-
-def trim(im: Image.Image) -> Image.Image:
-    """Crop to the artwork, knocking out an opaque background first if there is one."""
-    im = im.convert("RGBA")
-    if im.getextrema()[3][0] == 255:  # fully opaque export — flood-fill the background
-        im = knock_out_background(im)
-    im.putalpha(im.getchannel("A").point(lambda v: 0 if v < HAZE_ALPHA else v))
-    return im.crop(im.getbbox())
-
-
-def mark_of(lockup: Image.Image) -> Image.Image:
-    """The "d" mark at the left of the lockup: up to the first empty column."""
-    columns, _ = lockup.getchannel("A").getprojection()
-    mark = lockup.crop((0, 0, columns.index(0), lockup.height))
-    return mark.crop(mark.getbbox())
-
-
-def on_ground(mark: Image.Image, side: int, padding: float, radius: float) -> Image.Image:
-    """[mark] centred on a white square [side] px across, [padding] of the side
-    clear on every edge. [radius] rounds the corners; 0 leaves it full-bleed.
-    Drawn at four times the size and scaled down, so the corners are smooth."""
-    big = side * 4
-    ground = Image.new("RGBA", (big, big), (0, 0, 0, 0))
-    ImageDraw.Draw(ground).rounded_rectangle(
-        (0, 0, big - 1, big - 1), radius=round(big * radius), fill=(255, 255, 255, 255)
-    )
-    room = round(big * (1 - 2 * padding))
-    scale = room / max(mark.size)
-    art = mark.resize((round(mark.width * scale), round(mark.height * scale)), Image.LANCZOS)
-    ground.alpha_composite(art, ((big - art.width) // 2, (big - art.height) // 2))
-    return ground.resize((side, side), Image.LANCZOS)
-
-
-def resize_to_height(im: Image.Image, height: int) -> Image.Image:
-    return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
-
-
-def save(im: Image.Image, dest: Path, palette: bool = False) -> None:
-    """[palette]: 256 colours, no dithering. The logo is three flat colours and
-    their blends, so this looks the same at about a seventh of the size."""
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if palette:
-        im = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-    im.save(dest, optimize=True)
-    print(f"{dest.relative_to(ROOT)}  {im.width}x{im.height}  {dest.stat().st_size // 1024} KB")
-
-
-def build_logos() -> None:
-    lockup = trim(Image.open(SRC / "logo.png"))
-    public = ROOT / "public"
-    save(resize_to_height(lockup, LOGO_HEIGHT), public / "logo-light.png", palette=True)
-    save(
-        resize_to_height(trim(Image.open(SRC / "logo-white.png")), LOGO_HEIGHT),
-        public / "logo-dark.png",
-        palette=True,
-    )
-
-    # The mark stands alone as the tab icon and the touch icon. Next picks
-    # these up from app/ by name.
-    app = ROOT / "src" / "app"
-    mark = mark_of(lockup)
-    tab = on_ground(mark, ICON_SIZE, TILE_PADDING, TILE_RADIUS)
-    save(tab, app / "icon.png", palette=True)
-
-    apple = on_ground(mark, APPLE_ICON_SIZE, APPLE_PADDING, 0)
-    save(apple.convert("RGB"), app / "apple-icon.png")
-
-    # Small sizes only: browsers that want a big icon take icon.png.
-    ico = app / "favicon.ico"
-    tab.save(ico, sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    print(f"{ico.relative_to(ROOT)}  multi-size  {ico.stat().st_size // 1024} KB")
 
 
 def redact(im: Image.Image, regions: list[tuple[float, float, float, float]]) -> Image.Image:
@@ -287,8 +180,4 @@ def build_screens() -> None:
 
 
 if __name__ == "__main__":
-    what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    if what in ("all", "logos"):
-        build_logos()
-    if what in ("all", "screens"):
-        build_screens()
+    build_screens()

@@ -74,7 +74,7 @@ export const siteStructuredData: Record<string, unknown> = {
         "@id": LOGO_ID,
         url: `${SITE_URL}/logo-light.png`,
         contentUrl: `${SITE_URL}/logo-light.png`,
-        width: 682,
+        width: 600,
         height: 180,
         caption: "Deetzo",
       },

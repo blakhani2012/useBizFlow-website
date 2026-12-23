@@ -24,10 +24,10 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center">
             <img
-              src="/logo-light.png"
+              src="/deetzo_wordmark_navy.svg"
               alt="Deetzo"
-              width={682}
-              height={180}
+              width={666}
+              height={200}
               className="h-9 w-auto"
             />
           </Link>
